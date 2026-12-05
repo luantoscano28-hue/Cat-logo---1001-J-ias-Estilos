@@ -385,6 +385,10 @@ button.bd-clica:hover{filter:brightness(.95);text-decoration:underline}
 .f-parc.nova{background:color-mix(in srgb,var(--acento) 12%,transparent);border-radius:8px;padding-left:.35rem;padding-right:.35rem}
 .bd.cf-nova{border-color:var(--acento2);color:var(--acento2)}
 .cf-acoes{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;padding-top:.6rem;border-top:1px dashed var(--borda)}
+/* 04/12 item 1: juntar a compra nova ao parcelamento que já existe */
+.sug-juntar.cf-juntar{max-width:none;margin:.6rem 0 .2rem;line-height:1.4}
+.sug-juntar.cf-juntar.ok{background:var(--bd-ok-bg,var(--painel3));border-color:var(--borda);color:var(--texto)}
+@media (max-width:640px){.sug-juntar.cf-juntar{flex-direction:column;align-items:stretch}}
 .f-pecas{margin-top:.35rem;font-size:.8rem;color:var(--texto2)}
 .f-pecas>summary{cursor:pointer;color:var(--acento2);font-weight:600;list-style:none}
 .f-pecas>summary::-webkit-details-marker{display:none}
@@ -394,6 +398,13 @@ button.bd-clica:hover{filter:brightness(.95);text-decoration:underline}
 .cob-parcs{display:flex;flex-direction:column;gap:.3rem;margin:.6rem 0}
 .cob-parc{display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;border:1px solid var(--borda);border-radius:9px;background:var(--painel2);font-size:.88rem;cursor:pointer}
 .cob-msg{white-space:pre-wrap;font:.76rem/1.4 ui-monospace,Consolas,monospace;background:var(--painel2);border:1px solid var(--borda);border-radius:9px;padding:.6rem;max-height:280px;overflow:auto}
+/* 04/12 item 6: recibo junto da cobrança */
+.cob-recibo{display:flex;align-items:center;gap:.45rem;margin:.6rem 0 .1rem;font-size:.9rem;font-weight:600;cursor:pointer}
+.cob-recibo-dica{font-size:.8rem;margin:.1rem 0 .2rem;line-height:1.4}
+.cob-recibo-dica:empty{display:none}
+.cob-recibo-dica.passo{background:var(--info-bg);border:1px solid var(--info-ln);color:var(--info-tx);border-radius:9px;padding:.45rem .6rem;font-size:.86rem}
+.cob-so-msg{text-align:right;margin:.45rem 0 0}
+.cob-so-msg button{background:none;border:none;padding:0;color:var(--acento2);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer}
 .menu-acoes .ic-emoji{width:17px;text-align:center;flex:none}
 /* ---- Produtos (V13) ---- */
 .so-cel{display:none}
@@ -625,6 +636,18 @@ tr.zerado:hover td{opacity:1}
 /* produto */
 .thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--painel3);border:1px solid var(--borda)}
 .thumb-vazio{width:44px;height:44px;border-radius:8px;background:var(--painel3);border:1px dashed var(--borda);display:flex;align-items:center;justify-content:center;color:var(--texto2);font-size:1.1rem}
+/* 04/12 item 5: foto maior na lista de produtos (a Edilene identifica a peça pela foto) e tocar amplia */
+.lista-prod .thumb,.lista-prod .thumb-vazio{width:72px;height:72px;border-radius:10px}
+.lista-prod img.thumb{cursor:zoom-in}
+#dlgVerFoto{max-width:560px;width:94vw;padding:.8rem}
+.vf-palco{position:relative;background:var(--painel3);border-radius:12px;overflow:hidden;touch-action:pan-y}
+.vf-palco img{display:block;width:100%;max-height:68vh;object-fit:contain}
+.vf-seta{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.vf-seta.ant{left:.5rem}.vf-seta.prox{right:.5rem}
+.vf-conta{position:absolute;bottom:.5rem;right:.6rem;background:rgba(0,0,0,.5);color:#fff;font-size:.75rem;padding:.1rem .5rem;border-radius:9px}
+.vf-conta:empty{display:none}
+#vfNome{margin:.65rem 0 .1rem;font-size:1.05rem}
+#vfInfo{margin:0 0 .3rem}
 .foto-preview{width:100px;height:100px;border-radius:10px;object-fit:cover;background:var(--painel3);border:1px solid var(--borda)}
 
 /* Configurações (V8): coluna de seções à esquerda do conteúdo. A página fica mais
@@ -1312,10 +1335,10 @@ main.larga{max-width:1480px}
   .barra.p-busca{flex-wrap:nowrap}
   .barra.p-busca>.busca-larga{flex:1 1 auto!important}
   .barra.p-busca .bt{flex:none;white-space:nowrap}
-  .lista-prod tr:not(.grupo){display:grid;grid-template-columns:52px auto minmax(0,1fr) auto;gap:.15rem .55rem;align-items:center;padding:.55rem .6rem}
+  .lista-prod tr:not(.grupo){display:grid;grid-template-columns:76px auto minmax(0,1fr) auto;gap:.15rem .55rem;align-items:center;padding:.55rem .6rem}
   .lista-prod td::before{content:none}
   .lista-prod td.capa{position:static;grid-area:1/1/3/2}
-  .lista-prod .thumb,.lista-prod .thumb-vazio{width:52px;height:52px}
+  .lista-prod .thumb,.lista-prod .thumb-vazio{width:76px;height:76px}
   .lista-prod td.titulo{grid-area:1/2/2/4;border:none;padding:0;margin:0;min-height:0;font-size:.92rem}
   .lista-prod td.acoes{grid-area:1/4/2/5;padding:0}
   .lista-prod td[data-rot="Material"]{grid-area:2/2/3/3;justify-content:flex-start}
@@ -1805,12 +1828,16 @@ try{
   <div id="cobParcelas" class="cob-parcs"></div>
   <p id="cobTotal" style="text-align:right;margin:.2rem 0 .4rem"></p>
   <details class="r-mais"><summary>ver a mensagem</summary><pre id="cobMsg" class="cob-msg"></pre></details>
+  <!-- 04/12 item 6: a imagem do recibo vai junto da mensagem -->
+  <label class="cob-recibo"><input type="checkbox" id="cobComRecibo" checked onchange="cobReciboMudou()"> 🧾 Mandar a imagem do recibo junto</label>
+  <p class="mut2 cob-recibo-dica" id="cobReciboDica"></p>
   <div class="rodape">
     <button type="button" class="bt" onclick="dlgCobrar.close()">Fechar</button>
     <button type="button" class="bt" onclick="cobrarRecibo()">🧾 Recibo</button>
     <button type="button" class="bt" onclick="cobrarCopiar()">📋 Copiar</button>
     <button type="button" class="bt primario" id="cobBtWhats" onclick="cobrarWhats()">📲 Abrir no WhatsApp</button>
   </div>
+  <p class="cob-so-msg" id="cobSoMsg" hidden><button type="button" onclick="cobrarSoMensagem()">ou abrir só a mensagem, direto na conversa dela</button></p>
 </dialog>
 <!-- V16 (caso da Vilma): compra nova no fiado de quem já devia — a conta dela abre para ajustar -->
 <dialog id="dlgContaFiado">
@@ -1957,6 +1984,18 @@ try{
 </dialog>
 <!-- enquadrar a foto: a loja mostra tudo em quadrado, e sem isto o corte
      automático decapita a modelo em foto vertical -->
+<!-- 04/12 item 5: a foto da peça em tamanho grande (tocar na foto da lista de produtos) -->
+<dialog id="dlgVerFoto" onclick="if(event.target===this)this.close()">
+  <div class="vf-palco" ontouchstart="verFotoToque(event)" ontouchend="verFotoToque(event,1)">
+    <img id="vfImg" alt="">
+    <button type="button" class="vf-seta ant" id="vfAnt" aria-label="foto anterior" onclick="verFotoPasso(-1)">‹</button>
+    <button type="button" class="vf-seta prox" id="vfProx" aria-label="próxima foto" onclick="verFotoPasso(1)">›</button>
+    <span class="vf-conta" id="vfConta"></span>
+  </div>
+  <h3 id="vfNome"></h3>
+  <p class="mut2" id="vfInfo"></p>
+  <div class="rodape"><button type="button" class="bt primario" onclick="dlgVerFoto.close()">Fechar</button></div>
+</dialog>
 <dialog id="dlgFoto">
   <h3 style="margin:0 0 .2rem">Enquadrar a foto</h3>
   <p class="mut" style="margin:0 0 .8rem;font-size:.82rem">Arraste a imagem para escolher o que aparece. Para aproximar, use <b>dois dedos</b> na foto, a <b>rodinha do mouse</b> ou a barrinha. O que estiver dentro do quadrado é o que a loja mostra.</p>
@@ -4282,14 +4321,17 @@ function novoCadInline(qual,selId){
     const item={id:novoId(),nome:nm};
     if(qual==='fornecedores'){item.contato='';item.obs='';}
     if(qual==='locais')item.grupo=canaisVenda().some(g=>g.id===v.grupo)?v.grupo:GRUPO_PRESENCIAL;
-    if(!Array.isArray(C()[qual]))C()[qual]=[];
-    C()[qual].push(item);salvar();
-    const sel=$(selId),temVazio=(qual!=='categorias');
-    sel.innerHTML=(temVazio?'<option value="">—</option>':'')+(qual==='locais'?opcoesLocais(item.id):opcoes(C()[qual]));
-    sel.value=item.id;
-    if(typeof atualizarBotaoCombo==='function')atualizarBotaoCombo(sel);
-    if(selId==='pTipo')pTipoMudou();
-    toast(rot.charAt(0).toUpperCase()+rot.slice(1)+' "'+esc(item.nome)+'" cadastrado ✓');
+    // 04/12: quem não altera as Configurações (a Edilene) cria pelo banco — antes sumia na sincronização
+    criarCadastro(qual,item,()=>{
+      const sel=$(selId),temVazio=(qual!=='categorias');
+      if(sel){
+        sel.innerHTML=(temVazio?'<option value="">—</option>':'')+(qual==='locais'?opcoesLocais(item.id):opcoes(C()[qual]));
+        sel.value=item.id;
+        if(typeof atualizarBotaoCombo==='function')atualizarBotaoCombo(sel);
+        if(selId==='pTipo')pTipoMudou();
+      }
+      toast(rot.charAt(0).toUpperCase()+rot.slice(1)+' "'+esc(item.nome)+'" cadastrado ✓');
+    });
   });
 }
 
@@ -4358,12 +4400,14 @@ function novaColecaoInline(prefixo){
       const pop=$(prefixo+'ColPop');if(pop)pop.hidden=false;
       toast('"'+esc(nome)+'" já existia — deixei marcada ✓');return;
     }
-    const c={id:novoId(),nome};
-    C().colecoes.push(c);salvar();
-    sel.push(c.id);
-    renderColecoesChecks(prefixo,sel);
-    const pop=$(prefixo+'ColPop');if(pop)pop.hidden=false;
-    toast('Coleção "'+esc(nome)+'" criada e marcada ✓');
+    // 04/12: quem não altera as Configurações cria pelo banco (criarCadastro, part7)
+    criarCadastro('colecoes',{id:novoId(),nome},c=>{
+      const marcadas=lerColecoesChecks(prefixo);
+      if(marcadas.indexOf(c.id)<0)marcadas.push(c.id);
+      renderColecoesChecks(prefixo,marcadas);
+      const pop=$(prefixo+'ColPop');if(pop)pop.hidden=false;
+      toast('Coleção "'+esc(nome)+'" criada e marcada ✓');
+    });
   });
 }
 function lerColecoesChecks(prefixo){
@@ -5085,7 +5129,7 @@ function linhaProduto(p){
     const cols=colecoesDoProduto(p);
     const capa=fotoCapa(p);
     const nMid=(p.fotos?p.fotos.length:0)+(p.video?1:0);
-    const th=capa?`<img class="thumb" src="${capa}" alt="">${nMid>1?`<span class="mut" style="font-size:.66rem;display:block;text-align:center">${nMid} mídias</span>`:''}`:'<div class="thumb-vazio">📷</div>';
+    const th=capa?`<img class="thumb" src="${capa}" alt="" title="ver a foto grande" onclick="verFotosProduto(event,'${p.id}')">${nMid>1?`<span class="mut" style="font-size:.66rem;display:block;text-align:center">${nMid} mídias</span>`:''}`:'<div class="thumb-vazio">📷</div>';
     /* data-rot: no celular a tabela vira cartão e cada célula precisa dizer
        de que campo ela é — o cabeçalho da tabela some lá (ver .cartoes) */
     /* no celular a linha vira um cartão baixo (V13): foto, nome, material, preço e
@@ -5106,6 +5150,36 @@ function linhaProduto(p){
       </td></tr>`;
 }
 /* celular: tocar no cartão da peça mostra/esconde os detalhes (custo, margem...) */
+/* ---- 04/12/2026 item 5: "aumentar a imagem dos produtos no estoque, está difícil de enxergar e
+   identificar" — a foto da lista ficou maior (CSS .lista-prod .thumb) e tocar nela abre grande,
+   com as outras fotos da peça (setas ou arrastar o dedo). */
+var VER_FOTO={id:'',i:0,x0:null};
+function verFotosProduto(ev,id){
+  if(ev){ev.stopPropagation();ev.preventDefault();}
+  const p=prodPorId(id);if(!p||!(p.fotos&&p.fotos.length))return;
+  VER_FOTO.id=id;VER_FOTO.i=0;pintarVerFoto();
+  const d=$('dlgVerFoto');if(d&&!d.open)d.showModal();
+}
+function pintarVerFoto(){
+  const p=prodPorId(VER_FOTO.id);if(!p)return;
+  const fs=p.fotos||[],n=fs.length;if(!n)return;
+  const i=((VER_FOTO.i%n)+n)%n;VER_FOTO.i=i;
+  $('vfImg').src=fs[i];
+  $('vfNome').textContent=p.nome;
+  const est=temGrade(p)?fmtN(somaGrade(p))+' em estoque ('+gradeResumo(p).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()+')'
+    :(p.estoque==null?'':fmtN(p.estoque)+' em estoque');
+  $('vfInfo').textContent=[+p.preco>0?fmt(p.preco):'',catNome(p.catId)||'',est].filter(Boolean).join(' · ');
+  $('vfAnt').hidden=$('vfProx').hidden=n<2;
+  $('vfConta').textContent=n>1?(i+1)+' de '+n:'';
+}
+function verFotoPasso(d){VER_FOTO.i+=d;pintarVerFoto();}
+function verFotoToque(ev,fim){
+  const t=(ev.changedTouches&&ev.changedTouches[0])||null;if(!t)return;
+  if(!fim){VER_FOTO.x0=t.clientX;VER_FOTO.y0=t.clientY;return;}
+  if(VER_FOTO.x0==null)return;
+  const dx=t.clientX-VER_FOTO.x0,dy=t.clientY-VER_FOTO.y0;VER_FOTO.x0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))verFotoPasso(dx<0?1:-1);
+}
 function tocarProduto(ev,tr){
   if(!telaEstreita()||!tr)return;
   if(ev&&ev.target&&ev.target.closest&&ev.target.closest('button,input,a,select,label'))return;
@@ -7680,7 +7754,7 @@ function salvarVenda(){
    ficam marcadas. Toda tela que redesenha (renderTudo/renderFiado) repinta a janela. */
 var CONTA_FIADO={nome:'',vendaId:''};
 function abrirContaFiado(nome,vendaId){
-  CONTA_FIADO.nome=nome;CONTA_FIADO.vendaId=vendaId||'';
+  CONTA_FIADO.nome=nome;CONTA_FIADO.vendaId=vendaId||'';CONTA_FIADO.juntou=false;
   pintarContaFiado(true);
   const d=$('dlgContaFiado');
   if(d&&!d.open)d.showModal();
@@ -7700,11 +7774,19 @@ function pintarContaFiado(forcar){
   if(pode&&temPlano)bts.push(`<button type="button" class="bt mini" onclick="cfDesfazerPlano()">↩ Desfazer o parcelamento</button>`);
   const c=dados.clientes.find(x=>x.nome===n);
   if(pode)bts.push(`<button type="button" class="bt mini" onclick="editarDiaPaga(CONTA_FIADO.nome)">💰 ${c&&diaPagaDe(c)?esc(diaPagaTexto(c)):'Anotar o dia que paga'}</button>`);
+  // 04/12 item 1: a compra nova pode entrar no parcelamento que já existe (+ R$ X em cada parcela)
+  const pr=(v&&pode)?propostaJuntarPlano(n,vid):null;
+  const juntar=pr?`<div class="sug-juntar cf-juntar"><span>💡 <b>Juntar ao parcelamento?</b> Os ${fmt(pr.valor)} desta compra viram ${textoJuntarPlano(pr)}.</span>
+      <button type="button" class="bt mini primario" onclick="cfJuntarAoPlano()">Juntar ao parcelamento</button></div>`
+    :(CONTA_FIADO.juntou&&v&&recParcelas(v).some(p=>p.planoId&&!parcPago(p))
+      ?`<div class="sug-juntar cf-juntar ok"><span>✓ Esta compra entrou no parcelamento.</span>
+        <button type="button" class="bt mini" onclick="cfSepararDoPlano()">↩ Separar de novo</button></div>`:'');
   $('cfCorpo').innerHTML=!abertas.length?'<p class="mut2">Nada em aberto agora.</p>'
     :`<div class="f-nums cf-nums">
         <span class="f-num f-prox${atras?' atras':''}"><small>Próxima parcela</small><b>${px?fmt(px.valor):'—'}</b><span>${quando}</span></span>
         <span class="f-num f-total"><small>Total da conta</small><b>${fmt(tot)}</b><span>${abertas.length+(abertas.length===1?' parcela em aberto':' parcelas em aberto')}</span></span>
       </div>
+      ${juntar}
       <p class="mut2 cf-dica">Toque na data de uma parcela para mudar o dia.</p>
       ${detalheFiadoHTML(n,'todos')}
       ${bts.length?`<div class="cf-acoes">${bts.join('')}</div>`:''}`;
@@ -7730,6 +7812,87 @@ function cfAbrirNoFiado(){
   if(!n)return;
   ui.f.abertos[n]=true;ui.f.filtro='todos';ui.f.busca='';
   trocarTab('fiado');
+}
+/* ---- 04/12/2026 item 1: "dar a opção de diluir a nova compra igualmente em cada parcela do
+   parcelamento que já existe" (caso da Carina: rifa de R$ 12 com um parcelamento de 3 em aberto).
+   A compra solta vira + R$ X em cada parcela EM ABERTO do parcelamento, nas mesmas datas. Só essa
+   compra muda — as outras do parcelamento ficam como estão. "Separar de novo" desfaz. */
+function planoParaJuntar(nome){
+  const ps=Object.keys(planosDoCliente(nome))
+    .map(pid=>({pid,gs:gruposDoPlano(nome,pid).filter(g=>g.valor>0.005)}))
+    .filter(x=>x.gs.length);
+  ps.sort((a,b)=>b.gs.length-a.gs.length);
+  return ps[0]||null;
+}
+function propostaJuntarPlano(nome,vid){
+  const v=vendaPorId(vid);if(!v||v.clienteNome!==nome)return null;
+  if(recParcelas(v).some(p=>p.planoId&&!parcPago(p)))return null;   // já está num parcelamento
+  const ab=recParcelas(v).filter(p=>!p.planoId&&!parcPago(p));if(!ab.length)return null;
+  const pl=planoParaJuntar(nome);if(!pl)return null;
+  const valor=r2(ab.reduce((s,p)=>s+parcAberto(p),0));if(valor<=0.005)return null;
+  const partes=dividirParcelas(valor,pl.gs.length,hoje()).map(x=>x.valor);
+  return {v,pid:pl.pid,gs:pl.gs,valor,partes};
+}
+function textoJuntarPlano(pr){
+  const datas=pr.gs.map(g=>g.venc?fmtData(g.venc).slice(0,5):'sem data');
+  const iguais=pr.partes.every(x=>Math.abs(x-pr.partes[0])<0.005);
+  if(pr.gs.length===1)return `<b>+ ${fmt(pr.partes[0])}</b> na parcela de <b>${datas[0]}</b>`;
+  return (iguais?`<b>+ ${fmt(pr.partes[0])}</b> em cada uma das <b>${pr.gs.length} parcelas</b>`
+    :`<b>+ ${pr.partes.map(fmt).join(' / ')}</b> nas <b>${pr.gs.length} parcelas</b>`)+` (${datas.join(', ')})`;
+}
+function juntarCompraAoPlano(nome,vid){
+  const pr=propostaJuntarPlano(nome,vid);if(!pr)return null;
+  const v=pr.v,fica=[];
+  recParcelas(v).forEach(p=>{
+    if(p.planoId||parcPago(p)){fica.push(p);return;}
+    // paga pela metade: fica, fechada no que foi pago (o pagamento continua apontando para ela)
+    if(parcTocada(p)){p.valor=parcQuitado(p);sincParc(p);fica.push(p);}
+  });
+  pr.gs.forEach((g,i)=>{
+    if(pr.partes[i]>0.005)fica.push({id:novoId(),valor:pr.partes[i],venc:g.venc||'',recebido:0,desconto:0,pago:false,pagoEm:null,
+      formaRecebId:null,lancId:null,planoId:pr.pid,planoIdx:g.idx});
+  });
+  v.receber.parcelas=fica;
+  const info=planosFiado().find(x=>x.id===pr.pid);if(info)info.total=r2((+info.total||0)+pr.valor);
+  return pr;
+}
+/* o contrário: a compra sai do parcelamento e volta a ser uma parcela só (na 1ª data que ela tinha) */
+function separarCompraDoPlano(nome,vid){
+  const v=vendaPorId(vid);if(!v)return false;
+  const doPlano=recParcelas(v).filter(p=>p.planoId&&!parcPago(p));if(!doPlano.length)return false;
+  const pid=doPlano[0].planoId,soma=r2(doPlano.reduce((s,p)=>s+parcAberto(p),0));
+  const venc=doPlano.map(p=>p.venc||'').filter(Boolean).sort()[0]||'';
+  recParcelas(v).forEach(p=>{if(p.planoId&&!parcPago(p)&&parcTocada(p)){p.valor=parcQuitado(p);sincParc(p);}});
+  v.receber.parcelas=recParcelas(v).filter(p=>!(p.planoId&&!parcPago(p)&&!parcTocada(p)));
+  v.receber.parcelas.push({id:novoId(),valor:soma,venc,recebido:0,desconto:0,pago:false,pagoEm:null,formaRecebId:null,lancId:null,planoId:null,planoIdx:null});
+  const info=planosFiado().find(x=>x.id===pid);if(info)info.total=r2(Math.max(0,(+info.total||0)-soma));
+  return true;
+}
+function cfJuntarAoPlano(){
+  if(!podeEscrever('fiado')){toast('Seu acesso não permite alterar o fiado.');return;}
+  const n=CONTA_FIADO.nome,pr=juntarCompraAoPlano(n,CONTA_FIADO.vendaId);
+  if(!pr){toast('Essa compra não dá para juntar agora.');return;}
+  CONTA_FIADO.juntou=true;salvar();renderTudo();pintarContaFiado();
+  toast('Compra juntada ao parcelamento ✓');
+}
+function cfSepararDoPlano(){
+  if(!podeEscrever('fiado'))return;
+  if(!separarCompraDoPlano(CONTA_FIADO.nome,CONTA_FIADO.vendaId))return;
+  CONTA_FIADO.juntou=false;salvar();renderTudo();pintarContaFiado();
+  toast('A compra voltou a ser uma parcela separada');
+}
+/* pelo ⋮ do Fiado: escolhe a compra solta (se houver mais de uma) e confirma */
+function juntarCompraCliente(n){
+  const al=vendasSoltasDe(n).map(v=>({v,pr:propostaJuntarPlano(n,v.id)})).filter(x=>x.pr);
+  if(!al.length){toast('Nenhuma compra solta para juntar ao parcelamento.');return;}
+  const seguir=x=>confirmar('',{titulo:'Juntar ao parcelamento',ok:'Juntar',
+    html:`<p style="margin:0">A compra de <b>${fmtData(x.v.data).slice(0,5)}</b> (${esc(resumoItens(x.v))}, <b>${fmt(x.pr.valor)}</b>) entra no parcelamento: ${textoJuntarPlano(x.pr)}.</p>`},()=>{
+    if(!juntarCompraAoPlano(n,x.v.id)){toast('Essa compra não dá para juntar agora.');return;}
+    salvar();ui.f.abertos[n]=true;renderTudo();toast('Compra juntada ao parcelamento ✓');
+  });
+  if(al.length===1){seguir(al[0]);return;}
+  pedir({titulo:'Juntar qual compra?',campos:[{id:'qual',tipo:'lista',rotulo:'Compra',valor:'0',pergunta:'Qual?',
+    opcoes:al.map((x,i)=>[String(i),'Compra de '+fmtData(x.v.data)+' — '+resumoItens(x.v)+' ('+fmt(x.pr.valor)+')'])}]},r=>{const x=al[+r.qual];if(x)seguir(x);});
 }
 /* ============================================================
    V18 — PERMUTA (troca de peças por um serviço ou produto)
@@ -8328,6 +8491,7 @@ function abrirMenuFiado(nEnc,btn){
   m.innerHTML=`<div class="menu-cab">${esc(n)}</div>
     ${item('copiar','📋','Copiar cobrança')}${item('recibo','🧾','Recibo (imagem)')}${item('desconto','🏷️','Dar desconto')}${item('parcelar','⚖','Dividir em parcelas iguais')}
     ${item('obs','📝','Observação interna')}${vendasSoltasDe(n).length?item('editar','✎','Editar as parcelas de uma compra'):''}
+    ${vendasSoltasDe(n).some(v=>propostaJuntarPlano(n,v.id))?item('juntar','➕','Juntar uma compra ao parcelamento'):''}
     ${Object.keys(planosDoCliente(n)).length?item('desfazer','↩','Desfazer o parcelamento'):''}
     ${item('diapaga','💰',c&&diaPagaDe(c)?'Dia que paga: '+esc(diaPagaTexto(c).replace(/^paga /,'')):'Anotar o dia que ela paga')}
     ${c?item('historico','👤','Histórico do cliente'):''}`;
@@ -8344,6 +8508,7 @@ function acaoFiado(acao){
   else if(acao==='parcelar')abrirPlano(nEnc);
   else if(acao==='obs')obsFiadoCliente(n);
   else if(acao==='editar')editarParcelasCliente(n);
+  else if(acao==='juntar')juntarCompraCliente(n);
   else if(acao==='desfazer'){const pid=Object.keys(planosDoCliente(n))[0];if(pid)cliqueDesfazerPlano(nEnc,pid);}
   else if(acao==='diapaga')editarDiaPaga(n);
   else if(acao==='historico'){const c=dados.clientes.find(x=>x.nome===n);if(c)detalheCliente(c.id);}
@@ -8369,7 +8534,8 @@ var COB={nome:''};
 function abrirCobrar(nEnc){
   const n=decodeURIComponent(nEnc),abertas=parcelasAbertasDoCliente(n);
   if(!abertas.length){toast('Nada em aberto para '+esc(n)+'.');return;}
-  COB.nome=n;
+  COB.nome=n;COB.recibo=null;
+  { const ck=$('cobComRecibo');if(ck)ck.checked=cobReciboLigado(); }
   const marc=new Set(selCobrancaPadrao(n).map(s=>s.vid+':'+s.pid));
   const c=dados.clientes.find(x=>x.nome===n),tel=c?foneWa(c.tel):'',dono=foneCobrancaDono();
   $('cobTitulo').textContent='Cobrar '+n;
@@ -8396,15 +8562,98 @@ function cobrarAtualizar(){
   $('cobMsg').textContent=s.length?mensagemCobranca(COB.nome,s):'Marque ao menos uma parcela.';
   $('cobTotal').innerHTML=s.length?'Esta cobrança: <b>'+fmt(tot)+'</b>':'';
   $('cobBtWhats').disabled=!s.length;
+  pintarCobRecibo();
+  clearTimeout(COB._t);COB._t=setTimeout(prepararReciboCob,250);
 }
-function cobrarCopiar(){
+/* ---- 04/12/2026 item 6: "na mensagem de cobrança do fiado, seria bom já ir junto a foto do
+   recibo" — o WhatsApp não aceita imagem pelo link (só texto), então:
+   - no CELULAR: o botão abre o "compartilhar" do aparelho com a imagem E a mensagem → WhatsApp →
+     a conversa da cliente: a foto vai com a mensagem embaixo (a mensagem também fica copiada, caso
+     o aparelho não a leve);
+   - no COMPUTADOR: a imagem é copiada e a conversa dela abre com a mensagem escrita — é só apertar
+     Ctrl+V (a foto entra) e Enter.
+   A imagem é montada assim que a janela abre (e quando muda o que está marcado), porque o
+   "compartilhar" do celular só funciona logo depois do toque. A escolha fica no aparelho. */
+const LS_COB_RECIBO='g1001_cob_recibo';
+function cobReciboLigado(){try{return localStorage.getItem(LS_COB_RECIBO)!=='0';}catch(e){return true;}}
+function cobReciboMudou(){
+  try{localStorage.setItem(LS_COB_RECIBO,$('cobComRecibo').checked?'1':'0');}catch(e){}
+  pintarCobRecibo();
+}
+function cobPeloCompartilhar(){
+  let toque=false;try{toque=matchMedia('(pointer:coarse)').matches;}catch(e){}
+  if(!toque||!navigator.share||!navigator.canShare)return false;
+  try{return navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'r.png',{type:'image/png'})]});}catch(e){return false;}
+}
+function chaveCob(s){return COB.nome+'|'+s.map(x=>x.vid+':'+x.pid).join(',');}
+function prepararReciboCob(){
+  const s=selCobrarMarcadas();if(!s.length||!COB.nome)return Promise.resolve(null);
+  const chave=chaveCob(s);
+  if(COB.recibo&&COB.recibo.chave===chave&&COB.recibo.blob)return Promise.resolve(COB.recibo);
+  if(COB.recibo&&COB.recibo.chave===chave&&COB.recibo.prom)return COB.recibo.prom;
+  const spec=specReciboFiado(COB.nome,s),arquivo=(spec.arquivo||'recibo')+'.png';
+  const r={chave,blob:null,arquivo,prom:null};
+  r.prom=desenharRecibo(spec).then(cv=>new Promise(ok=>cv.toBlob(b=>ok(b),'image/png')))
+    .then(b=>{r.blob=b||null;return b?r:null;}).catch(()=>null);
+  COB.recibo=r;
+  return r.prom;
+}
+function pintarCobRecibo(){
+  const ck=$('cobComRecibo'),dica=$('cobReciboDica'),bt=$('cobBtWhats'),so=$('cobSoMsg');if(!ck)return;
+  const com=ck.checked,cel=cobPeloCompartilhar();
+  if(bt)bt.textContent=com&&cel?'📲 Enviar com o recibo':'📲 Abrir no WhatsApp';
+  if(so)so.hidden=!(com&&cel);
+  if(dica){
+    dica.classList.remove('passo');
+    dica.innerHTML=!com?''
+      :cel?'Escolha o <b>WhatsApp</b> e a conversa da cliente: a foto do recibo vai com a mensagem embaixo.'
+      :'A conversa abre com a mensagem escrita e a <b>imagem do recibo copiada</b>: lá, aperte <b>Ctrl+V</b> e depois <b>Enter</b>.';
+  }
+}
+function cobrarSoMensagem(){
   const s=selCobrarMarcadas();if(!s.length){toast('Marque ao menos uma parcela.');return;}
-  copiarTexto(mensagemCobranca(COB.nome,s));
+  const c=dados.clientes.find(x=>x.nome===COB.nome),tel=(c?foneWa(c.tel):'')||foneCobrancaDono();
+  window.open(linkWhats(tel,mensagemCobranca(COB.nome,s)),'_blank');
 }
 function cobrarWhats(){
   const s=selCobrarMarcadas();if(!s.length){toast('Marque ao menos uma parcela.');return;}
   const c=dados.clientes.find(x=>x.nome===COB.nome),tel=(c?foneWa(c.tel):'')||foneCobrancaDono();
-  window.open(linkWhats(tel,mensagemCobranca(COB.nome,s)),'_blank');
+  const msg=mensagemCobranca(COB.nome,s);
+  const ck=$('cobComRecibo');
+  if(!ck||!ck.checked){window.open(linkWhats(tel,msg),'_blank');return;}
+  if(cobPeloCompartilhar()){
+    const r=COB.recibo&&COB.recibo.chave===chaveCob(s)&&COB.recibo.blob?COB.recibo:null;
+    if(!r){toast('Preparando a imagem do recibo… toque de novo em um instante.');prepararReciboCob();return;}
+    // a mensagem fica copiada: se o aparelho não levar o texto junto da foto, é só colar
+    try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).catch(()=>{});}catch(e){}
+    navigator.share({files:[new File([r.blob],r.arquivo,{type:'image/png'})],text:msg}).catch(()=>{});
+    return;
+  }
+  /* computador: a cópia da imagem COMEÇA antes de abrir a conversa (o navegador só deixa copiar com
+     a aba em foco) e termina sozinha; a conversa abre no mesmo toque */
+  let copia=Promise.resolve(false);
+  try{
+    if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){
+      const r=COB.recibo&&COB.recibo.chave===chaveCob(s)&&COB.recibo.blob?COB.recibo:null;
+      const dado=r?r.blob:prepararReciboCob().then(x=>{if(!x||!x.blob)throw new Error('sem imagem');return x.blob;});
+      copia=Promise.race([navigator.clipboard.write([new ClipboardItem({'image/png':dado})]).then(()=>true,()=>false),
+        new Promise(ok=>setTimeout(()=>ok(false),4000))]);   // navegador que fica esperando permissão: desiste
+    }
+  }catch(e){copia=Promise.resolve(false);}
+  window.open(linkWhats(tel,msg),'_blank');
+  copia.then(copiou=>{
+    const dica=$('cobReciboDica');
+    if(dica){
+      dica.classList.add('passo');
+      dica.innerHTML=copiou?'✓ <b>Imagem do recibo copiada.</b> Na conversa que abriu, aperte <b>Ctrl+V</b> (a foto entra) e depois <b>Enter</b>.'
+        :'Não deu para copiar a imagem neste navegador — use <b>🧾 Recibo</b> → Baixar e anexe na conversa.';
+    }
+  });
+}
+
+function cobrarCopiar(){
+  const s=selCobrarMarcadas();if(!s.length){toast('Marque ao menos uma parcela.');return;}
+  copiarTexto(mensagemCobranca(COB.nome,s));
 }
 /* V19: WhatsApp que recebe as cobranças de quem não tem telefone (ex.: o da dona, que encaminha) */
 function foneCobrancaDono(){const d=String((C().loja&&C().loja.foneCobranca)||'').replace(/\D/g,'');return d?foneWa(d):'';}
@@ -13945,7 +14194,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-11-28 00:08';
+const VERSAO_APP='2026-12-04 22:27';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
@@ -14441,6 +14690,41 @@ function contaId(){return (NUVEM.sessao&&NUVEM.sessao.user&&NUVEM.sessao.user.id
    Para quem trabalha sozinho os dois são iguais. Para quem divide o acesso
    (a mãe, um funcionário), a loja continua sendo a do dono. */
 function lojaId(){return (NUVEM.acesso&&NUVEM.acesso.loja)||contaId();}
+/* ---- 04/12/2026 (caso da Edilene): o "+" de fornecedor, material, tipo, coleção e local ----
+   Esses cadastros moram na configuração da loja. Quem não altera as Configurações (Gerente,
+   Estoquista, Vendedora) criava o fornecedor, ele ficava só no aparelho e a sincronização
+   seguinte apagava — quem não grava a configuração sempre adota a da nuvem ("parece que não
+   salva"). Agora o item vai direto para o banco pela função incluir_cadastro
+   (supabase-cadastro-equipe.sql), que só ACRESCENTA nessas listas e confere a permissão. */
+function cadastroPeloBanco(){return nuvemLigada()&&!podeEscrever('config');}
+async function incluirCadastroNoBanco(lista,item){
+  const corpo={p_loja:lojaId(),p_lista:lista,p_item:{id:item.id,nome:item.nome,grupo:item.grupo||''}};
+  try{
+    if(tokenVencendo()){try{await renovarToken();}catch(e){}}
+    await chamarApi('/rest/v1/rpc/incluir_cadastro',{metodo:'POST',corpo});
+    return {ok:true};
+  }catch(e){
+    if(e&&e.status===404)return {ok:false,msg:'Esta conta ainda não deixa criar cadastro por aqui. Peça para quem cuida das Configurações criar.'};
+    if(e&&e.tipo==='rede')return {ok:false,msg:'Sem internet agora — o cadastro não foi criado. Tente de novo quando a conexão voltar.'};
+    if(e&&(e.status===401||e.status===403))return {ok:false,msg:'Seu acesso não permite criar esse cadastro. Peça para quem cuida das Configurações.'};
+    return {ok:false,msg:'Não deu para criar o cadastro agora ('+esc((e&&e.msg)||'erro')+'). Tente de novo.'};
+  }
+}
+/* cria o cadastro e chama feito(item): direto no aparelho quando a pessoa altera as
+   Configurações (ou está sem nuvem); pelo banco quando não altera */
+function criarCadastro(lista,item,feito){
+  const poe=()=>{
+    if(!Array.isArray(C()[lista]))C()[lista]=[];
+    if(!C()[lista].some(x=>x.id===item.id))C()[lista].push(item);
+    salvar();if(feito)feito(item);
+  };
+  if(!cadastroPeloBanco()){poe();return;}
+  toast('Criando "'+esc(item.nome)+'"…');
+  incluirCadastroNoBanco(lista,item).then(r=>{
+    if(!r.ok){avisar(r.msg,{titulo:'Cadastro não criado'});return;}
+    poe();
+  });
+}
 function comDono(linha){
   const l=lojaId();
   return l?Object.assign({},linha,{dono:l}):linha;
