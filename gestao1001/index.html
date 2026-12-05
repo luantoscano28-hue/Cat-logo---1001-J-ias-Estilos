@@ -1372,6 +1372,185 @@ main.larga{max-width:1480px}
     overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
   .lista-vendas td.acoes{grid-area:3/2/4/3;padding:0;gap:.3rem;align-self:end}
 }
+/* ===== 04/12/2026: vender separado · rifa · venda rápida no celular (part12) ===== */
+.bd-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.15rem;height:1.15rem;padding:0 .3rem;border-radius:99px;
+  background:var(--acento);color:#fff;font-size:.68rem;font-weight:800;line-height:1;vertical-align:1px}
+.p-soltas{font-size:.72rem;color:var(--acento2);font-weight:600;line-height:1.25;margin-top:.1rem}
+/* cadastro: "✂️ Também vendo separado" */
+.p-partes{border:1px dashed var(--borda);border-radius:12px;padding:.55rem .7rem;background:var(--painel2)}
+.p-partes .linha{font-size:.9rem}
+.parte-cab,.parte-row{display:grid;grid-template-columns:62px minmax(0,1fr) 96px 34px;gap:.35rem;align-items:center}
+.parte-cab{font-size:.7rem;color:var(--texto2);margin-top:.35rem}
+.parte-row{margin-top:.3rem}
+.parte-row input{width:100%;min-width:0}
+.p-soltas-form{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;font-size:.8rem;margin:.45rem 0 .1rem}
+.p-soltas-form input{width:52px;text-align:center}
+.p-partes-dica{font-size:.78rem;margin:.45rem 0 0;line-height:1.4;color:var(--texto)}
+/* venda no computador */
+.parte-sel{margin-top:.3rem}
+.parte-sel select{width:100%;font-size:.82rem}
+.parte-aviso{display:block;font-size:.72rem;color:var(--acento2);margin-top:.15rem;line-height:1.3}
+.rifa-nums{margin-top:.35rem}
+.rf-tit{font-size:.8rem;margin:.1rem 0 .3rem}
+.rf-grade{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-height:260px;overflow:auto;overscroll-behavior:contain}
+.rf-grade>button,.rf-grade>span{aspect-ratio:1;min-height:26px;padding:0;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.7rem;line-height:1;font-family:inherit;border:1px solid var(--borda);background:var(--painel2);color:var(--texto);cursor:pointer}
+.rf-grade>span.vend{background:var(--painel3);color:var(--cinza);text-decoration:line-through;border-color:transparent;cursor:default}
+.rf-grade>button.eu{background:var(--acento);color:#fff;border-color:var(--acento2)}
+.rf-grade>button.pago{background:var(--bd-ok-bg);color:var(--bd-ok-tx);border-color:transparent}
+.rf-grade>button.fiado{background:var(--bd-fp-bg);color:var(--bd-fp-tx);border-color:var(--bd-fp-ln)}
+.rf-leg{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font-size:.7rem;color:var(--texto2);margin-top:.4rem}
+.rf-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:.2rem;border:1px solid var(--borda);background:var(--painel2)}
+.rf-leg i.eu{background:var(--acento);border-color:var(--acento2)}
+.rf-leg i.vend{background:var(--painel3);border-color:transparent}
+.rf-leg i.pago{background:var(--bd-ok-bg);border-color:transparent}
+.rf-leg i.fiado{background:var(--bd-fp-bg);border-color:var(--bd-fp-ln)}
+/* tela das rifas */
+#dlgRifa{max-width:560px}
+.rf-topo{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.rf-topo h3{margin:0;flex:1;min-width:0}
+.rf-nova{width:100%;margin-bottom:.6rem}
+.rf-card{display:flex;gap:.65rem;align-items:center;width:100%;text-align:left;background:var(--painel2);border:1px solid var(--borda);
+  border-radius:12px;padding:.55rem;margin-bottom:.5rem;color:var(--texto);cursor:pointer;font:inherit}
+.rf-card img,.rf-card .rf-ph{width:62px;height:62px;border-radius:10px;object-fit:cover;flex:none}
+.rf-ph{display:flex;align-items:center;justify-content:center;background:var(--painel3);font-size:1.6rem}
+.rf-card-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.rf-card-tx small{font-size:.74rem;color:var(--texto2)}
+.rf-st.ok{color:var(--verde);font-weight:700}
+.rf-barra{display:block;height:9px;border-radius:99px;background:var(--painel3);overflow:hidden;margin:.3rem 0 .15rem}
+.rf-barra i{display:block;height:100%;background:var(--acento)}
+.rf-sec{background:var(--painel2);border:1px solid var(--borda);border-radius:14px;padding:.7rem .75rem;margin-bottom:.6rem}
+.rf-sec h4{display:flex;align-items:center;margin:0 0 .4rem;font-size:.92rem}
+.rf-sec h4 em{margin-left:auto;font-style:normal;font-size:.75rem;color:var(--acento2);font-weight:600}
+.rf-premio{display:flex;gap:.6rem;align-items:center}
+.rf-premio img,.rf-premio .rf-ph{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.rf-premio h4{margin:0;font:600 1rem Literata,Georgia,serif}
+.rf-premio small{color:var(--texto2);font-size:.76rem}
+.rf-conta{display:flex;justify-content:space-between;font-size:.84rem;margin-top:.6rem}
+.rf-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.5rem 0}
+.rf-kpis div{background:var(--painel);border:1px solid var(--borda);border-radius:10px;padding:.4rem .45rem;font-size:.66rem;color:var(--texto2);
+  text-transform:uppercase;letter-spacing:.03em}
+.rf-kpis b{display:block;font-size:.98rem;color:var(--texto);text-transform:none;letter-spacing:0}
+.rf-kpis b.pos{color:var(--verde)}.rf-kpis b.neg{color:var(--vermelho)}
+.rf-acoes{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.6rem}
+.rf-acoes .bt{font-size:.82rem;padding:.55rem .4rem}
+.rf-acoes .rf-largo,.rf-acoes .rf-ok{grid-column:1/-1}
+.rf-ok{text-align:center;color:var(--verde);font-weight:700;font-size:.88rem;padding:.4rem}
+.rf-gan{text-align:center;padding:.7rem .5rem;border:2px dashed var(--acento);border-radius:14px;background:var(--painel);margin-top:.6rem}
+.rf-gan small{color:var(--texto2)}
+.rf-gan .n{font:700 2.2rem/1.1 Literata,Georgia,serif;color:var(--acento2)}
+.rf-quem{display:flex;justify-content:space-between;gap:.5rem;font-size:.84rem;padding:.38rem 0;border-bottom:1px dashed var(--borda)}
+.rf-quem:last-child,.rf-quem.fim{border-bottom:none}
+.rf-quem small{color:var(--texto2)}
+.rf-quem small.neg{color:var(--vermelho);font-weight:700}.rf-quem small.pos{color:var(--verde);font-weight:700}
+.rf-links{font-size:.8rem;text-align:center;margin:.3rem 0}
+.rf-nota{font-size:.74rem;line-height:1.4;margin:.5rem 0 0}
+/* venda rápida (celular) */
+#dlgVendaRapida{padding:0;width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;border:none;
+  background:var(--bg);overflow:hidden}
+#dlgVendaRapida[open]{display:flex;flex-direction:column}
+#dlgVendaRapida:not([open]){display:none}
+.vr-top{display:flex;align-items:center;gap:.6rem;padding:.65rem .85rem;background:var(--painel);border-bottom:1px solid var(--borda);flex:none}
+.vr-top h2{font:600 1.15rem Literata,Georgia,serif;margin:0;flex:1}
+.vr-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--borda);background:var(--painel2);color:var(--texto2);font-size:1rem;flex:none;cursor:pointer}
+.vr-data{position:relative;font-size:.8rem;color:var(--texto2);border:1px solid var(--borda);border-radius:99px;padding:.3rem .7rem;background:var(--painel2);white-space:nowrap}
+.vr-data input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;border:none;cursor:pointer}
+.vr-corpo{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.7rem .75rem 1rem}
+.vr-sec{background:var(--painel);border:1px solid var(--borda);border-radius:14px;padding:.7rem .75rem;margin-bottom:.65rem}
+.vr-sec h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .55rem;font-size:.97rem}
+.vr-sec h3 em{margin-left:auto;font-style:normal;font-size:.76rem;color:var(--acento2);font-weight:600}
+.vr-n{width:23px;height:23px;border-radius:50%;background:var(--btp1);color:var(--btpTx);font-size:.74rem;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.vr-n.ok{background:var(--verde);color:#fff}
+.vr-linha{display:flex;gap:.45rem}
+.vr-busca{display:flex;align-items:center;gap:.45rem;border:1.5px solid var(--borda);border-radius:11px;padding:0 .6rem;background:var(--painel2);flex:1;min-width:0}
+.vr-busca:focus-within{border-color:var(--acento);background:var(--painel)}
+.vr-busca input{flex:1;min-width:0;border:none;background:transparent;padding:.62rem 0;outline:none;color:var(--texto)}
+.vr-limpa{border:none;background:none;color:var(--texto2);font-size:1rem;padding:.3rem;cursor:pointer}
+.vr-bip{border:1.5px solid var(--borda);border-radius:11px;background:var(--painel2);padding:0 .75rem;font-size:1.15rem;cursor:pointer;flex:none}
+.vr-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.vr-chips>small{width:100%;font-size:.72rem;color:var(--texto2)}
+.vr-chip{border:1px solid var(--borda);background:var(--painel2);color:var(--texto);border-radius:99px;padding:.42rem .75rem;font-size:.86rem;cursor:pointer;font-family:inherit}
+.vr-chip small{color:var(--texto2);font-size:.72rem}
+.vr-chip.on{background:var(--nav-on);border-color:var(--acento);color:var(--nav-on-tx);font-weight:700}
+.vr-cli-op{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--borda);background:none;color:var(--texto);padding:.55rem .2rem;font:inherit;font-size:.92rem;cursor:pointer}
+.vr-cli-op small{display:block;font-size:.74rem;color:var(--texto2)}
+.vr-cli-op.nova{color:var(--acento2);border-bottom:none}
+.vr-cli{display:flex;align-items:center;gap:.55rem;background:var(--nav-on);border:1px solid var(--acento);border-radius:12px;padding:.5rem .65rem}
+.vr-cli .av{width:34px;height:34px;border-radius:50%;background:var(--acento);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.vr-cli .tx{flex:1;min-width:0;font-size:.92rem;line-height:1.25;color:var(--nav-on-tx)}
+.vr-cli .tx small{display:block;font-size:.74rem;color:var(--texto2)}
+.vr-cli .tr{border:none;background:none;font-size:.78rem;color:var(--acento2);font-weight:700;cursor:pointer;padding:.3rem}
+.vr-campo{display:block;font-size:.78rem;color:var(--texto2);margin-top:.55rem}
+.vr-campo input,.vr-campo select{display:block;width:100%;margin-top:.2rem}
+.vr-nota{display:block;font-size:.74rem;color:var(--texto2);margin:.45rem 0 .1rem;line-height:1.35}
+.vr-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.4rem}
+.vr-peca{position:relative;border:1px solid var(--borda);border-radius:11px;overflow:hidden;background:var(--painel2);padding:0;text-align:left;cursor:pointer;font:inherit;color:var(--texto)}
+.vr-peca img,.vr-peca .vr-ph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;border-radius:0}
+.vr-peca .mais{position:absolute;top:.3rem;right:.3rem;width:26px;height:26px;border-radius:50%;background:var(--btp1);color:var(--btpTx);display:flex;align-items:center;justify-content:center;font-weight:800}
+.vr-peca .tx{display:block;padding:.28rem .4rem .35rem;font-size:.7rem;line-height:1.2;color:var(--texto2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vr-peca .tx b{display:block;font-size:.82rem;color:var(--texto)}
+.vr-ph{display:flex;align-items:center;justify-content:center;background:var(--painel3);font-size:1.4rem;color:var(--texto2)}
+.vr-res{display:flex;align-items:center;gap:.55rem;width:100%;padding:.45rem 0;border:none;border-bottom:1px solid var(--borda);background:none;text-align:left;cursor:pointer;font:inherit;color:var(--texto)}
+.vr-res img,.vr-res .vr-ph{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:none}
+.vr-res .nm{flex:1;min-width:0;font-size:.88rem;line-height:1.25}
+.vr-res .nm small{display:block;color:var(--texto2);font-size:.73rem}
+.vr-res .pr{font-size:.88rem;flex:none}
+.vr-res.sem{opacity:.6}
+.vr-res.nova{color:var(--acento2);border-bottom:none}
+.vr-add{width:36px;height:36px;border-radius:50%;background:var(--btp1);color:var(--btpTx);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;flex:none}
+.vr-add.na{background:var(--verde);color:#fff;font-size:.8rem;width:auto;border-radius:99px;padding:0 .6rem;height:30px}
+.vr-it{border-bottom:1px dashed var(--borda);padding:.45rem 0 .5rem}
+.vr-it:last-child{border-bottom:none}
+.vr-item{display:flex;align-items:center;gap:.5rem}
+.vr-item img,.vr-item .vr-ph{width:50px;height:50px;border-radius:9px;object-fit:cover;flex:none}
+.vr-item .nm{flex:1;min-width:0;font-size:.86rem;line-height:1.25}
+.vr-item .nm small{display:block;color:var(--texto2);font-size:.72rem}
+.vr-qtd{display:flex;align-items:center;border:1px solid var(--borda);border-radius:99px;background:var(--painel2);flex:none}
+.vr-qtd b{min-width:18px;text-align:center;font-size:.86rem}
+.vr-qtd button{width:30px;height:30px;border:none;background:none;font-size:1.05rem;color:var(--acento2);font-weight:700;cursor:pointer;padding:0}
+.vr-preco{border:none;background:none;font-weight:700;font-size:.9rem;font-family:inherit;color:var(--texto);text-align:right;min-width:62px;flex:none;cursor:pointer;padding:.2rem 0}
+.vr-preco u{text-decoration:none;border-bottom:1px dashed var(--acento)}
+.vr-preco small{display:block;font-weight:500;font-size:.7rem;color:var(--texto2)}
+.vr-tira{border:1px solid var(--borda);background:var(--painel2);border-radius:50%;width:30px;height:30px;color:var(--texto2);cursor:pointer;flex:none}
+.vr-tam{margin-top:.4rem}
+.vr-seg{display:flex;border:1px solid var(--borda);border-radius:11px;overflow:hidden;margin-top:.45rem}
+.vr-seg button{flex:1;min-width:0;text-align:center;padding:.45rem .2rem;font:inherit;font-size:.78rem;line-height:1.2;border:none;border-right:1px solid var(--borda);background:var(--painel2);color:var(--texto);cursor:pointer}
+.vr-seg button:last-child{border-right:none}
+.vr-seg button b{display:block;font-size:.86rem}
+.vr-seg button.on{background:var(--nav-on);color:var(--nav-on-tx);font-weight:700;box-shadow:inset 0 0 0 2px var(--acento)}
+.vr-rifa{margin-top:.45rem}
+.vr-aviso{font-size:.78rem;background:var(--aviso1);border:1px solid var(--aviso2);color:var(--avisoTx);border-radius:9px;padding:.4rem .55rem;margin-top:.45rem;line-height:1.35}
+.vr-info{font-size:.78rem;background:var(--info-bg);border:1px solid var(--info-ln);color:var(--info-tx);border-radius:9px;padding:.45rem .55rem;margin-top:.5rem;line-height:1.4}
+.vr-pagto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.vr-pg{border:1.5px solid var(--borda);border-radius:12px;padding:.55rem .1rem;text-align:center;font-weight:700;font-size:.8rem;font-family:inherit;background:var(--painel2);color:var(--texto);cursor:pointer}
+.vr-pg span{display:block;font-size:1.3rem;margin-bottom:.1rem}
+.vr-pg.on{border-color:var(--acento);background:var(--nav-on);color:var(--nav-on-tx);box-shadow:0 0 0 2px var(--brilho)}
+.vr-sub{font-weight:700;font-size:.86rem;margin-top:.65rem}
+.vr-sub+.vr-chips{margin-top:.35rem}
+.vr-parcs{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.8rem;margin-top:.5rem}
+.vr-cobrar{display:block;width:100%;margin-top:.6rem;border:1.5px solid var(--acento);background:var(--painel);color:var(--acento2);border-radius:12px;padding:.7rem;font-weight:700;font-size:.92rem;font-family:inherit;cursor:pointer}
+.vr-completo{display:block;margin:.2rem auto .4rem;border:none;background:none;color:var(--texto2);font:inherit;font-size:.78rem;text-decoration:underline;cursor:pointer}
+.vr-rodape{flex:none;background:var(--painel);border-top:1px solid var(--borda);padding:.6rem .9rem calc(.7rem + env(safe-area-inset-bottom));box-shadow:0 -6px 18px -12px var(--sombra-forte)}
+.vr-tot{display:flex;align-items:center;gap:.7rem}
+.vr-tot small{display:block;color:var(--texto2);font-size:.72rem}
+.vr-tot b{font-size:1.35rem}
+.vr-salvar{margin-left:auto;background:var(--btp1);color:var(--btpTx);border:none;border-radius:12px;padding:.85rem 1.25rem;font-weight:800;font-size:1rem;font-family:inherit;cursor:pointer}
+.vr-salvar.off{opacity:.4}
+.vr-mais{display:block;width:100%;text-align:center;font-weight:600;font-size:.78rem;font-family:inherit;color:var(--acento2);margin-top:.45rem;border:none;background:none;cursor:pointer}
+.vr-fundo{position:absolute;inset:0;background:var(--sombra-forte);z-index:5}
+.vr-folha{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--painel);border-radius:18px 18px 0 0;padding:1.1rem 1rem calc(1.2rem + env(safe-area-inset-bottom));text-align:center;animation:sobe .2s ease-out}
+.vr-folha .ok{width:56px;height:56px;border-radius:50%;background:var(--verde);color:#fff;font-size:1.8rem;display:flex;align-items:center;justify-content:center;margin:0 auto .5rem}
+.vr-folha h3{font:600 1.2rem Literata,Georgia,serif;margin:.1rem 0 .2rem}
+.vr-folha p{margin:0 0 .9rem;color:var(--texto2);font-size:.9rem}
+.vr-bt{display:block;width:100%;border:1px solid var(--borda);background:var(--painel2);border-radius:12px;padding:.8rem;font-weight:700;font-size:.95rem;font-family:inherit;margin-top:.45rem;color:var(--texto);cursor:pointer}
+.vr-bt.pri{background:var(--btp1);color:var(--btpTx);border-color:transparent}
+.vr-bt.sem{border:none;background:none;color:var(--texto2)}
+@media(max-width:700px){
+  #dlgVendaRapida{max-width:100vw;width:100vw;margin:0;max-height:100dvh;border-radius:0}
+  #dlgVendaRapida[open]{animation:sobeFolha .2s ease-out}
+  .parte-cab,.parte-row{grid-template-columns:52px minmax(0,1fr) 84px 34px}
+  .rf-grade>button,.rf-grade>span{min-height:30px;font-size:.74rem}
+}
 @media print{.lateral,.topo-cel,.nav-cel,.barra,.acoes,.aviso,.rodape{display:none!important}.app{display:block}body{background:#fff;color:#000}}
 </style>
 </head>
@@ -1718,6 +1897,18 @@ try{
       <button type="button" class="bt mini" id="pGradeTodas" hidden onclick="montarTodasCombinacoes('p')" title="cruza os tamanhos e as cores já listados">⧉ montar todas as combinações</button>
       <span class="grade-mini" id="pGradeTotal"></span>
     </div>
+    <!-- 04/12 item 2: trio que sai um par só, conjunto que sai só o colar -->
+    <div class="campo span2 p-partes" id="pPartesBox">
+      <label class="linha"><input type="checkbox" id="pSeparado" onchange="pSeparadoMudou()"> ✂️ <b>Também vendo separado</b>
+        <span class="mut" style="font-size:.76rem">— trio que sai só um par, conjunto que sai só o colar</span></label>
+      <div id="pPartesCorpo" hidden>
+        <p class="mut" style="font-size:.78rem;margin:.35rem 0 .1rem">Cada peça inteira vem com:</p>
+        <div id="pPartesRows"></div>
+        <button type="button" class="bt mini" onclick="addParteRow()">＋ outra parte</button>
+        <div id="pSoltasBox"></div>
+        <p class="mut p-partes-dica" id="pPartesDica"></p>
+      </div>
+    </div>
     <label class="campo span2">Descrição (aparece na loja) <textarea id="pDesc"></textarea></label>
     <div class="campo span2">
       <span>Fotos (até 3) e vídeo — aparecem na loja</span>
@@ -1985,6 +2176,62 @@ try{
 <!-- enquadrar a foto: a loja mostra tudo em quadrado, e sem isto o corte
      automático decapita a modelo em foto vertical -->
 <!-- 04/12 item 5: a foto da peça em tamanho grande (tocar na foto da lista de produtos) -->
+<!-- ====== 04/12/2026: RIFAS (Produtos → 🎟️ Rifas) ====== -->
+<dialog id="dlgRifa" class="larga">
+  <div class="rf-topo">
+    <button type="button" class="bt mini" id="rfVoltar" hidden onclick="RIFA.id='';pintarRifa()" aria-label="Voltar para todas as rifas">‹ rifas</button>
+    <h3 id="rfTitulo">🎟️ Rifas</h3>
+  </div>
+  <div id="rfCorpo"></div>
+  <div class="rodape"><button type="button" class="bt primario" onclick="dlgRifa.close()">Fechar</button></div>
+</dialog>
+<!-- ====== 04/12/2026: VENDA RÁPIDA NO CELULAR (1 Quem · 2 O quê · 3 Como pagou) ======
+     Preenche o formulário de venda de sempre (#formVenda) por baixo — o salvarVenda grava. -->
+<dialog id="dlgVendaRapida" aria-label="Nova venda">
+  <div class="vr-top">
+    <button type="button" class="vr-x" onclick="fecharVendaRapida()" aria-label="Fechar">✕</button>
+    <h2>Nova venda</h2>
+    <label class="vr-data"><span id="vrDataTxt">hoje ✎</span><input type="date" id="vrData" onchange="vrDataMudou(this.value)" aria-label="Data da venda"></label>
+  </div>
+  <div class="vr-corpo" id="vrCorpo">
+    <section class="vr-sec" id="vrSecCli">
+      <h3><span class="vr-n" id="vrN1">1</span>Quem comprou?</h3>
+      <div id="vrCliEscolhida" hidden></div>
+      <div id="vrCliBusca">
+        <div class="vr-busca"><span aria-hidden="true">🔍</span><input id="vrCliTxt" placeholder="nome da cliente…" autocomplete="off" aria-label="Nome da cliente"
+          oninput="vrPintarCliLista()" onkeydown="vrCliTeclas(event)"></div>
+        <div id="vrCliLista" class="vr-chips"></div>
+      </div>
+    </section>
+    <section class="vr-sec" id="vrSecPeca">
+      <h3><span class="vr-n" id="vrN2">2</span>O que ela levou?<em id="vrNPecas"></em></h3>
+      <div id="vrItens"></div>
+      <div class="vr-linha">
+        <div class="vr-busca"><span aria-hidden="true">🔍</span><input id="vrPecaTxt" placeholder="buscar peça…" autocomplete="off" aria-label="Buscar peça"
+          oninput="vrPintar()" onkeydown="vrPecaTeclas(event)"><button type="button" class="vr-limpa" id="vrPecaLimpa" hidden onclick="vrLimparBusca()" aria-label="Limpar a busca">✕</button></div>
+        <button type="button" class="vr-bip" id="vrBip" hidden onclick="abrirCamera()" aria-label="Ler o código com a câmera">📷</button>
+        <button type="button" class="vr-bip" id="vrNfc" hidden onclick="abrirNfcVenda()" aria-label="Aproximar a etiqueta NFC">📳</button>
+      </div>
+      <div id="vrPecas"></div>
+    </section>
+    <section class="vr-sec" id="vrSecPag">
+      <h3><span class="vr-n" id="vrN3">3</span>Como pagou?</h3>
+      <div class="vr-pagto" id="vrPagto"></div>
+      <div id="vrPagMais"></div>
+    </section>
+    <button type="button" class="vr-completo" onclick="vrFormularioCompleto()">abrir o formulário completo (cupom, acréscimo, parcelas à mão…)</button>
+  </div>
+  <div class="vr-rodape">
+    <div class="vr-tot"><div><small>Total</small><b id="vrTotal">R$ 0,00</b><small id="vrTotDica"></small></div>
+      <button type="button" class="vr-salvar off" id="vrBtSalvar" onclick="vrSalvar()">Salvar venda</button></div>
+    <button type="button" class="vr-mais" id="vrMaisBt" onclick="vrMaisDetalhes()">＋ desconto · observação · data · onde vendeu</button>
+  </div>
+  <div class="vr-fundo" id="vrFeitoFundo" hidden></div>
+  <div class="vr-folha" id="vrFeito" hidden role="status">
+    <div class="ok">✓</div><h3>Venda salva!</h3><p id="vrFeitoTxt"></p>
+    <div id="vrFeitoBts"></div>
+  </div>
+</dialog>
 <dialog id="dlgVerFoto" onclick="if(event.target===this)this.close()">
   <div class="vf-palco" ontouchstart="verFotoToque(event)" ontouchend="verFotoToque(event,1)">
     <img id="vfImg" alt="">
@@ -4506,6 +4753,7 @@ function gradeMudou(pref){
   // ficava repetida (e ao salvar ela é apagada — a peça tem várias cores)
   const cb=$(pref+'CorBox');if(cb)cb.hidden=eixosDoForm(pref).indexOf('cor')>=0;
   $(pref+'EstoqueBox').style.display=on?'none':'';
+  if(pref==='p'&&typeof pintarPartesBox==='function')pintarPartesBox();
   if(on&&!linhasGrade(pref).length)linhasGrade(pref).push({id:novoId(),tamanho:'',cor:null,estoque:0});
   if(on)renderLinhasGrade(pref);
 }
@@ -4818,7 +5066,9 @@ function cabecalhoProdutos(){
   const avisos=(al?`<button type="button" class="bd fiadoP bd-clica" onclick="verEstoqueBaixo()" title="ver quais são">⚠️ ${al} com estoque baixo</button>`:'')
     +(se?`<button type="button" class="bd inv bd-clica" onclick="ui.p.dups=false;ui.p.semEst=true;renderProdutos()" title="peças que nunca tiveram a quantidade informada">📦 ${se} sem estoque informado</button>`:'')
     +(dup?`<button type="button" class="bd inv bd-clica" onclick="ui.p.semEst=false;ui.p.dups=true;renderProdutos()" title="cadastros que parecem ser a mesma peça">🔀 ${dup} repetido(s)</button>`:'');
+  const nRifas=typeof rifasAbertas==='function'?rifasAbertas().length:0;
   return `<div class="barra p-topo"><h2 style="margin:0">Produtos</h2><span class="esp"></span>
+    <button class="bt" id="pBtRifas" onclick="abrirRifas()" title="rifas: números vendidos, sorteio e prêmio" aria-label="Rifas">🎟️<span class="so-pc"> Rifas</span>${nRifas?` <span class="bd-n">${nRifas}</span>`:''}</button>
     <button class="bt" onclick="abrirEtiquetas()" title="código de barras para imprimir e colar na peça" aria-label="Etiquetas">🏷️<span class="so-pc"> Etiquetas</span></button>
     <button class="bt primario" onclick="abrirNovoProduto()">+ Novo<span class="so-pc"> produto</span></button></div>
     ${avisos?`<div class="p-alertas">${avisos}</div>`:''}`;
@@ -4855,6 +5105,7 @@ function parecidosCom(nome,ignorarId){
 function gruposDuplicados(){
   const por={};
   dados.produtos.forEach(p=>{
+    if(p.rifa)return;   // 04/12: rifa não é peça (tem tela própria)
     const k=chaveNome(p.nome);if(!k)return;
     (por[k]=por[k]||[]).push(p);
   });
@@ -5086,7 +5337,7 @@ function produtosFiltrados(){
   const textoDoProduto=p=>[p.nome,tipoNome(p.tipoId),nomeDe(C().categorias,p.catId,''),
     nomeDe(C().fornecedores,p.fornId,''),colecoesDoProduto(p).join(' '),
     coresDoProduto(p).map(c=>c.nome).join(' '),(p.variacoes||[]).map(v=>v.rotulo).join(' ')];
-  let ps=dados.produtos.filter(p=>
+  let ps=dados.produtos.filter(p=>!p.rifa&&
     casaBusca(textoDoProduto(p),termos)&&
     (!u.cat||p.catId===u.cat)&&
     (!u.tipo||p.tipoId===u.tipo)&&
@@ -5142,7 +5393,7 @@ function linhaProduto(p){
       <td class="num" data-rot="Preço">${+p.preco>0?precoNaLista(p):"—"}</td>
       <td class="num" data-rot="Custo">${p.custo!=null?fmt(p.custo):'<span class="mut">—</span>'}</td>
       <td class="num" data-rot="Margem">${marg!=null?`<span class="${marg>=0?'pos':'neg'}">${pct(marg)}</span>`:'<span class="mut">—</span>'}</td>
-      <td class="num ${al?'alerta-estoque':''}" data-rot="Estoque">${p.estoque==null?'<span class="mut">—</span><span class="so-cel mut"> sem contagem</span>':fmtN(p.estoque)+'<span class="so-cel"> em estoque</span>'+(al?' ⚠️':'')}${temGrade(p)?`<div class="grade-mini">${gradeResumo(p)}</div>`:''}</td>
+      <td class="num ${al?'alerta-estoque':''}" data-rot="Estoque">${p.estoque==null?'<span class="mut">—</span><span class="so-cel mut"> sem contagem</span>':fmtN(p.estoque)+'<span class="so-cel"> em estoque</span>'+(al?' ⚠️':'')}${typeof textoSoltas==='function'&&textoSoltas(p)?`<div class="p-soltas">+ ${esc(textoSoltas(p))}</div>`:''}${temGrade(p)?`<div class="grade-mini">${gradeResumo(p)}</div>`:''}</td>
       <td class="num mut" style="font-size:.78rem" data-rot="Cadastro">${cadastradoEm(p)?fmtData(cadastradoEm(p)):'—'}</td>
       <td data-rot="Status">${statusBadge(p.status)}${naLoja(p)?' <span class="bd ok" title="aparecendo no catálogo agora">🛍️</span>':''}</td>
       <td class="acoes">
@@ -5217,7 +5468,7 @@ function renderProdutosTab(){
   $('produtosTabela').innerHTML=`<div class="painel cartoes com-margem lista-prod"><div class="rolagem"><table>
     <thead><tr><th title="marque p/ ver os totais só deles">✓</th><th></th><th>Produto</th><th>Categoria</th><th class="num">Preço</th><th class="num">Custo</th><th class="num">Margem</th><th class="num">Estoque</th><th class="num">Cadastro</th><th>Status</th><th></th></tr></thead>
     ${corpo||`<tr><td colspan="11" class="centro">Nenhum produto encontrado.${filtrosAtivosProdutos()?' <button class="bt mini" onclick="limparFiltrosProdutos()">limpar filtros</button>':''}</td></tr>`}</table></div>
-    <div class="mut" style="font-size:.8rem;padding:.3rem .2rem">${ativos.length} com estoque · ${zerados.length} sem estoque · ${ps.length} de ${dados.produtos.length} produto(s)${u.estoque||u.cat||u.tipo||u.forn||u.col||u.status||u.ini||u.fim?' — filtrado':''}</div>
+    <div class="mut" style="font-size:.8rem;padding:.3rem .2rem">${ativos.length} com estoque · ${zerados.length} sem estoque · ${ps.length} de ${dados.produtos.filter(p=>!p.rifa).length} produto(s)${u.estoque||u.cat||u.tipo||u.forn||u.col||u.status||u.ini||u.fim?' — filtrado':''}</div>
     ${maisQueLimite?`<div class="centro"><button class="bt" onclick="ui.p.lim+=300;renderProdutosTab()">Mostrar mais</button></div>`:''}</div>`;
 }
 
@@ -5570,6 +5821,7 @@ function abrirNovoProduto(){
   // desmarcado por padrão: a maioria das peças é compra única e não se repõe
   $('pAvisarEstoque').checked=false;pAvisarMudou();renderColecoesChecks('p',[]);
   $('pInsProprios').checked=false;$('pInsBox').hidden=true;$('pInsWrap').hidden=true;insRows=[];renderInsumosProduto();
+  if(typeof partesNoForm==="function")partesNoForm(null);
   iniciarPaletaCor('p',null);
   prodFotos=[];prodVideo='';renderMidiaProduto();dlgProduto.showModal();
 }
@@ -5595,6 +5847,7 @@ function editarProduto(id){
   $('pTemGradeCor').checked=eixos.indexOf('cor')>=0;
   gradeRows=grade?p.variacoes.map(v=>Object.assign({},v)):[];
   gradeMudou('p');
+  if(typeof partesNoForm==="function")partesNoForm(p);
   iniciarPaletaCor('p',p.cor);
   prodFotos=(p.fotos||[]).slice();prodVideo=p.video||'';renderMidiaProduto();
   dlgProduto.showModal();
@@ -5618,6 +5871,12 @@ function salvarProduto(){
       .map(x=>({id:x.id||novoId(),nome:String(x.nome||'').trim()||'insumo',valor:r2(x.valor)||0})):[],
     cor:eixos.indexOf('cor')>=0&&usaGrade?null:lerCor('p'),fotos:prodFotos.slice(),video:prodVideo,variacoes,eixos:usaGrade?eixos:[]};
   if(!o.nome){toast('Informe o nome.');return;}
+  // 04/12 item 2: "também vendo separado" (só peça sem grade)
+  if(typeof partesDoForm==='function'){
+    const pt=partesDoForm(usaGrade,id?prodPorId(id):null);
+    if(!pt)return;
+    o.partes=pt.partes;o.soltas=pt.soltas;
+  }
   confirmarNomeRepetido(o.nome,id||null,()=>gravarProduto(id,o));
 }
 function gravarProduto(id,o){
@@ -5752,7 +6011,7 @@ function candidatosMesclar(){
   const p=prodPorId(MESCLA.id);if(!p)return [];
   // mesma normalização do nome: sem acento, sem plural e em qualquer ordem
   const ws=chaveNome(MESCLA.busca).split(' ').filter(Boolean);
-  let cs=dados.produtos.filter(x=>x.id!==p.id).map(x=>({p:x,af:afinidadeNome(p.nome,x.nome),k:chaveNome(x.nome)}));
+  let cs=dados.produtos.filter(x=>x.id!==p.id&&!x.rifa).map(x=>({p:x,af:afinidadeNome(p.nome,x.nome),k:chaveNome(x.nome)}));
   cs=ws.length?cs.filter(x=>ws.every(w=>x.k.indexOf(w)>=0)):cs.filter(x=>x.af>0);
   cs.sort((a,b)=>b.af-a.af||a.p.nome.localeCompare(b.p.nome,'pt-BR'));
   return cs.slice(0,ws.length?30:8).map(x=>x.p);
@@ -6353,7 +6612,7 @@ function promoNaForma(pr,formaId){const f=formaDaPromo(pr);return !f||(!!formaId
 function rotPromo(pr){const n=nomeFormaDaPromo(pr);return rotDesconto(pr)+(n?' no '+n:'');}
 /* a promoção que vale para a peça no dia (a de menor preço) — ou null */
 function promoDoProduto(p,dia,formaId){
-  if(!p||!(+p.preco>0))return null;
+  if(!p||!(+p.preco>0)||p.rifa)return null;   // número de rifa não entra em promoção
   let m=null;
   promocoes().forEach(pr=>{
     if(!promoValendo(pr,dia)||!promoPega(pr,p)||!promoNaForma(pr,formaId))return;
@@ -6657,7 +6916,7 @@ function vencParse(venc){
   const a=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):+hoje().slice(0,4);
   return a+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0');
 }
-function nomeItem(i){return i.nome+(i.tamanho?' (tam '+i.tamanho+')':'');}
+function nomeItem(i){return i.nome+(i.parteNome?' ('+i.parteNome+')':'')+(i.numeros&&i.numeros.length?' (nº '+i.numeros.join(', ')+')':'')+(i.tamanho?' (tam '+i.tamanho+')':'');}
 /* situação do item: ok = cobrado normalmente
    defeito   = não cobra do cliente e a peça NÃO volta ao estoque (perda sua)
    devolvido = não cobra e a peça VOLTA ao estoque (troca/desistência) */
@@ -6832,6 +7091,12 @@ function vCanalMudou(){
   vTaxaPadraoMudou();
 }
 function abrirNovaVenda(){
+  prepararNovaVenda();
+  renderItensVenda();vClienteMudou();vFormaMudou();recalcVenda();atualizarBarraBipe();dlgVenda.showModal();
+  setTimeout(()=>$('vCliente').focus(),50);
+}
+/* o formulário zerado para uma venda nova, sem abrir a janela (a venda rápida do celular usa ele por baixo) */
+function prepararNovaVenda(){
   window.VENDA_DO_PEDIDO=null;   // V15: só a venda aberta por "Registrar venda" do pedido online leva o vínculo
   if(typeof COBRANCA!=="undefined")COBRANCA.ok=null;   // V18: pagamento da hora é desta venda só
   window.VENDA_DA_ENCOMENDA=null;   // V19: só o "Fazer a venda" da encomenda marca
@@ -6843,8 +7108,6 @@ function abrirNovaVenda(){
   $('vDividir').checked=false;$('vParcBox').hidden=true;$('vVencUnicoBox').style.display='';
   $('vVencUnico').value='';V_VENC_AUTO='';$('vNparc').value=2;$('vLiquido').value='';acFechar();
   pintarAvisoDia('vData','vDataAviso');pintarAvisoDia('vVencUnico','vVencAviso');
-  renderItensVenda();vClienteMudou();vFormaMudou();recalcVenda();atualizarBarraBipe();dlgVenda.showModal();
-  setTimeout(()=>$('vCliente').focus(),50);
 }
 function editarVenda(id){
   window.VENDA_DO_PEDIDO=null;
@@ -6984,6 +7247,8 @@ function usarProdutoNoItem(i,p){
   // e da forma de pagamento escolhida (promoção só no Pix, V11)
   if(+p.preco>0)it.preco=it.precoAuto=precoDeVenda(p,dataVendaAtual(),formaVendaAtual());
   it.variacaoId=temGrade(p)?((p.variacoes[0]||{}).id||null):null;
+  it.parteId=null;it.parteNome='';it.numeros=null;
+  if(typeof prepararItemRifa==='function')prepararItemRifa(it,p);
   renderItensVenda();
   const row=$('vItensBody').children[i];
   if(row){const q=row.querySelector('.qtd');if(q)q.focus();}
@@ -7069,8 +7334,8 @@ function economiaPromoVenda(){
 }
 function renderItensVenda(){
   $('vItensBody').innerHTML=itensVenda.map((it,i)=>`<tr>
-    <td><input value="${esc(it.nome)}" placeholder="produto" autocomplete="off" oninput="itemVenda(${i},'nome',this.value);acAbrir(${i},this)" onfocus="acAbrir(${i},this)" onkeydown="acTeclas(event,()=>acAbrir(${i},this))" onblur="acBlur()">${it.produtoId?'':(it.nome.trim()?dicaItemNovo(it):'')}${gradeSelHTML(i)}${dicaPromoItem(it)}</td>
-    <td><input class="qtd" type="number" min="0" step="any" value="${it.qtd}" oninput="itemVenda(${i},'qtd',this.value)"></td>
+    <td><input value="${esc(it.nome)}" placeholder="produto" autocomplete="off" oninput="itemVenda(${i},'nome',this.value);acAbrir(${i},this)" onfocus="acAbrir(${i},this)" onkeydown="acTeclas(event,()=>acAbrir(${i},this))" onblur="acBlur()">${it.produtoId?'':(it.nome.trim()?dicaItemNovo(it):'')}${gradeSelHTML(i)}${typeof parteSelHTML==='function'?parteSelHTML(i):''}${dicaPromoItem(it)}${typeof rifaNumsHTML==='function'?rifaNumsHTML(i):''}</td>
+    <td><input class="qtd" type="number" min="0" step="any" value="${it.qtd}" oninput="itemVenda(${i},'qtd',this.value)"${it.numeros?' readonly title="a quantidade é a dos números escolhidos"':''}></td>
     <td><input class="prc" type="number" min="0" step="0.01" value="${it.preco}" oninput="itemVenda(${i},'preco',this.value)"></td>
     <td class="num">${itemCobra(it)?fmt((+it.qtd||0)*(+it.preco||0)):'<span class="riscado">'+fmt((+it.qtd||0)*(+it.preco||0))+'</span><div class="st-aviso">'+esc(ROT_STATUS[it.status]||'')+'</div>'}</td>
     <td class="acoes">${itemAcoesHTML(i)}</td>
@@ -7081,6 +7346,7 @@ function itemVenda(i,campo,val){
   const it=itensVenda[i],row=$('vItensBody').children[i];
   if(campo==='nome'){
     it.nome=val;
+    const prodAntes=it.produtoId;
     // só vincula sozinho se houver UM produto com esse nome (nomes repetidos exigem escolher na lista)
     const iguais=dados.produtos.filter(x=>x.nome.toLowerCase()===val.trim().toLowerCase());
     const p=iguais.length===1?iguais[0]:null;
@@ -7096,10 +7362,15 @@ function itemVenda(i,campo,val){
       const pg=it.produtoId?prodPorId(it.produtoId):null,sel=cell.querySelector('.grade-sel');
       if(pg&&temGrade(pg)){if(!it.variacaoId||!pg.variacoes.find(x=>x.id===it.variacaoId))it.variacaoId=(pg.variacoes[0]||{}).id||'';const h=gradeSelHTML(i);if(sel)sel.outerHTML=h;else cell.insertAdjacentHTML('beforeend',h);}
       else{it.variacaoId=null;if(sel)sel.remove();}
+      if(it.produtoId!==prodAntes){it.parteId=null;it.parteNome='';it.numeros=null;
+        const pc=prodPorId(it.produtoId);if(pc&&typeof prepararItemRifa==='function')prepararItemRifa(it,pc);}
+      cell.querySelectorAll('.parte-sel,.rifa-nums').forEach(e=>e.remove());
+      if(typeof parteSelHTML==='function')cell.insertAdjacentHTML('beforeend',parteSelHTML(i)+rifaNumsHTML(i));
     }
     pintarPromoItem(i);
     recalcVenda();
   } else if(campo==='variacao'){it.variacaoId=val;}
+  else if(campo==='parte'){escolherParteItem(it,val);renderItensVenda();}
   else if(campo==='status'){it.status=val;renderItensVenda();}
   else if(campo==='qtd'){it.qtd=val;if(row)row.children[3].textContent=fmt((+it.qtd||0)*(+it.preco||0));recalcVenda();}
   else if(campo==='preco'){it.preco=val;if(row)row.children[3].textContent=fmt((+it.qtd||0)*(+it.preco||0));pintarPromoItem(i);recalcVenda();}
@@ -7462,6 +7733,7 @@ function datasDasParcelas(base,n,c){
 function aplicarDatas(parc,base,c){const ds=datasDasParcelas(base,parc.length,c);parc.forEach((p,i)=>{p.venc=ds[i];});return parc;}
 function recalcVenda(){
   const total=totalVenda();
+  if(typeof VR!=='undefined'&&VR.aberta&&typeof vrPintar==='function')vrPintar();
   $('vSubtotal').textContent=fmt(subtotalVenda());$('vTotal').textContent=fmt(total);
   pintarPermuta();
   if(typeof pintarBotaoCobrar==="function")pintarBotaoCobrar();
@@ -7559,6 +7831,7 @@ function aplicarEstoque(v,sinal){
       p.estoque=somaGrade(p);
       dados.movEstoque.push({id:novoId(),data:hoje(),produtoId:p.id,variacaoId:it.variacaoId||null,tamanho:it.tamanho||'',tipo:sinal>0?'venda':'estorno',qtde:+it.qtd||0,obs:v.clienteNome||'',vendaId:v.id});
     }else if(p.estoque!=null){
+      if(it.parteId&&typeof aplicarEstoqueParte==='function'&&parteDe(p,it.parteId)){aplicarEstoqueParte(p,it,sinal,v);return;}
       p.estoque=r2(p.estoque-sinal*(+it.qtd||0));
       dados.movEstoque.push({id:novoId(),data:hoje(),produtoId:p.id,tipo:sinal>0?'venda':'estorno',qtde:+it.qtd||0,obs:v.clienteNome||'',vendaId:v.id});
     }
@@ -7567,6 +7840,7 @@ function aplicarEstoque(v,sinal){
 /* as conferências do começo do salvar — também valem ANTES de cobrar na hora (V18:
    Pix na tela / aproximação), para a cliente nunca pagar uma venda que não salva */
 function problemaAntesDeSalvar(cobrando){
+  if(typeof problemaRifaNaVenda==='function'){const pr=problemaRifaNaVenda();if(pr)return pr;}
   itensVenda=itensVenda.filter(i=>i.nome.trim()&&(+i.qtd>0));
   if(!itensVenda.length)return {toast:'Adicione ao menos um item com quantidade.'};
   // V14: sem a tabela de taxas, venda no cartão precisa do valor que cai na conta
@@ -7627,7 +7901,8 @@ function salvarVenda(){
     canalVendaId:localId?null:(($('vId').value&&(vendaPorId($('vId').value)||{}).canalVendaId)||null),
     canalId:canalSelecionado(),bandeiraId:bandeiraSelecionada(),parcelasCartao:parcCartaoSel(),taxaPercManual:null,
     liquidoManual:$('vTaxaBox').hidden?null:liquidoManualVenda(),
-    itens:itensVenda.map(i=>({produtoId:i.produtoId,variacaoId:i.variacaoId||null,tamanho:i.tamanho||'',nome:i.nome.trim(),qtd:+i.qtd||0,preco:r2(i.preco),custo:r2(i.custo),status:i.status||'ok'})),
+    itens:itensVenda.map(i=>({produtoId:i.produtoId,variacaoId:i.variacaoId||null,tamanho:i.tamanho||'',nome:i.nome.trim(),qtd:+i.qtd||0,preco:r2(i.preco),custo:r2(i.custo),status:i.status||'ok',
+      parteId:i.parteId||undefined,parteNome:i.parteId?(i.parteNome||''):undefined,numeros:(i.numeros&&i.numeros.length)?i.numeros.slice().sort((a,b)=>a-b):undefined})),
     // o custo do que voltou pro estoque não é custo da venda; o do defeito é (a peça se perdeu)
     totalBruto:sub,desconto:desc,descontoTipo:dsc.tipo,descontoValor:dsc.n,cupom:($('vCupom')&&$('vCupom').value)||'',ajusteTipo:aj.tipo,ajusteValor:aj.n,ajuste:ajValor,
     total,custoTotal:r2(itensVenda.filter(i=>!itemVoltaEstoque(i)).reduce((s,i)=>s+(+i.qtd||0)*(+i.custo||0),0)),
@@ -7696,7 +7971,7 @@ function salvarVenda(){
   concluir();
   }
   function concluir(){
-  let contaDe=null;
+  let contaDe=null;let salva=null;
   if(id){
     const v=vendaPorId(id);if(!v)return;
     const totalAntigo=r2(v.total),tinhaLanc=!!v.lancId;
@@ -7705,6 +7980,7 @@ function salvarVenda(){
     if(v.lancTaxaId){removerLanc(v.lancTaxaId);v.lancTaxaId=null;}
     removerRecebiveisDe(v.id);v.recebivelId=null;
     Object.assign(v,dv);
+    salva=v;
     if(receber)v.receber=receber;else{delete v.receber;lancarVendaAvista(v,forma);}
     aplicarEstoque(v,1);
     // venda à vista que diminuiu (item com defeito/devolvido): o dinheiro já tinha entrado
@@ -7725,6 +8001,7 @@ function salvarVenda(){
     toast('Venda atualizada ✓');
   }else{
     const v=Object.assign({id:novoId(),seq:novaSeq(),origem:'app',lancId:null},dv);
+    salva=v;
     if(receber)v.receber=receber;
     // docx V16 item 2: fiado novo de quem já devia → abre a conta dela para ajustar (abrirContaFiado)
     if(forma.ehFiado&&nome&&vendasEmAbertoDe(nome).length&&podeEscrever('fiado'))contaDe={nome,id:v.id};
@@ -7742,6 +8019,7 @@ function salvarVenda(){
   if(criados.length)setTimeout(()=>toast('Cadastrei no estoque: '+criados.join(', ')+'. Ajuste a categoria depois em Produtos.'),1400);
   if(typeof COBRANCA!=='undefined')COBRANCA.ok=null;   // o pagamento da hora já está na venda
   acFechar();salvar();dlgVenda.close();renderTudo();
+  if(salva&&typeof vrDepoisDeSalvar==='function')vrDepoisDeSalvar(salva);
   if(contaDe&&vendasEmAbertoDe(contaDe.nome).length>1)abrirContaFiado(contaDe.nome,contaDe.id);
   }
 }
@@ -7961,7 +8239,7 @@ function renderVendas(){
   if(!dados.vendas.length){
     $('tab-vendas').innerHTML=cabVendas()+`<div class="painel vazio-inicio"><div class="big">🛍️</div><p>Nenhuma venda registrada.</p>
       <p class="mut">Registre sua primeira venda. Se for Pix/dinheiro/cartão, ela entra sozinha no Financeiro; se for fiado, vai para o controle de Fiado.</p>
-      <div class="mt"><button class="bt primario" onclick="abrirNovaVenda()">+ Registrar primeira venda</button></div></div>`;
+      <div class="mt"><button class="bt primario" onclick="abrirVendaCelular()">+ Registrar primeira venda</button></div></div>`;
     return;
   }
   /* V14: igual a Produtos — o período e a busca à vista; os filtros pelas peças vendidas
@@ -7998,7 +8276,7 @@ function abrirFiltrosVendas(){
   const f=document.querySelector('#tab-vendas .v-filtros'),b=$('vBtFiltros');
   if(f)f.hidden=!ui.v.verFiltros;if(b)b.setAttribute('aria-expanded',String(!!ui.v.verFiltros));
 }
-function cabVendas(){return `<div class="barra"><h2 style="margin:0">Vendas</h2><span class="esp"></span><button class="bt primario" onclick="abrirNovaVenda()">+ Nova venda</button></div>`;}
+function cabVendas(){return `<div class="barra"><h2 style="margin:0">Vendas</h2><span class="esp"></span><button class="bt primario" onclick="abrirVendaCelular()">+ Nova venda</button></div>`;}
 function totalVendasEntre(ini,fim){
   const vs=dados.vendas.filter(v=>noPeriodo(v.data,ini,fim));
   return {total:r2(vs.reduce((s,v)=>s+(+v.total||0),0)),n:vs.length};
@@ -10926,7 +11204,8 @@ function iniciar(){
     trocarTab(b.dataset.tab);
   });
   // barra do celular: botão do meio registra venda; "Mais" abre o resto
-  if($('fabVenda'))$('fabVenda').onclick=()=>abrirNovaVenda();
+  // 04/12 item 7: no celular, a venda rápida (1 Quem · 2 O quê · 3 Como pagou)
+  if($('fabVenda'))$('fabVenda').onclick=()=>abrirVendaCelular();
   if($('btMais'))$('btMais').onclick=abrirMais;
   $('formVenda').onsubmit=e=>{e.preventDefault();salvarVenda();};
   $('vForma').onchange=vFormaMudou;
@@ -14194,7 +14473,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-04 22:27';
+const VERSAO_APP='2026-12-04 23:55';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
@@ -18565,7 +18844,7 @@ function pintarBotaoCobrar(){
   const L=lojaOn();
   // venda no Pix: a conta do Mercado Pago é perguntada uma vez; quando chega, o botão se redesenha
   if(formaEhPix($('vForma')&&$('vForma').value)&&nuvemOn()&&!L.mpBuscou&&!L.mpCarregando&&typeof carregarContaMP==='function')
-    carregarContaMP().then(()=>pintarBotaoCobrar()).catch(()=>{});
+    carregarContaMP().then(()=>{pintarBotaoCobrar();if(typeof VR!=='undefined'&&VR.aberta){VR.sig.pag='';vrPintar();}}).catch(()=>{});
   const m=modoCobrarNaHora(),t=aCobrarAgora();
   b.hidden=!m||!(t>=1);
   b.textContent=m==='pix'?'📱 Cobrar '+fmt(t)+' no Pix':m==='tap'?'📳 Cobrar '+fmt(t)+' por aproximação':'';
@@ -18683,7 +18962,7 @@ function acompanharPixNaTela(){
 function pixAprovadoNaTela(p,r){
   pararPixNaTela();gravarCobrancaPend(null);COBRANCA.pix=null;
   try{$('dlgCobrarNaHora').close();}catch(e){}
-  if(!$('dlgVenda').open&&p.venda)restaurarVenda(p.venda);
+  if(!vendaNaTela()&&p.venda)restaurarVenda(p.venda);
   // o dinheiro caiu no Mercado Pago: a venda vai para a forma e a conta dele (v35)
   if(typeof garantirFinanceiroSite==='function'){try{garantirFinanceiroSite();}catch(e){}}
   const sel=$('vForma');
@@ -18756,7 +19035,7 @@ function preencherLiquidoPelaTabela(){
 }
 function tapAprovada(p,volta){
   gravarCobrancaPend(null);
-  const aberta=$('dlgVenda').open&&COBRANCA.tapOrder===p.orderId;
+  const aberta=vendaNaTela()&&COBRANCA.tapOrder===p.orderId;
   COBRANCA.tapOrder='';
   if(!aberta)restaurarVenda(p.venda);
   COBRANCA.ok={tipo:'tap',orderId:p.orderId,nsu:volta.nsu||'',aut:volta.aut||'',bandeira:volta.bandeira||'',pago:p.valor,
@@ -18773,7 +19052,7 @@ function perguntarSeAprovou(p){
   confirmar('A cobrança de '+fmt(p.valor)+' por aproximação voltou sem a confirmação da InfinitePay.\n\nSe o app mostrou o pagamento APROVADO, toque em "Foi aprovada" e a venda é salva. Se não, a venda volta para a tela para cobrar de novo.',
     {titulo:'A cliente pagou?',ok:'Foi aprovada',cancelar:'Não foi'},
     ()=>{COBRANCA.perguntando=false;tapAprovada(p,{manual:true});},
-    ()=>{COBRANCA.perguntando=false;gravarCobrancaPend(null);COBRANCA.tapOrder='';if(!$('dlgVenda').open)restaurarVenda(p.venda);});
+    ()=>{COBRANCA.perguntando=false;gravarCobrancaPend(null);COBRANCA.tapOrder='';if(!vendaNaTela())restaurarVenda(p.venda);});
 }
 /* a volta do app: ?order_id=…&nsu=…&aut=…&card_brand=… (e warning= quando deu problema) */
 function lerVoltaDaAproximacao(){
@@ -18794,7 +19073,7 @@ async function retomarCobrancaPendente(){
     }
     if(volta.nsu&&!volta.aviso){tapAprovada(p,volta);return;}
     gravarCobrancaPend(null);COBRANCA.tapOrder='';
-    if(!$('dlgVenda').open)restaurarVenda(p.venda);
+    if(!vendaNaTela())restaurarVenda(p.venda);
     avisar('A cobrança por aproximação não foi concluída'+(volta.aviso?' ('+volta.aviso+')':'')+'. A venda continua aberta: cobre de novo ou salve de outro jeito.',{titulo:'Aproximação'});
     return;
   }
@@ -19076,7 +19355,7 @@ function salvarEncomenda(){
   // veio da venda ("Anotar como encomenda"): a peça sai da venda
   const daVenda=ENC_FORM.daVenda;ENC_FORM.daVenda=null;
   salvar();dlgEncomenda.close();
-  if(daVenda!=null&&$('dlgVenda').open&&itensVenda[daVenda]){
+  if(daVenda!=null&&vendaNaTela()&&itensVenda[daVenda]){
     itensVenda.splice(daVenda,1);if(!itensVenda.length)itensVenda=[{nome:'',produtoId:null,qtd:1,preco:0,custo:0}];
     renderItensVenda();recalcVenda();
     toast('Encomenda anotada ✓ — tirei a peça desta venda');
@@ -19288,6 +19567,1070 @@ function textoListaCompras(){
 function lcCopiar(){copiarTexto(textoListaCompras());}
 try{document.addEventListener('change',ev=>{if(ev.target&&ev.target.classList&&ev.target.classList.contains('chkLc'))lcAtualizar();});}catch(e){}
 try{$('formEncomenda').onsubmit=ev=>{ev.preventDefault();salvarEncomenda();};}catch(e){}
+
+/* ============================================================
+   PEDIDOS DE 04/12/2026 — os três rascunhos aprovados pelo Luan
+   ("pode criar a função no banco e seguir com os 3 rascunhos"):
+   item 2) VENDER SEPARADO — trio que sai só um par, conjunto que sai só o colar
+   item 3) RIFA — a Edilene fez uma rifa e vendeu números no fiado
+   item 7) VENDA RÁPIDA NO CELULAR — 1 Quem · 2 O quê · 3 Como pagou
+   Tudo por cima do formulário de venda de sempre (salvarVenda): estoque, fiado,
+   caixa, crédito, "cobrar na hora" e a conta do fiado continuam iguais.
+   ============================================================ */
+
+/* ---------- item 2: VENDER SEPARADO ----------
+   O produto ganha `partes` = [{id,qtd,nome,preco}] ("cada peça inteira vem com
+   3 × Par de brinco") e `soltas` = {idDaParte: quantas} (o que sobrou de uma
+   peça aberta). `estoque` continua sendo o de peças INTEIRAS — é o que a loja
+   online, a etiqueta e o resto do painel leem. Vender uma parte tira primeiro
+   das soltas; sem solta, "abre" uma inteira e o resto dela fica solto. Desfazer
+   a venda devolve a parte e, se as soltas completarem uma inteira, ela volta. */
+function partesDe(p){
+  if(!p||temGrade(p)||!Array.isArray(p.partes))return [];
+  return p.partes.filter(x=>x&&x.id&&String(x.nome||'').trim()&&(+x.qtd>0));
+}
+function temPartes(p){return partesDe(p).length>0;}
+function parteDe(p,id){return partesDe(p).find(x=>x.id===id)||null;}
+function soltasDe(p){
+  const s=(p&&p.soltas)||{},o={};
+  partesDe(p).forEach(x=>{const n=+s[x.id]||0;if(n>0)o[x.id]=n;});
+  return o;
+}
+/* custo de UMA parte: o custo da peça inteira repartido pelo preço de cada parte */
+function custoDaParte(p,x){
+  const c=+(p&&p.custo)||0;if(!c||!x)return 0;
+  const ps=partesDe(p),soma=ps.reduce((s,y)=>s+(+y.qtd)*(+y.preco||0),0);
+  if(soma>0)return r2(c*(+x.preco||0)/soma);
+  const n=ps.reduce((s,y)=>s+(+y.qtd),0);
+  return n?r2(c/n):0;
+}
+/* o nome da peça inteira: "trio", "conjunto"… (primeira palavra do nome ou o tipo) */
+var PALAVRAS_INTEIRA=['trio','conjunto','kit','jogo','dupla','combo','par','cartela','set'];
+function palavraInteira(p){
+  if(!p)return '';
+  const pega=t=>{const w=chaveBusca(String(t||'').trim().split(/\s+/)[0]||'');return PALAVRAS_INTEIRA.indexOf(w)>=0?w:'';};
+  return pega(p.nome)||(p.tipoId&&typeof tipoNome==='function'?pega(tipoNome(p.tipoId)):'');
+}
+function pluralPal(w){
+  w=String(w||'');if(!w)return w;
+  if(/ão$/i.test(w))return w.replace(/ão$/i,'ões');
+  if(/el$/i.test(w))return w.replace(/el$/i,'éis');
+  if(/al$/i.test(w))return w.replace(/al$/i,'ais');
+  if(/ol$/i.test(w))return w.replace(/ol$/i,'óis');
+  if(/il$/i.test(w))return w.replace(/il$/i,'is');
+  if(/[rz]$/i.test(w))return w+'es';
+  if(/m$/i.test(w))return w.replace(/m$/i,'ns');
+  if(/s$/i.test(w))return w;
+  return w+'s';
+}
+/* "Par de brinco" → "pares de brinco": só a primeira palavra vai para o plural */
+function pluralNome(nome){const ws=String(nome||'').trim().split(/\s+/);ws[0]=pluralPal(ws[0]);return ws.join(' ');}
+function qtdNome(n,nome){n=+n||0;const t=String(nome||'').toLowerCase();return fmtN(n)+' '+(Math.abs(n)===1?t:pluralNome(t));}
+function feminina(nome){const w=chaveBusca(String(nome||'').trim().split(/\s+/)[0]||'');return /a$/.test(w)&&w!=='dia';}
+function textoSoltas(p){
+  const s=soltasDe(p);
+  return partesDe(p).filter(x=>s[x.id]>0).map(x=>{const n=s[x.id];
+    return qtdNome(n,x.nome)+' '+(feminina(x.nome)?(n===1?'solta':'soltas'):(n===1?'solto':'soltos'));}).join(' + ');
+}
+function textoEstoquePartes(p){
+  const n=+(p&&p.estoque)||0,w=palavraInteira(p),s=textoSoltas(p);
+  const inteiras=w?qtdNome(n,w):fmtN(n)+(n===1?' inteira':' inteiras');
+  return inteiras+(s?' + '+s:'');
+}
+function maiuscula(t){t=String(t||'');return t.charAt(0).toUpperCase()+t.slice(1);}
+function rotInteira(p){const w=palavraInteira(p);return w?maiuscula(w)+(feminina(w)?' inteira':' inteiro'):'Peça inteira';}
+function rotParte(x){
+  if(!x)return '';const t=String(x.nome||'').trim().toLowerCase();
+  return +x.qtd>1?'Só 1 '+t:'Só '+(feminina(t)?'a ':'o ')+t;
+}
+/* venda no computador: a lista "Trio inteiro / Só 1 par" embaixo do nome da peça */
+function parteSelHTML(i){
+  const it=itensVenda[i],p=it&&it.produtoId&&prodPorId(it.produtoId);
+  if(!temPartes(p))return '';
+  const inteiro=precoDeVenda(p,dataVendaAtual(),formaVendaAtual());
+  const av=it.parteId?avisoParte(p,it):'';
+  return `<div class="parte-sel"><select onchange="itemVenda(${i},'parte',this.value)" aria-label="Inteira ou só uma parte">
+    <option value="">${esc(rotInteira(p))} (${fmt(inteiro)})</option>${partesDe(p).map(x=>`<option value="${esc(x.id)}"${x.id===it.parteId?' selected':''}>${esc(rotParte(x))} (${fmt(x.preco)})</option>`).join('')}</select>${av?`<small class="parte-aviso">${av}</small>`:''}</div>`;
+}
+function escolherParteItem(it,parteId){
+  const p=it&&it.produtoId&&prodPorId(it.produtoId);if(!p)return;
+  const x=parteId?parteDe(p,parteId):null;
+  if(x){it.parteId=x.id;it.parteNome=String(x.nome).trim();it.preco=r2(x.preco);it.precoAuto=null;it.custo=custoDaParte(p,x);}
+  else{it.parteId=null;it.parteNome='';it.preco=it.precoAuto=precoDeVenda(p,dataVendaAtual(),formaVendaAtual());it.custo=p.custo!=null?+p.custo:0;}
+}
+/* o que acontece com o estoque se esta venda for salva (só texto, não mexe em nada) */
+function avisoParte(p,it){
+  const x=parteDe(p,it&&it.parteId);if(!x||p.estoque==null)return '';
+  const q=+it.qtd||0,solta=+soltasDe(p)[x.id]||0;
+  if(q<=0)return '';
+  if($('vId')&&$('vId').value)return '';   // editando: o estoque já contou esta venda
+  if(solta>=q)return '✂️ Sai das soltas ('+qtdNome(solta,x.nome)+' → '+fmtN(solta-q)+').';
+  const sim=JSON.parse(JSON.stringify({estoque:p.estoque,partes:p.partes,soltas:p.soltas||{},nome:p.nome,tipoId:p.tipoId}));
+  const abre=Math.ceil((q-solta)/(+x.qtd)-1e-9);
+  mexerNasPartes(sim,x.id,q,1);
+  const w=palavraInteira(p);
+  return '✂️ Abre '+(w?qtdNome(abre,w):fmtN(abre)+(abre===1?' inteira':' inteiras'))+' — o estoque fica '+textoEstoquePartes(sim)+'.';
+}
+/* a conta das partes, sem registrar nada: sinal 1 = vendeu q partes; -1 = voltaram */
+function mexerNasPartes(p,parteId,q,sinal){
+  const x=parteDe(p,parteId);if(!x)return;
+  if(!p.soltas||typeof p.soltas!=='object')p.soltas={};
+  if(sinal>0){
+    const solta=+p.soltas[x.id]||0;
+    if(solta<q){
+      const abre=Math.ceil((q-solta)/(+x.qtd)-1e-9);
+      p.estoque=r2((+p.estoque||0)-abre);
+      partesDe(p).forEach(y=>{p.soltas[y.id]=r2((+p.soltas[y.id]||0)+abre*(+y.qtd));});
+    }
+    p.soltas[x.id]=r2((+p.soltas[x.id]||0)-q);
+  }else{
+    p.soltas[x.id]=r2((+p.soltas[x.id]||0)+q);
+    juntarSoltas(p);
+  }
+  limparSoltas(p);
+}
+/* as soltas completaram uma inteira (ex.: 3 pares de um trio): ela volta a ser inteira */
+function juntarSoltas(p){
+  const ps=partesDe(p);if(!ps.length||!p.soltas)return 0;
+  const k=Math.min.apply(null,ps.map(y=>Math.floor((+p.soltas[y.id]||0)/(+y.qtd))));
+  if(k>0){p.estoque=r2((+p.estoque||0)+k);ps.forEach(y=>{p.soltas[y.id]=r2((+p.soltas[y.id]||0)-k*(+y.qtd));});}
+  return k>0?k:0;
+}
+function limparSoltas(p){
+  if(!p.soltas)return;
+  const ids=partesDe(p).map(x=>x.id);
+  Object.keys(p.soltas).forEach(k=>{if(!(+p.soltas[k]>0)||ids.indexOf(k)<0)delete p.soltas[k];});
+}
+/* chamado pelo aplicarEstoque (part4) quando o item é uma parte */
+function aplicarEstoqueParte(p,it,sinal,v){
+  const x=parteDe(p,it.parteId);if(!x)return;
+  const q=+it.qtd||0,antes=+p.estoque||0;
+  mexerNasPartes(p,x.id,q,sinal);
+  dados.movEstoque.push({id:novoId(),data:hoje(),produtoId:p.id,tipo:sinal>0?'venda':'estorno',qtde:Math.abs(r2(antes-(+p.estoque||0))),
+    parteId:x.id,partes:q,obs:(v.clienteNome?v.clienteNome+' — ':'')+qtdNome(q,x.nome)+(sinal>0?' vendido(s) separado':' de volta'),vendaId:v.id});
+}
+
+/* --- cadastro: "✂️ Também vendo separado" --- */
+var partesRows=[],partesSoltasForm={};
+function partesNoForm(p){
+  partesRows=(p&&Array.isArray(p.partes)?p.partes:[]).map(x=>({id:x.id,qtd:x.qtd,nome:x.nome,preco:x.preco}));
+  partesSoltasForm=Object.assign({},(p&&p.soltas)||{});
+  if($('pSeparado'))$('pSeparado').checked=partesRows.length>0;
+  pintarPartesBox();
+}
+function pintarPartesBox(){
+  const box=$('pPartesBox');if(!box)return;
+  const grade=eixosDoForm('p').length>0;
+  box.hidden=grade;
+  const on=!!$('pSeparado').checked&&!grade;
+  $('pPartesCorpo').hidden=!on;
+  if(!on)return;
+  $('pPartesRows').innerHTML=(partesRows.length?'<div class="parte-cab"><span>Quantas</span><span>Parte</span><span>Preço de cada</span><span></span></div>':'')
+    +partesRows.map((x,i)=>`<div class="parte-row">
+      <input type="text" inputmode="numeric" value="${x.qtd==null?'':esc(String(x.qtd))}" aria-label="Quantas vêm na peça" oninput="parteRowSet(${i},'qtd',this.value)">
+      <input type="text" value="${esc(x.nome||'')}" placeholder="ex.: Par de brinco" aria-label="Nome da parte" oninput="parteRowSet(${i},'nome',this.value)">
+      <input type="text" inputmode="decimal" value="${x.preco==null||x.preco===''?'':esc(fmtNum(x.preco))}" placeholder="R$" aria-label="Preço de cada" oninput="parteRowSet(${i},'preco',this.value)">
+      <button type="button" class="bt mini" onclick="removerParteRow(${i})" aria-label="Tirar esta parte">✕</button></div>`).join('');
+  pintarSoltasForm();pintarDicaPartes();
+}
+function parteRowSet(i,campo,val){
+  const x=partesRows[i];if(!x)return;
+  if(campo==='qtd'){const n=parseInt(String(val).replace(/\D/g,''),10);x.qtd=isNaN(n)?null:n;}
+  else if(campo==='preco')x.preco=numDigitado(val);
+  else x.nome=val;
+  if(campo==='nome')pintarSoltasForm();
+  pintarDicaPartes();
+}
+function addParteRow(){partesRows.push({id:novoId(),qtd:1,nome:'',preco:null});pintarPartesBox();
+  const r=$('pPartesRows').querySelectorAll('.parte-row');const ult=r[r.length-1];if(ult){const c=ult.children[1];if(c)c.focus();}}
+function removerParteRow(i){partesRows.splice(i,1);pintarPartesBox();}
+function pSeparadoMudou(){
+  if($('pSeparado').checked&&!partesRows.length){
+    const nome=$('pNome').value,w=palavraInteira({nome,tipoId:$('pTipo').value});
+    const brinco=/brinco/i.test(nome);
+    if(w==='trio')partesRows=[{id:novoId(),qtd:3,nome:brinco?'Par de brinco':'',preco:null}];
+    else if(w==='conjunto')partesRows=[{id:novoId(),qtd:1,nome:'Colar',preco:null},{id:novoId(),qtd:1,nome:'Brinco',preco:null}];
+    else if(w==='dupla'||w==='par')partesRows=[{id:novoId(),qtd:2,nome:'',preco:null}];
+    else partesRows=[{id:novoId(),qtd:1,nome:'',preco:null},{id:novoId(),qtd:1,nome:'',preco:null}];
+  }
+  pintarPartesBox();
+}
+function pintarSoltasForm(){
+  const el=$('pSoltasBox');if(!el)return;
+  const ok=partesRows.filter(x=>String(x.nome||'').trim());
+  el.innerHTML=!ok.length?'':`<div class="p-soltas-form"><span class="mut">Soltas agora (fora das inteiras):</span>${ok.map(x=>`<label class="linha"><input type="text" inputmode="numeric" value="${+partesSoltasForm[x.id]||0}" aria-label="Soltas de ${esc(x.nome)}" oninput="partesSoltasForm['${esc(x.id)}']=parseInt(this.value)||0;pintarDicaPartes()"> ${esc(String(x.nome).trim().toLowerCase())}</label>`).join('')}</div>`;
+}
+function pintarDicaPartes(){
+  const el=$('pPartesDica');if(!el)return;
+  const ok=partesRows.filter(x=>String(x.nome||'').trim()&&+x.qtd>0);
+  if(!ok.length){el.textContent='';return;}
+  const est=numDigitado($('pEstoque').value),sim={nome:$('pNome').value,tipoId:$('pTipo').value,estoque:est==null?10:Math.max(1,est),
+    partes:ok.map(x=>({id:x.id,qtd:+x.qtd,nome:x.nome,preco:+x.preco||0})),soltas:Object.assign({},partesSoltasForm)};
+  const x=sim.partes[0];
+  const soma=r2(sim.partes.reduce((s,y)=>s+y.qtd*y.preco,0)),inteiro=numDigitado($('pPreco').value)||0;
+  mexerNasPartes(sim,x.id,1,1);
+  el.innerHTML=`Vendeu ${qtdNome(1,x.nome)} → o estoque fica <b>${esc(textoEstoquePartes(sim))}</b>. As soltas aparecem na venda e saem primeiro.`
+    +(soma>0&&inteiro>0?` <span class="mut">Separado, tudo junto dá ${fmt(soma)} (inteiro: ${fmt(inteiro)}).</span>`:'')
+    +' <span class="mut">Na loja online só aparece a peça inteira.</span>';
+}
+/* lido pelo salvarProduto: undefined = não vende separado; null = tem erro (já avisou) */
+function partesDoForm(usaGrade,pAntigo){
+  const on=!!($('pSeparado')&&$('pSeparado').checked)&&!usaGrade;
+  if(!on)return {partes:undefined,soltas:undefined};
+  const linhas=partesRows.filter(x=>String(x.nome||'').trim()||(x.preco!=null&&x.preco!==''));
+  if(!linhas.length){toast('Diga do que a peça é feita (ex.: 3 × Par de brinco) — ou desmarque "Também vendo separado".');return null;}
+  for(const x of linhas){
+    if(!String(x.nome||'').trim()){toast('Falta o nome de uma das partes.');return null;}
+    if(!(parseInt(x.qtd)>0)){toast('Diga quantas "'+esc(x.nome.trim())+'" vêm na peça inteira.');return null;}
+    if(x.preco==null||x.preco===''||!(+x.preco>=0)){toast('Falta o preço de "'+esc(x.nome.trim())+'" vendido separado.');return null;}
+  }
+  if(linhas.length===1&&parseInt(linhas[0].qtd)===1){toast('Com uma parte só, ela é a própria peça — diga quantas vêm (ex.: 3 pares) ou ponha a outra parte (ex.: colar + brinco).');return null;}
+  const partes=linhas.map(x=>({id:x.id||novoId(),qtd:parseInt(x.qtd),nome:String(x.nome).trim(),preco:r2(x.preco)}));
+  const soltas={};partes.forEach(x=>{const n=parseInt(partesSoltasForm[x.id])||0;if(n>0)soltas[x.id]=n;});
+  return {partes,soltas:Object.keys(soltas).length?soltas:undefined};
+}
+
+/* ---------- item 3: RIFA ----------
+   A rifa é um produto ESCONDIDO (oculto na loja, sem estoque, sem custo) com
+   `rifa` = {total, valor, premioId, premioTexto, sorteio, como, resultado,
+   entregue}. Cada número vendido é uma venda de verdade: o item guarda
+   `numeros` e a quantidade = quantos números. Por isso dá para pôr no fiado e
+   cobrar junto com o resto. "Entregar o prêmio" tira a peça do estoque numa
+   venda de R$ 0 — o custo dela entra no "Deu lucro?" e a conta da rifa fecha. */
+var COMO_SORTEIA=[['federal','Loteria Federal'],['aqui','Sorteio aqui no painel'],['outro','Outro jeito (roleta, bingo…)']];
+function ehRifa(p){return !!(p&&p.rifa&&typeof p.rifa==='object');}
+function rifasTodas(){return dados.produtos.filter(ehRifa);}
+function rifaAberta(p){return ehRifa(p)&&!p.rifa.resultado;}
+function rifasAbertas(){return rifasTodas().filter(rifaAberta);}
+function totalNumerosRifa(p){return Math.max(0,parseInt(p&&p.rifa&&p.rifa.total)||0);}
+/* número → {v,i} de quem comprou (sem a venda que está sendo editada) */
+function numerosDaRifa(id,ignorarVendaId){
+  const m={};
+  dados.vendas.forEach(v=>{
+    if(ignorarVendaId&&v.id===ignorarVendaId)return;
+    (v.itens||[]).forEach(i=>{if(i.produtoId===id&&itemCobra(i)&&Array.isArray(i.numeros))i.numeros.forEach(n=>{m[n]={v,i};});});
+  });
+  return m;
+}
+function situacaoNumero(x){return x&&x.v&&x.v.receber&&recAberto(x.v)>0.005?'fiado':'pago';}
+function resumoRifa(p){
+  const total=totalNumerosRifa(p),mapa=numerosDaRifa(p.id);
+  let vendeu=0,recebido=0,fiado=0;const pessoas={};
+  Object.keys(mapa).forEach(n=>{const x=mapa[n],pr=+x.i.preco||0;vendeu+=pr;if(situacaoNumero(x)==='fiado')fiado+=pr;else recebido+=pr;
+    pessoas[chaveBusca(x.v.clienteNome||'(sem nome)')]=1;});
+  const vendidos=Object.keys(mapa).length;
+  return {total,vendidos,livres:Math.max(0,total-vendidos),vendeu:r2(vendeu),recebido:r2(recebido),fiado:r2(fiado),pessoas:Object.keys(pessoas).length,mapa};
+}
+/* quem comprou: uma linha por pessoa, com os números e se ainda deve */
+function vendasDaRifa(p){
+  const mapa=numerosDaRifa(p.id),g={};
+  Object.keys(mapa).map(Number).sort((a,b)=>a-b).forEach(n=>{
+    const x=mapa[n],nome=x.v.clienteNome||'(sem nome)',k=chaveBusca(nome);
+    if(!g[k])g[k]={nome,nums:[],sit:'pago',tel:''};
+    g[k].nums.push(n);if(situacaoNumero(x)==='fiado')g[k].sit='fiado';
+  });
+  return Object.keys(g).map(k=>g[k]);
+}
+function premioDaRifa(p){const id=p&&p.rifa&&p.rifa.premioId;return id?prodPorId(id)||null:null;}
+function nomePremio(p){const pr=premioDaRifa(p);return pr?pr.nome:String((p&&p.rifa&&p.rifa.premioTexto)||'').trim()||'—';}
+/* foto que representa a peça (a rifa usa a foto do prêmio) */
+function fotoDaPeca(p){if(!p)return '';if(ehRifa(p)){const pr=premioDaRifa(p);return pr?fotoCapa(pr):'';}return fotoCapa(p);}
+function premioEntregue(p){const e=p&&p.rifa&&p.rifa.entregue;return !!e&&(!e.vendaId||!!vendaPorId(e.vendaId));}
+
+/* --- na venda --- */
+function prepararItemRifa(it,p){
+  if(!ehRifa(p))return;
+  it.numeros=[];it.qtd=0;it.preco=it.precoAuto=r2(p.rifa.valor);it.custo=0;it.variacaoId=null;
+}
+function gradeNumerosHTML(p,meus,ignorarVendaId,acao,modo){
+  const tot=totalNumerosRifa(p),mapa=numerosDaRifa(p.id,ignorarVendaId),eu={};
+  (meus||[]).forEach(n=>{eu[n]=1;});
+  let h='';
+  for(let n=1;n<=tot;n++){
+    const x=mapa[n],on=acao.replace(/#N#/g,n);
+    if(modo==='rifa')h+=`<button type="button" class="${x?situacaoNumero(x):''}" onclick="${on}"${x?` title="${esc(x.v.clienteNome||'sem nome')}"`:''}>${n}</button>`;
+    else if(x)h+=`<span class="vend" title="${esc(x.v.clienteNome||'sem nome')}">${n}</span>`;
+    else h+=`<button type="button"${eu[n]?' class="eu"':''} onclick="${on}">${n}</button>`;
+  }
+  return `<div class="rf-grade${tot>100?' muitos':''}">${h}</div>`;
+}
+function rifaLegendaVenda(p,meus,vid){
+  const livres=totalNumerosRifa(p)-Object.keys(numerosDaRifa(p.id,vid)).length-meus.length;
+  return `<div class="rf-leg"><span><i class="eu"></i>dela${meus.length?' ('+meus.join(', ')+')':''}</span><span><i class="vend"></i>já vendido</span><span><i></i>livre — ${fmtN(Math.max(0,livres))} sobrando</span></div>`;
+}
+function rifaNumsHTML(i){
+  const it=itensVenda[i],p=it&&it.produtoId&&prodPorId(it.produtoId);
+  if(!ehRifa(p)||!Array.isArray(it.numeros))return '';
+  const meus=it.numeros.slice().sort((a,b)=>a-b),vid=($('vId')&&$('vId').value)||null;
+  return `<div class="rifa-nums"><div class="rf-tit">🎟️ ${meus.length?'Números dela: <b>'+meus.join(', ')+'</b>':'Toque nos números que ela escolheu:'}</div>`
+    +gradeNumerosHTML(p,meus,vid,'rifaToggleNum('+i+',#N#)','venda')+rifaLegendaVenda(p,meus,vid)+'</div>';
+}
+function rifaToggleNum(i,n){
+  const it=itensVenda[i];if(!it)return;
+  const p=prodPorId(it.produtoId);if(!ehRifa(p))return;
+  if(!Array.isArray(it.numeros))it.numeros=[];
+  const k=it.numeros.indexOf(n);
+  if(k>=0)it.numeros.splice(k,1);
+  else{
+    const x=numerosDaRifa(p.id,($('vId')&&$('vId').value)||null)[n];
+    if(x){toast('O nº '+n+' já é de '+esc(x.v.clienteNome||'outra pessoa')+'.');return;}
+    if(itensVenda.some((o,j)=>j!==i&&o.produtoId===p.id&&Array.isArray(o.numeros)&&o.numeros.indexOf(n)>=0)){toast('O nº '+n+' já está nesta venda.');return;}
+    it.numeros.push(n);
+  }
+  it.qtd=it.numeros.length;
+  renderItensVenda();
+}
+/* conferência do salvar (problemaAntesDeSalvar, part4) */
+function problemaRifaNaVenda(){
+  const vid=($('vId')&&$('vId').value)||null,usados={};
+  for(const it of itensVenda){
+    const p=it.produtoId&&prodPorId(it.produtoId);if(!ehRifa(p))continue;
+    const nums=Array.isArray(it.numeros)?it.numeros:[];
+    if(!nums.length)return {toast:'Escolha os números da '+esc(p.nome)+' (toque nos números livres) — ou tire a rifa da venda.'};
+    if(!vid&&p.rifa.resultado)return {msg:'A '+p.nome+' já foi sorteada (nº '+p.rifa.resultado.numero+'). Não dá para vender mais números dela.',titulo:'Rifa'};
+    const mapa=numerosDaRifa(p.id,vid),tot=totalNumerosRifa(p);
+    const fora=nums.filter(n=>!(n>=1&&n<=tot));
+    if(fora.length)return {msg:'A '+p.nome+' vai do 1 ao '+tot+' — o número '+fora.join(', ')+' não existe.',titulo:'Rifa'};
+    const ja=nums.filter(n=>mapa[n]||usados[p.id+':'+n]);
+    if(ja.length)return {msg:'O'+(ja.length>1?'s números ':' número ')+ja.join(', ')+(ja.length>1?' já foram vendidos':' já foi vendido')
+      +(mapa[ja[0]]?' para '+(mapa[ja[0]].v.clienteNome||'outra pessoa'):'')+'. Escolha outro'+(ja.length>1?'s':'')+'.',titulo:'Rifa'};
+    nums.forEach(n=>{usados[p.id+':'+n]=1;});
+  }
+  return null;
+}
+
+/* --- a tela das rifas (Produtos → 🎟️ Rifas) --- */
+var RIFA={id:'',voltar:''};
+function abrirRifas(id){
+  RIFA.id=id||'';
+  pintarRifa();
+  const d=$('dlgRifa');if(d&&!d.open)d.showModal();
+}
+function pintarRifa(){
+  const d=$('dlgRifa');if(!d)return;
+  const p=RIFA.id&&prodPorId(RIFA.id);
+  if(RIFA.id&&!ehRifa(p))RIFA.id='';
+  $('rfTitulo').textContent=ehRifa(p)?'🎟️ '+p.nome:'🎟️ Rifas';
+  $('rfVoltar').hidden=!ehRifa(p);
+  $('rfCorpo').innerHTML=ehRifa(p)?rifaDetalheHTML(p):listaRifasHTML();
+}
+function listaRifasHTML(){
+  const rs=rifasTodas().sort((a,b)=>(rifaAberta(a)?0:1)-(rifaAberta(b)?0:1)||String(b.criadoEm||'').localeCompare(String(a.criadoEm||'')));
+  const pode=podeEscrever('estoque');
+  return (pode?'<button type="button" class="bt primario rf-nova" onclick="novaRifa()">＋ Nova rifa</button>':'')
+    +(!rs.length?'<p class="mut2" style="margin:.8rem 0">Nenhuma rifa ainda. Crie uma: cada número vendido vira uma venda — e dá para pôr no fiado.</p>'
+    :rs.map(p=>{const r=resumoRifa(p),f=fotoDaPeca(p),pc=r.total?Math.round(r.vendidos/r.total*100):0;
+      return `<button type="button" class="rf-card" onclick="abrirRifas('${esc(p.id)}')">${f?`<img src="${esc(f)}" alt="">`:'<span class="rf-ph">🎟️</span>'}
+        <span class="rf-card-tx"><b>${esc(p.nome)}</b><small>Prêmio: ${esc(nomePremio(p))}${p.rifa.sorteio?' · sorteio '+fmtData(p.rifa.sorteio).slice(0,5):''}</small>
+        ${p.rifa.resultado?`<small class="rf-st ok">🏆 Sorteada: nº ${p.rifa.resultado.numero} — ${esc(p.rifa.resultado.clienteNome||'sem nome')}${premioEntregue(p)?' · prêmio entregue':''}</small>`
+          :`<span class="rf-barra"><i style="width:${pc}%"></i></span><small>${fmtN(r.vendidos)} de ${fmtN(r.total)} vendidos · ${fmt(r.vendeu)}</small>`}</span></button>`;}).join(''))
+    +'<p class="mut rf-nota">A rifa não aparece na loja online nem na lista de produtos. Cada número vendido é uma venda normal: entra no Resumo e, no fiado, na conta da cliente.</p>';
+}
+function rifaDetalheHTML(p){
+  const r=resumoRifa(p),R=p.rifa,f=fotoDaPeca(p),pc=r.total?Math.round(r.vendidos/r.total*100):0;
+  const pode=podeEscrever('estoque'),podeV=podeEscrever('vendas'),como=(COMO_SORTEIA.find(x=>x[0]===R.como)||[,''])[1];
+  const topo=`<div class="rf-premio">${f?`<img src="${esc(f)}" alt="">`:'<span class="rf-ph">🎁</span>'}<div><h4>${esc(p.nome)}</h4>
+    <small>Prêmio: ${esc(nomePremio(p))} · ${fmt(R.valor)} cada número${R.sorteio?' · sorteio '+fmtData(R.sorteio).slice(0,5):''}${como?' ('+esc(como)+')':''}</small></div></div>`;
+  let meio;
+  if(R.resultado){
+    const g=R.resultado,x=r.mapa[g.numero],deve=x&&situacaoNumero(x)==='fiado';
+    const entregue=premioEntregue(p);
+    meio=`<div class="rf-gan"><small>Número sorteado</small><div class="n">${g.numero}</div><b>${esc(g.clienteNome||'sem nome')}</b>
+        ${deve?'<br><small class="neg">ainda deve os números ('+fmt(recAberto(x.v))+' no fiado)</small>':''}</div>
+      <div class="rf-acoes">
+        ${entregue?`<span class="rf-ok">✓ Prêmio entregue em ${fmtData(R.entregue.em).slice(0,5)}</span>`
+          :(pode&&podeV?`<button type="button" class="bt primario rf-largo" onclick="entregarPremio('${esc(p.id)}')">🏆 Entregar o prêmio</button>`:'')}
+        <button type="button" class="bt" onclick="avisarGanhadora('${esc(p.id)}')">📲 Avisar a ganhadora</button>
+        <button type="button" class="bt" onclick="copiarResultadoRifa('${esc(p.id)}')">📋 Resultado p/ o grupo</button>
+      </div>
+      ${!entregue&&pode?`<p class="rf-links"><a href="#" onclick="event.preventDefault();desfazerSorteio('${esc(p.id)}')">↩ desfazer o sorteio</a></p>`:''}`;
+  }else{
+    meio=`<div class="rf-conta"><b>${fmtN(r.vendidos)} de ${fmtN(r.total)} vendidos</b><span class="mut2">${fmtN(r.livres)} livres</span></div>
+      <div class="rf-barra"><i style="width:${pc}%"></i></div>
+      <div class="rf-kpis"><div>Vendeu<b>${fmt(r.vendeu)}</b></div><div>Recebido<b class="pos">${fmt(r.recebido)}</b></div><div>No fiado<b class="${r.fiado>0?'neg':''}">${fmt(r.fiado)}</b></div></div>
+      ${gradeNumerosHTML(p,[],null,"rifaToqueNumero('"+esc(p.id)+"',#N#)",'rifa')}
+      <div class="rf-leg"><span><i class="pago"></i>pago</span><span><i class="fiado"></i>no fiado</span><span><i></i>livre</span><span>toque no número: de quem é</span></div>
+      <div class="rf-acoes">
+        <button type="button" class="bt" onclick="copiarListaRifa('${esc(p.id)}')">📋 Copiar a lista para o grupo</button>
+        ${podeV?`<button type="button" class="bt" onclick="venderNumerosRifa('${esc(p.id)}')">＋ Vender números</button>`:''}
+        ${pode&&r.vendidos?`<button type="button" class="bt primario rf-largo" onclick="sortearRifa('${esc(p.id)}')">🎲 Sortear / anotar o número sorteado</button>`:''}
+      </div>`;
+  }
+  const quem=vendasDaRifa(p);
+  const lista=!quem.length?'':`<div class="rf-sec"><h4>Quem comprou <em>${quem.length} ${quem.length===1?'pessoa':'pessoas'}</em></h4>`
+    +quem.map(q=>`<div class="rf-quem"><span>${esc(q.nome)} <small>· nº ${q.nums.join(', ')}</small></span><small class="${q.sit==='fiado'?'neg':'pos'}">${q.sit==='fiado'?'fiado':'pago'}</small></div>`).join('')+'</div>';
+  let fechou='';
+  if(R.resultado){
+    const pr=premioDaRifa(p),custo=pr?r2(+pr.custo||0):null;
+    fechou=`<div class="rf-sec"><h4>Como a rifa fechou</h4>
+      <div class="rf-quem"><span>Números vendidos (${fmtN(r.vendidos)})</span><b>${fmt(r.vendeu)}</b></div>
+      ${custo!=null?`<div class="rf-quem"><span>− custo do prêmio</span><b>${fmt(-custo)}</b></div>
+      <div class="rf-quem fim"><span><b>Sobrou</b></span><b class="${r.vendeu-custo>=0?'pos':'neg'}">${fmt(r2(r.vendeu-custo))}</b></div>`
+        :'<p class="mut">Prêmio de fora do estoque: o custo dele não está no painel — lance a compra no Financeiro, se teve.</p>'}
+      ${pr?'<p class="mut rf-nota">"Entregar o prêmio" tira a peça do estoque e o custo dela entra no "Deu lucro?" — a conta da rifa fica certa.</p>':''}</div>`;
+  }
+  const rodape=pode?`<p class="rf-links"><a href="#" onclick="event.preventDefault();editarRifa('${esc(p.id)}')">✎ editar a rifa</a>${r.vendidos?'':` · <a href="#" onclick="event.preventDefault();excluirRifa('${esc(p.id)}')">excluir</a>`}</p>`:'';
+  return `<div class="rf-sec">${topo}${meio}</div>${fechou}${lista}${rodape}`;
+}
+function camposRifa(p){
+  const R=(p&&p.rifa)||{};
+  const prods=dados.produtos.filter(x=>!ehRifa(x)&&x.status!=='oculto').sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const premio=R.premioId&&prodPorId(R.premioId)?R.premioId:(R.premioTexto?'__fora':'');
+  return [
+    {id:'nome',rotulo:'Nome da rifa',valor:p?p.nome:'',exemplo:'ex.: Rifa de Natal',obrigatorio:true,max:80},
+    {id:'premio',rotulo:'Prêmio',tipo:'lista',valor:premio,pergunta:'Qual é o prêmio?',
+      opcoes:[['','— escolha o prêmio —'],['__fora','✍️ Um prêmio de fora do estoque (escrever)']].concat(prods.map(x=>[x.id,x.nome+(x.estoque!=null?' ('+fmtN(x.estoque)+' em estoque)':'')]))},
+    {id:'premioTexto',rotulo:'Qual é o prêmio?',valor:R.premioTexto||'',exemplo:'ex.: cesta de Natal',mostrarSe:v=>v.premio==='__fora',max:80},
+    {id:'valor',rotulo:'Valor de cada número (R$)',tipo:'numero',valor:R.valor!=null?R.valor:'',exemplo:'ex.: 10',obrigatorio:true},
+    {id:'total',rotulo:'Quantos números',tipo:'numero',valor:R.total||100,obrigatorio:true},
+    {id:'sorteio',rotulo:'Data do sorteio',tipo:'data',valor:R.sorteio||''},
+    {id:'como',rotulo:'Como sorteia',tipo:'lista',valor:R.como||'federal',opcoes:COMO_SORTEIA}
+  ];
+}
+function erroRifa(v,p){
+  if(!String(v.nome||'').trim())return 'Dê um nome para a rifa.';
+  if(!v.premio)return 'Escolha o prêmio (ou "um prêmio de fora do estoque").';
+  if(v.premio==='__fora'&&!String(v.premioTexto||'').trim())return 'Escreva qual é o prêmio.';
+  if(!(+v.valor>0))return 'Diga o valor de cada número.';
+  const t=+v.total;
+  if(!(t>=2&&t<=2000&&Math.round(t)===t))return 'A rifa precisa ter de 2 a 2.000 números (número inteiro).';
+  if(p){const m=Object.keys(numerosDaRifa(p.id)).map(Number);const mx=m.length?Math.max.apply(null,m):0;
+    if(t<mx)return 'Já foi vendido o número '+mx+' — a rifa não pode ter menos números que isso.';}
+  return '';
+}
+function novaRifa(){
+  if(!podeEscrever('estoque')){avisar('O seu acesso não permite criar rifas (precisa alterar Produtos).',{titulo:'Rifa'});return;}
+  pedir({titulo:'🎟️ Nova rifa',ok:'Criar rifa',
+    html:'<p class="mut" style="font-size:.82rem;margin:0">A rifa <b>não aparece na loja online</b>. Cada número vendido vira uma venda normal — <b>dá para pôr no fiado</b> e cobrar junto com o resto.</p>',
+    campos:camposRifa(null),validar:v=>erroRifa(v,null)},v=>salvarRifa(null,v));
+}
+function editarRifa(id){
+  const p=prodPorId(id);if(!ehRifa(p))return;
+  pedir({titulo:'✎ '+p.nome,ok:'Salvar',campos:camposRifa(p),validar:v=>erroRifa(v,p)},v=>salvarRifa(p,v));
+}
+function salvarRifa(p,v){
+  const erro=erroRifa(v,p);   // nos testes a janela não confere sozinha
+  if(erro){toast(erro);return;}
+  const dadosRifa={total:Math.round(+v.total),valor:r2(v.valor),premioId:v.premio==='__fora'?'':v.premio,
+    premioTexto:v.premio==='__fora'?String(v.premioTexto||'').trim():'',sorteio:v.sorteio||'',como:v.como||'federal'};
+  if(p){
+    Object.assign(p.rifa,dadosRifa);p.nome=String(v.nome).trim();p.preco=dadosRifa.valor;
+    toast('Rifa atualizada ✓');
+  }else{
+    p={id:novoId(),criadoEm:hoje(),nome:String(v.nome).trim(),catId:null,tipoId:null,fornId:null,status:'oculto',preco:dadosRifa.valor,custo:0,
+      estoque:null,minimo:0,descricao:'',avisarEstoque:false,semControleOk:true,colecaoIds:[],fotos:[],video:'',variacoes:[],eixos:[],
+      rifa:Object.assign(dadosRifa,{criadaEm:hoje(),resultado:null,entregue:null})};
+    dados.produtos.push(p);
+    toast('Rifa criada ✓ — agora é vender os números');
+  }
+  RIFA.id=p.id;salvar();renderTudo();
+  const d=$('dlgRifa');if(d&&!d.open)d.showModal();
+  pintarRifa();
+}
+function excluirRifa(id){
+  const p=prodPorId(id);if(!ehRifa(p))return;
+  if(dados.vendas.some(v=>(v.itens||[]).some(i=>i.produtoId===id))){avisar('Esta rifa já tem números vendidos — as vendas dela ficam. Para apagar, exclua antes as vendas em Vendas.',{titulo:'Rifa'});return;}
+  confirmar('Excluir a rifa "'+p.nome+'"?',{titulo:'Excluir rifa',ok:'Excluir',perigo:true},()=>{
+    dados.produtos=dados.produtos.filter(x=>x.id!==id);RIFA.id='';salvar();renderTudo();pintarRifa();toast('Rifa excluída');
+  });
+}
+/* abre a venda já com a rifa (e os números, se vieram da grade) */
+function venderNumerosRifa(id,nums){
+  const p=prodPorId(id);if(!ehRifa(p))return;
+  if(p.rifa.resultado){avisar('Esta rifa já foi sorteada.',{titulo:'Rifa'});return;}
+  if(!podeEscrever('vendas')){avisar('O seu acesso não permite registrar vendas.',{titulo:'Rifa'});return;}
+  const d=$('dlgRifa');if(d&&d.open)d.close();
+  RIFA.voltar=id;
+  if(vendaRapidaLigada()){abrirVendaRapida();vrPorProduto(p);}
+  else{abrirNovaVenda();usarProdutoNoItem(0,p);}
+  const it=itensVenda.find(x=>x.produtoId===p.id);
+  if(it&&nums&&nums.length){it.numeros=nums.slice();it.qtd=nums.length;renderItensVenda();}
+}
+function rifaToqueNumero(id,n){
+  const p=prodPorId(id);if(!ehRifa(p))return;
+  const x=numerosDaRifa(id)[n];
+  if(x){toast('Nº '+n+': <b>'+esc(x.v.clienteNome||'sem nome')+'</b> — '+(situacaoNumero(x)==='fiado'?'no fiado ('+fmt(recAberto(x.v))+' em aberto)':'pago'));return;}
+  if(p.rifa.resultado||!podeEscrever('vendas')){toast('Nº '+n+': livre');return;}
+  venderNumerosRifa(id,[n]);
+}
+function sorteioAleatorio(lista){
+  let r;try{const a=new Uint32Array(1);crypto.getRandomValues(a);r=a[0]/4294967296;}catch(e){r=Math.random();}
+  return lista[Math.min(lista.length-1,Math.floor(r*lista.length))];
+}
+function sortearRifa(id){
+  const p=prodPorId(id);if(!ehRifa(p))return;
+  const mapa=numerosDaRifa(id),vend=Object.keys(mapa).map(Number);
+  if(!vend.length){avisar('Nenhum número vendido ainda.',{titulo:'Sorteio'});return;}
+  pedir({titulo:'🎲 Sorteio — '+p.nome,ok:'Continuar',campos:[
+    {id:'modo',rotulo:'Como foi?',tipo:'lista',valor:p.rifa.como==='aqui'?'sortear':'anotar',pergunta:'Anotar o número (1) ou sortear aqui (2)?',
+      opcoes:[['anotar','Já saiu o número (Loteria, roleta…) — vou anotar'],['sortear','Sortear agora, aqui, entre os '+vend.length+' números vendidos']]},
+    {id:'numero',rotulo:'Número sorteado',tipo:'numero',mostrarSe:v=>v.modo==='anotar',exemplo:'ex.: 37'}
+  ]},v=>{
+    const n=v.modo==='sortear'?sorteioAleatorio(vend):Math.round(+v.numero);
+    if(!(n>=1&&n<=totalNumerosRifa(p))){avisar('Digite um número de 1 a '+totalNumerosRifa(p)+'.',{titulo:'Sorteio'});return;}
+    const x=mapa[n];
+    if(!x){avisar('O número '+n+' não foi vendido — ninguém ganha com ele. Confira o número. Se a regra da rifa for outra (ex.: o próximo vendido), anote o número de quem ganhou.',{titulo:'Sorteio'});return;}
+    const nome=x.v.clienteNome||'';
+    confirmar((v.modo==='sortear'?'🎉 Saiu o número '+n+'!\n\n':'')+'Nº '+n+' — '+(nome||'venda sem nome')+'. Anotar como resultado da rifa?',{titulo:'Resultado',ok:'Anotar'},()=>{
+      p.rifa.resultado={numero:n,em:hoje(),clienteNome:nome,vendaId:x.v.id,modo:v.modo};
+      salvar();renderTudo();RIFA.id=id;pintarRifa();toast('🏆 '+esc(nome||'Nº '+n)+' ganhou a rifa!');
+    });
+  });
+}
+function desfazerSorteio(id){
+  const p=prodPorId(id);if(!ehRifa(p)||!p.rifa.resultado)return;
+  if(premioEntregue(p)){avisar('O prêmio já foi entregue. Para desfazer, apague antes a venda do prêmio em Vendas.',{titulo:'Sorteio'});return;}
+  confirmar('Apagar o resultado (nº '+p.rifa.resultado.numero+') e voltar a rifa para antes do sorteio?',{titulo:'Desfazer o sorteio',ok:'Desfazer'},()=>{
+    p.rifa.resultado=null;p.rifa.entregue=null;salvar();renderTudo();pintarRifa();toast('Sorteio desfeito');
+  });
+}
+/* forma "de mentira" da venda do prêmio (R$ 0 não entra em caixa nenhum) */
+function formaDoPremio(){
+  const fs=C().formas.filter(f=>!f.ehFiado&&!f.usaCanal&&!formaEhPermuta(f));
+  return fs.find(f=>/dinheiro/i.test(f.nome||''))||fs[0]||C().formas.find(f=>!f.ehFiado)||C().formas[0];
+}
+function entregarPremio(id){
+  const p=prodPorId(id);if(!ehRifa(p)||!p.rifa.resultado)return;
+  if(premioEntregue(p)){toast('O prêmio já foi entregue.');return;}
+  const pr=premioDaRifa(p);
+  if(!pr){
+    confirmar('Marcar o prêmio ('+nomePremio(p)+') como entregue para '+(p.rifa.resultado.clienteNome||'a ganhadora')+'?',{titulo:'Entregar o prêmio',ok:'Entreguei'},()=>{
+      p.rifa.entregue={em:hoje(),vendaId:null};salvar();renderTudo();pintarRifa();toast('Prêmio entregue ✓');
+    });
+    return;
+  }
+  if(!podeEscrever('vendas')){avisar('O seu acesso não permite registrar vendas.',{titulo:'Entregar o prêmio'});return;}
+  if(temGrade(pr)){
+    pedir({titulo:'Entregar o prêmio',ok:'Entregar',campos:[{id:'va',rotulo:'Qual tamanho/cor do '+pr.nome+'?',tipo:'lista',valor:(pr.variacoes[0]||{}).id,
+      opcoes:pr.variacoes.map(x=>[x.id,x.rotulo+' ('+fmtN(x.estoque)+')'])}]},v=>registrarPremio(p,pr,v.va));
+    return;
+  }
+  confirmar('Entregar '+pr.nome+' para '+(p.rifa.resultado.clienteNome||'a ganhadora')+'?\n\nA peça sai do estoque e o custo dela ('+fmt(+pr.custo||0)+') entra no "Deu lucro?" — numa venda de R$ 0,00.',
+    {titulo:'Entregar o prêmio',ok:'Entregar'},()=>registrarPremio(p,pr,null));
+}
+function registrarPremio(p,pr,variacaoId){
+  const g=p.rifa.resultado,forma=formaDoPremio(),cli=g.clienteNome?clientePeloNome(g.clienteNome):null;
+  const va=variacaoId&&temGrade(pr)?pr.variacoes.find(x=>x.id===variacaoId):null;
+  const custo=pr.custo!=null?r2(+pr.custo):0;
+  const it={produtoId:pr.id,variacaoId:va?va.id:null,tamanho:va?va.rotulo:'',nome:pr.nome,qtd:1,preco:0,custo,status:'ok'};
+  const v={id:novoId(),seq:novaSeq(),origem:'rifa',lancId:null,data:hoje(),clienteId:cli?cli.id:null,clienteNome:g.clienteNome||'',localId:null,
+    formaId:forma?forma.id:null,canalVendaId:null,canalId:null,bandeiraId:null,parcelasCartao:1,taxaPercManual:null,liquidoManual:null,itens:[it],
+    totalBruto:0,desconto:0,descontoTipo:'valor',descontoValor:0,cupom:'',ajusteTipo:'valor',ajusteValor:0,ajuste:0,total:0,
+    custoTotal:custo,custoInsumos:custoInsumosDaVenda([it]),taxaValor:0,obs:'🏆 Prêmio da '+p.nome+' (nº '+g.numero+')',premioRifa:p.id};
+  dados.vendas.push(v);
+  aplicarEstoque(v,1);
+  p.rifa.entregue={em:hoje(),vendaId:v.id};
+  salvar();renderTudo();pintarRifa();
+  toast('🏆 Prêmio entregue ✓ — '+esc(pr.nome)+' saiu do estoque');
+}
+function nomeCurto(n){return String(n||'').split(' - ')[0].trim().split(/\s+/).slice(0,2).join(' ');}
+function textoListaRifa(p){
+  const R=p.rifa,mapa=numerosDaRifa(p.id),tot=totalNumerosRifa(p),larg=String(tot).length>2?3:2,livres=[];
+  const linhas=[];
+  for(let n=1;n<=tot;n++){
+    const x=mapa[n],num=String(n).padStart(larg,'0');
+    if(!x){livres.push(n);linhas.push(num+' -');continue;}
+    linhas.push(num+' - '+(nomeCurto(x.v.clienteNome)||'✓')+(situacaoNumero(x)==='pago'?' ✅':''));
+  }
+  const como=(COMO_SORTEIA.find(x=>x[0]===R.como)||[,''])[1];
+  return '🎟️ *'+p.nome+'*\n'
+    +'Prêmio: '+nomePremio(p)+'\n'
+    +'Cada número: '+fmt(R.valor)+(R.sorteio?' · Sorteio: '+fmtData(R.sorteio).slice(0,5)+(como&&R.como!=='outro'?' ('+como+')':''):'')+'\n\n'
+    +linhas.join('\n')
+    +(livres.length?'\n\nFaltam '+livres.length+(livres.length===1?' número: ':' números: ')+livres.join(', '):'\n\nTodos os números vendidos! 🎉')
+    +'\n✅ = pago';
+}
+function copiarListaRifa(id){const p=prodPorId(id);if(!ehRifa(p))return;copiarTexto(textoListaRifa(p));}
+function textoResultadoRifa(p){
+  const g=p.rifa.resultado;
+  return '🎉 *Resultado da '+p.nome+'*\n'
+    +'Número sorteado: *'+g.numero+'*\n'
+    +'Ganhadora: *'+(g.clienteNome||'—')+'*\n'
+    +'Prêmio: '+nomePremio(p)+'\n\n'
+    +'Obrigada a todas que participaram! 💛';
+}
+function copiarResultadoRifa(id){const p=prodPorId(id);if(!ehRifa(p)||!p.rifa.resultado)return;copiarTexto(textoResultadoRifa(p));}
+function avisarGanhadora(id){
+  const p=prodPorId(id);if(!ehRifa(p)||!p.rifa.resultado)return;
+  const g=p.rifa.resultado,c=g.clienteNome?clientePeloNome(g.clienteNome):null;
+  const msg='Oi, '+(nomeCurto(g.clienteNome).split(' ')[0]||'tudo bem')+'! 🎉\n\nVocê ganhou a *'+p.nome+'* com o número *'+g.numero+'*!\n'
+    +'Prêmio: '+nomePremio(p)+'\n\nVamos combinar a entrega? 💛';
+  window.open(linkWhats(c&&c.tel?foneWa(c.tel):'',msg),'_blank');
+}
+
+/* ---------- item 7: VENDA RÁPIDA NO CELULAR ----------
+   Uma tela só, em 3 passos (1 Quem comprou? · 2 O que ela levou? · 3 Como
+   pagou?), com o total e o Salvar sempre embaixo. Por baixo é o MESMO
+   formulário de venda (campos #v… e itensVenda): cada toque aqui preenche o
+   campo de lá e o salvarVenda de sempre grava. O computador continua com o
+   formulário completo; no celular ele fica a um toque ("abrir o formulário
+   completo"). */
+var VR={aberta:false,pag:'',venc:'',semNome:false,trocarCli:false,feita:null,ops:[],cliOps:[],sig:{}};
+function vendaRapidaLigada(){return telaEstreita();}
+/* botão de venda do celular, "Nova venda" e "Registrar primeira venda" */
+function abrirVendaCelular(){if(vendaRapidaLigada())abrirVendaRapida();else abrirNovaVenda();}
+/* a venda está aberta na tela (formulário completo OU venda rápida) — usado pelo "cobrar na hora" (part10) e pela encomenda (part11) */
+function vendaNaTela(){return !!($('dlgVenda')&&$('dlgVenda').open)||(VR.aberta&&!!($('dlgVendaRapida')&&$('dlgVendaRapida').open));}
+function abrirVendaRapida(){
+  const d=$('dlgVendaRapida');if(!d){abrirNovaVenda();return;}
+  prepararNovaVenda();
+  itensVenda=[];
+  $('vForma').selectedIndex=-1;
+  vFormaMudou();
+  Object.assign(VR,{aberta:true,pag:'',venc:'',semNome:false,trocarCli:false,feita:null,ops:[],cliOps:[],sig:{}});
+  $('vrCliTxt').value='';$('vrPecaTxt').value='';$('vrPecaLimpa').hidden=true;
+  $('vrFeito').hidden=true;$('vrFeitoFundo').hidden=true;
+  atualizarBarraBipe();
+  const semCod=$('vBipeBox').hidden;
+  $('vrBip').hidden=semCod||$('vBipeCam').hidden;
+  $('vrNfc').hidden=semCod||$('vBipeNfc').hidden;
+  pintarDataVR();
+  if(!d._ligado){
+    d._ligado=true;
+    d.addEventListener('cancel',e=>{e.preventDefault();fecharVendaRapida();});
+    d.addEventListener('close',()=>{if(!d.open)VR.aberta=false;});
+  }
+  vClienteMudou();
+  vrPintar();
+  if(!d.open)d.showModal();
+  const c=$('vrCorpo');if(c)c.scrollTop=0;
+}
+function fecharVendaRapida(forcar){
+  const d=$('dlgVendaRapida');
+  if(!forcar&&!VR.feita&&itensVenda.some(i=>i.produtoId||String(i.nome||'').trim())){
+    confirmar('Sair sem salvar esta venda?',{titulo:'Nova venda',ok:'Sair sem salvar',cancelar:'Continuar a venda',perigo:true},()=>fecharVendaRapida(true));
+    return;
+  }
+  VR.aberta=false;
+  if($('vrFeito'))$('vrFeito').hidden=true;if($('vrFeitoFundo'))$('vrFeitoFundo').hidden=true;
+  if(d&&d.open)d.close();
+  acFechar();
+}
+function vrPintar(){
+  if(!VR.aberta)return;
+  try{vrPintarCli();vrPintarItens();vrPintarPecas();vrPintarPag();vrPintarTotal();}
+  catch(e){console.error(e);}
+}
+function vrMudou(chave,valor){const s=JSON.stringify(valor);if(VR.sig[chave]===s)return false;VR.sig[chave]=s;return true;}
+
+/* --- 1 Quem comprou? --- */
+function clientesRecentes(n){
+  const out=[],vistos={};
+  dados.vendas.slice().sort(cmpDataDesc(v=>v.data||'',v=>v.seq)).some(v=>{
+    const nome=String(v.clienteNome||'').trim();if(!nome)return false;
+    const k=chaveBusca(nome);if(vistos[k])return false;
+    vistos[k]=1;out.push(nome);return out.length>=n;
+  });
+  return out;
+}
+function vrPintarCli(){
+  const nome=$('vCliente').value.trim(),escolhida=!VR.trocarCli&&(!!nome||VR.semNome);
+  $('vrN1').classList.toggle('ok',escolhida);$('vrN1').textContent=escolhida?'✓':'1';
+  $('vrCliEscolhida').hidden=!escolhida;$('vrCliBusca').hidden=escolhida;
+  if(!escolhida){if(vrMudou('cliLista',['busca',$('vrCliTxt').value,dados.clientes.length]))vrPintarCliLista();return;}
+  VR.sig.cliLista='';
+  const c=nome?clientePeloNome(nome):null,deve=nome?totalEmAbertoDe(nome):0;
+  if(!vrMudou('cli',[nome,VR.semNome,!!c,deve,c&&c.localId]))return;
+  const loc=c&&c.localId?localNome(c.localId):'';
+  $('vrCliEscolhida').innerHTML=!nome?`<div class="vr-cli"><span class="av">—</span><span class="tx">Sem nome<small>venda de balcão</small></span><button type="button" class="tr" onclick="vrTrocarCli()">trocar</button></div>`
+    :`<div class="vr-cli"><span class="av">${esc(nomeCurto(nome).charAt(0).toUpperCase())}</span><span class="tx">${esc(nome)}<small>${[loc,deve>0.005?'já deve '+fmt(deve):'',c?'':'cliente nova — entra no cadastro ao salvar'].filter(Boolean).map(esc).join(' · ')}</small></span><button type="button" class="tr" onclick="vrTrocarCli()">trocar</button></div>`
+      +(c?'':`<label class="vr-campo">Telefone dela <span class="mut">(opcional, ajuda na cobrança)</span><input id="vrTel" inputmode="tel" autocomplete="off" placeholder="(11) 9…" value="${esc($('vTelNovo').value)}" oninput="$('vTelNovo').value=this.value"></label>`);
+}
+function vrPintarCliLista(){
+  const t=$('vrCliTxt').value.trim(),el=$('vrCliLista');
+  VR.cliOps=[];
+  if(!t){
+    VR.cliOps=clientesRecentes(5);
+    el.innerHTML=(VR.cliOps.length?'<small>Compraram por último:</small>':'')
+      +VR.cliOps.map((n,k)=>`<button type="button" class="vr-chip" onclick="vrEscolherCli(${k})">${esc(nomeCurto(n))}</button>`).join('')
+      +'<button type="button" class="vr-chip" onclick="vrSemNome()">sem nome</button>';
+    return;
+  }
+  const termos=termosBusca(t);
+  const lista=dados.clientes.filter(c=>casaBusca([c.nome,c.apelido,c.tel],termos)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).slice(0,6);
+  VR.cliOps=lista.map(c=>c.nome);
+  const exata=lista.some(c=>chaveBusca(c.nome)===chaveBusca(t));
+  if(!exata)VR.cliOps.push(t);
+  el.innerHTML=lista.map((c,k)=>{const d=acDescricaoCliente(c);
+      return `<button type="button" class="vr-cli-op" onclick="vrEscolherCli(${k})"><b>${esc(c.nome)}</b>${d?`<small>${esc(d)}</small>`:''}</button>`;}).join('')
+    +(exata?'':`<button type="button" class="vr-cli-op nova" onclick="vrEscolherCli(${VR.cliOps.length-1})">＋ Cliente nova: <b>${esc(t)}</b></button>`);
+}
+function vrEscolherCli(k){
+  const nome=VR.cliOps[k];if(nome==null)return;
+  $('vCliente').value=nome;VR.semNome=false;VR.trocarCli=false;$('vrCliTxt').value='';
+  vClienteMudou();
+  if(formaAtualFiado())vrVencPadrao();
+  recalcVenda();
+}
+function vrSemNome(){$('vCliente').value='';VR.semNome=true;VR.trocarCli=false;$('vrCliTxt').value='';vClienteMudou();recalcVenda();}
+function vrTrocarCli(){
+  VR.trocarCli=true;$('vrCliTxt').value='';VR.sig.cliLista='';vrPintar();
+  setTimeout(()=>{try{$('vrCliTxt').focus();}catch(e){}},30);
+}
+function vrCliTeclas(e){
+  if(e.key==='Enter'){e.preventDefault();if(VR.cliOps.length)vrEscolherCli(0);}
+}
+
+/* --- 2 O que ela levou? --- */
+function textoBuscaPeca(p){
+  return [p.nome,tipoNome(p.tipoId),catNome(p.catId),p.cor&&p.cor.nome,(p.variacoes||[]).map(v=>v.rotulo).join(' ')];
+}
+function estoqueLivreTexto(p){
+  if(!p)return '';
+  if(ehRifa(p)){const r=resumoRifa(p);return fmtN(r.livres)+' números livres · '+fmt(p.rifa.valor)+' cada';}
+  if(temGrade(p))return fmtN(somaGrade(p))+' em estoque';
+  if(temPartes(p)&&p.estoque!=null)return textoEstoquePartes(p);
+  return p.estoque!=null?fmtN(p.estoque)+' em estoque':'sem contagem';
+}
+function temEstoqueVR(p){
+  if(ehRifa(p))return rifaAberta(p);
+  if(temGrade(p))return somaGrade(p)>0;
+  return p.estoque==null||+p.estoque>0||!!textoSoltas(p);
+}
+function vrMaisVendidas(n){
+  const lim=isoAddDias(hoje(),-60),cont={};
+  dados.vendas.forEach(v=>{if((v.data||'')<lim)return;(v.itens||[]).forEach(i=>{if(i.produtoId)cont[i.produtoId]=(cont[i.produtoId]||0)+(+i.qtd||1);});});
+  const ok=dados.produtos.filter(p=>!ehRifa(p)&&p.status!=='oculto'&&temEstoqueVR(p));
+  const top=ok.filter(p=>cont[p.id]).sort((a,b)=>(cont[b.id]-cont[a.id])||((fotoCapa(b)?1:0)-(fotoCapa(a)?1:0))).slice(0,n);
+  if(top.length<n){
+    const ja={};top.forEach(p=>{ja[p.id]=1;});
+    ok.filter(p=>!ja[p.id]).sort((a,b)=>String(b.criadoEm||'').localeCompare(String(a.criadoEm||''))).some(p=>{top.push(p);return top.length>=n;});
+  }
+  return top;
+}
+function vrFotoHTML(p,cls){
+  const f=fotoDaPeca(p);
+  return f?`<img class="${cls||''}" src="${esc(f)}" alt="" loading="lazy">`:`<span class="vr-ph ${cls||''}">${ehRifa(p)?'🎟️':'💍'}</span>`;
+}
+function vrPintarPecas(){
+  const t=$('vrPecaTxt').value.trim(),el=$('vrPecas');
+  $('vrPecaLimpa').hidden=!t;
+  const temItens=itensVenda.some(i=>i.produtoId||String(i.nome||'').trim());
+  $('vrPecaTxt').placeholder=temItens?'mais uma peça…':'buscar peça…';
+  const sigItens=itensVenda.map(i=>[i.produtoId,i.qtd,i.parteId]);
+  if(!vrMudou('pecas',[t,sigItens,dados.produtos.length,$('vForma').value,$('vData').value]))return;
+  VR.ops=[];
+  if(!t){
+    if(temItens){el.innerHTML='';return;}
+    const lista=rifasAbertas().concat(vrMaisVendidas(6)).slice(0,9);
+    VR.ops=lista.map(p=>p.id);
+    el.innerHTML=!lista.length?'':'<small class="vr-nota">'+(rifasAbertas().length?'Rifas e as que mais saem':'As que mais saem')+' — toque para pôr na venda:</small>'
+      +'<div class="vr-grade">'+lista.map((p,k)=>`<button type="button" class="vr-peca" onclick="vrAddIdx(${k})">${vrFotoHTML(p)}<span class="mais">+</span><span class="tx"><b>${fmt(ehRifa(p)?p.rifa.valor:precoDeVenda(p,dataVendaAtual(),formaVendaAtual()))}</b>${esc(p.nome)}</span></button>`).join('')+'</div>';
+    return;
+  }
+  const termos=termosBusca(t);
+  const ach=dados.produtos.filter(p=>(ehRifa(p)?rifaAberta(p):p.status!=='oculto')&&casaBusca(textoBuscaPeca(p),termos));
+  ach.sort((a,b)=>((ehRifa(b)?1:0)-(ehRifa(a)?1:0))||((casaBusca(b.nome,termos)?1:0)-(casaBusca(a.nome,termos)?1:0))
+    ||((temEstoqueVR(b)?1:0)-(temEstoqueVR(a)?1:0))||a.nome.localeCompare(b.nome,'pt-BR'));
+  const lista=ach.slice(0,12);
+  VR.ops=lista.map(p=>p.id);
+  const naVenda={};itensVenda.forEach(i=>{if(i.produtoId)naVenda[i.produtoId]=(naVenda[i.produtoId]||0)+(ehRifa(prodPorId(i.produtoId))?1:(+i.qtd||0));});
+  const exata=dados.produtos.some(p=>chaveBusca(p.nome)===chaveBusca(t));
+  el.innerHTML=(lista.length?'<small class="vr-nota">Toque para pôr na venda; tocar de novo soma mais uma.</small>':'<p class="vr-nota">Nenhuma peça com “'+esc(t)+'”.</p>')
+    +lista.map((p,k)=>`<button type="button" class="vr-res${temEstoqueVR(p)?'':' sem'}" onclick="vrAddIdx(${k})">${vrFotoHTML(p)}<span class="nm">${esc(p.nome)}<small>${esc(estoqueLivreTexto(p))}${p.catId?' · '+esc(catNome(p.catId)):''}</small></span>
+      <b class="pr">${fmt(ehRifa(p)?p.rifa.valor:precoDeVenda(p,dataVendaAtual(),formaVendaAtual()))}</b>${naVenda[p.id]?`<span class="vr-add na">✓ ${fmtN(naVenda[p.id])}</span>`:'<span class="vr-add">+</span>'}</button>`).join('')
+    +(exata?'':`<button type="button" class="vr-res nova" onclick="vrPecaNova()"><span class="vr-ph">＋</span><span class="nm">Vender “${esc(t)}” como peça nova<small>entra no cadastro ao salvar a venda</small></span></button>`);
+}
+function vrPecaTeclas(e){
+  if(e.key!=='Enter')return;
+  e.preventDefault();
+  const t=$('vrPecaTxt').value.trim();if(!t)return;
+  // leitor de código (pistola/Bluetooth) digita o número e dá Enter
+  if(/^\d{4,}$/.test(t)&&typeof acharPorCod==='function'&&acharPorCod(t)){biparNaVenda(t);$('vrPecaTxt').value='';vrPintar();return;}
+  if(VR.ops.length===1)vrAddIdx(0);
+}
+function vrLimparBusca(){$('vrPecaTxt').value='';vrPintar();try{$('vrPecaTxt').focus();}catch(e){}}
+function vrAddIdx(k){const p=prodPorId(VR.ops[k]);if(p)vrPorProduto(p);}
+function vrPorProduto(p){
+  if(!p)return;
+  if(ehRifa(p)&&itensVenda.some(i=>i.produtoId===p.id)){toast('A rifa já está na venda — escolha os números nela.');return;}
+  const ja=!ehRifa(p)&&!temGrade(p)?itensVenda.find(i=>i.produtoId===p.id&&!i.parteId):null;
+  if(ja){ja.qtd=(+ja.qtd||0)+1;renderItensVenda();return;}
+  itensVenda.push({nome:'',produtoId:null,qtd:1,preco:0,custo:0});
+  usarProdutoNoItem(itensVenda.length-1,p);
+}
+function vrPecaNova(){
+  const t=$('vrPecaTxt').value.trim();if(!t)return;
+  itensVenda.push({nome:t,produtoId:null,qtd:1,preco:0,custo:0});
+  $('vrPecaTxt').value='';
+  renderItensVenda();
+  vrPreco(itensVenda.length-1);
+}
+function semEstoqueLivreVR(it){
+  const p=it.produtoId&&prodPorId(it.produtoId);if(!p||ehRifa(p)||it.parteId)return false;
+  const res=(pid,vid)=>typeof reservadasDe==='function'?reservadasDe(pid,vid):0;
+  if(temGrade(p)){const va=(p.variacoes||[]).find(x=>x.id===it.variacaoId);return !!va&&(+va.estoque||0)-res(p.id,va.id)<=0;}
+  return p.estoque!=null&&(+p.estoque||0)-res(p.id,null)<=0;
+}
+function vrItemHTML(i){
+  const it=itensVenda[i],p=it.produtoId&&prodPorId(it.produtoId);
+  const rifa=ehRifa(p),q=+it.qtd||0;
+  let sub;
+  if(rifa)sub=(it.numeros&&it.numeros.length?fmtN(it.numeros.length)+(it.numeros.length===1?' número':' números'):'escolha os números')+' · '+fmt(p.rifa.valor)+' cada';
+  else if(!p)sub='peça nova — entra no cadastro ao salvar';
+  else if(it.parteId)sub=rotParte(parteDe(p,it.parteId));
+  else sub=estoqueLivreTexto(p);
+  let h=`<div class="vr-item">${p?vrFotoHTML(p):'<span class="vr-ph">＋</span>'}<span class="nm">${esc(it.nome||(p&&p.nome)||'')}<small>${esc(sub)}</small></span>`
+    +(rifa?`<button type="button" class="vr-tira" onclick="vrQtd(${i},-999)" aria-label="Tirar a rifa da venda">✕</button>`
+      :`<span class="vr-qtd"><button type="button" onclick="vrQtd(${i},-1)" aria-label="Menos uma">−</button><b>${fmtN(q)}</b><button type="button" onclick="vrQtd(${i},1)" aria-label="Mais uma">+</button></span>`)
+    +`<button type="button" class="vr-preco" onclick="vrPreco(${i})" aria-label="Mudar o preço"><u>${fmt(rifa?r2(q*(+it.preco||0)):+it.preco||0)}</u>${!rifa&&q>1?`<small>= ${fmt(r2(q*(+it.preco||0)))}</small>`:''}</button></div>`;
+  if(p&&temGrade(p))h+=`<div class="vr-chips vr-tam">${p.variacoes.map(v=>`<button type="button" class="vr-chip${v.id===it.variacaoId?' on':''}" onclick="vrVariacao(${i},'${esc(v.id)}')">${esc(v.rotulo)} <small>(${fmtN(v.estoque)})</small></button>`).join('')}</div>`;
+  if(p&&temPartes(p)){
+    const inteiro=precoDeVenda(p,dataVendaAtual(),formaVendaAtual());
+    h+=`<div class="vr-seg"><button type="button" class="${it.parteId?'':'on'}" onclick="vrParte(${i},'')">${esc(rotInteira(p))}<b>${fmt(inteiro)}</b></button>`
+      +partesDe(p).map(x=>`<button type="button" class="${x.id===it.parteId?'on':''}" onclick="vrParte(${i},'${esc(x.id)}')">${esc(rotParte(x))}<b>${fmt(x.preco)}</b></button>`).join('')+'</div>';
+    const av=it.parteId?avisoParte(p,it):'';
+    if(av)h+=`<div class="vr-aviso">${esc(av)}</div>`;
+  }
+  if(rifa){
+    const meus=(it.numeros||[]).slice().sort((a,b)=>a-b);
+    h+=`<div class="vr-rifa"><div class="rf-tit">Escolha os números dela:</div>${gradeNumerosHTML(p,meus,null,'rifaToggleNum('+i+',#N#)','venda')}${rifaLegendaVenda(p,meus,null)}</div>`;
+  }
+  const promo=dicaPromoItem(it);if(promo)h+=promo;
+  if(semEstoqueLivreVR(it)&&typeof podeMexerEnc==='function'&&podeMexerEnc()&&!window.VENDA_DA_ENCOMENDA)
+    h+=`<div class="vr-aviso">⚠️ Sem estoque. <a href="#" onclick="event.preventDefault();anotarDaVenda(${i})">📝 Anotar como encomenda</a> — ela leva quando chegar.</div>`;
+  return `<div class="vr-it">${h}</div>`;
+}
+function vrPintarItens(){
+  const idx=[];itensVenda.forEach((it,i)=>{if(it.produtoId||String(it.nome||'').trim())idx.push(i);});
+  const nPecas=idx.reduce((s,i)=>{const p=prodPorId(itensVenda[i].produtoId);return s+(ehRifa(p)?0:(+itensVenda[i].qtd||0));},0);
+  const nNums=idx.reduce((s,i)=>{const p=prodPorId(itensVenda[i].produtoId);return s+(ehRifa(p)?(+itensVenda[i].qtd||0):0);},0);
+  $('vrN2').classList.toggle('ok',idx.length>0);$('vrN2').textContent=idx.length?'✓':'2';
+  $('vrNPecas').textContent=[nPecas?fmtN(nPecas)+(nPecas===1?' peça':' peças'):'',nNums?fmtN(nNums)+(nNums===1?' número':' números'):''].filter(Boolean).join(' + ');
+  if(!vrMudou('itens',[itensVenda,$('vForma').value,$('vData').value,$('vId').value]))return;
+  $('vrItens').innerHTML=idx.map(vrItemHTML).join('');
+}
+function vrQtd(i,d){
+  const it=itensVenda[i];if(!it)return;
+  it.qtd=(+it.qtd||0)+d;
+  if(it.qtd<=0)itensVenda.splice(i,1);
+  renderItensVenda();
+}
+function vrPreco(i){
+  const it=itensVenda[i];if(!it)return;
+  pedir({titulo:'Preço de '+(it.nome||'peça'),ok:'OK',campos:[{id:'p',rotulo:'Preço de cada (R$)',tipo:'numero',valor:+it.preco||'',obrigatorio:true}]},v=>{
+    if(!(+v.p>=0)){toast('Digite o preço.');return;}
+    it.preco=r2(v.p);renderItensVenda();
+  });
+}
+function vrVariacao(i,id){const it=itensVenda[i];if(!it)return;it.variacaoId=id;renderItensVenda();}
+function vrParte(i,id){const it=itensVenda[i];if(!it)return;escolherParteItem(it,id);renderItensVenda();}
+
+/* --- 3 Como pagou? --- */
+function vrMapaFormas(){
+  const fs=C().formas||[],m={pix:null,din:null,cartoes:[],fiado:null,outras:[]};
+  fs.forEach(f=>{
+    if(/^forma-mp-/.test(f.id))return;   // as do Mercado Pago entram sozinhas (venda do site / Pix na tela)
+    if(f.ehFiado){if(!m.fiado)m.fiado=f;else m.outras.push(f);return;}
+    if(f.usaCanal){m.cartoes.push(f);return;}
+    if(!formaEhPermuta(f)&&/pix/i.test(f.nome||'')&&!m.pix){m.pix=f;return;}
+    if(!formaEhPermuta(f)&&/dinheiro|esp[eé]cie/i.test(f.nome||'')&&!m.din){m.din=f;return;}
+    m.outras.push(f);
+  });
+  return m;
+}
+function vrTipoDaForma(f){
+  if(!f)return '';
+  if(f.ehFiado)return 'fiado';
+  if(f.usaCanal)return 'cartao';
+  const m=vrMapaFormas();
+  if(m.pix&&m.pix.id===f.id||formaEhPix(f))return 'pix';
+  if(m.din&&m.din.id===f.id)return 'din';
+  return 'outra';
+}
+function vrForma(tipo){
+  const m=vrMapaFormas();
+  VR.pag=tipo;
+  if(tipo==='cartao'){
+    const atual=formaDe($('vForma').value);
+    vrUsarForma(atual&&atual.usaCanal?atual:m.cartoes[0]);
+  }else if(tipo==='outra'){
+    const atual=formaDe($('vForma').value);
+    if(!(atual&&vrTipoDaForma(atual)==='outra'))vrUsarForma(m.outras[0]);else vrPintar();
+  }else vrUsarForma(tipo==='pix'?m.pix:tipo==='din'?m.din:m.fiado);
+}
+function vrUsarFormaId(id){vrUsarForma(formaDe(id));}
+function vrUsarForma(f){
+  if(!f)return;
+  $('vForma').value=f.id;
+  if(f.ehFiado){$('vDividir').checked=false;$('vParcBox').hidden=true;$('vVencUnicoBox').style.display='';}
+  vFormaMudou();
+  if(f.ehFiado)vrVencPadrao();
+  recalcVenda();
+}
+/* fiado: começa no dia que ela paga (se anotado) ou em 30 dias */
+function vrVencPadrao(){
+  const c=clientePeloNome($('vCliente').value);
+  if($('vDividir').checked)return;
+  sugerirVencimento();
+  VR.venc=c&&typeof diaPagaDe==='function'&&diaPagaDe(c)?'paga':'30';
+}
+function vrVenc(k){
+  const data=$('vData').value||hoje();
+  VR.venc=k;
+  if(k==='2'||k==='3'){
+    $('vDividir').checked=true;$('vNparc').value=k;
+    $('vParcBox').hidden=false;$('vVencUnicoBox').style.display='none';
+    vGerarParcelas();
+  }else{
+    if($('vDividir').checked){$('vDividir').checked=false;$('vParcBox').hidden=true;$('vVencUnicoBox').style.display='';parcelasVenda=[];}
+    if(k==='paga')sugerirVencimento();
+    else if(k==='30'){$('vVencUnico').value=isoAddDias(data,30);vVencMudou();}
+    else if(k==='outra'&&!$('vVencUnico').value){$('vVencUnico').value=isoAddDias(data,30);vVencMudou();}
+  }
+  VR.sig.pag='';vrPintar();
+}
+function vrVencData(val){$('vVencUnico').value=val||'';vVencMudou();VR.venc='outra';VR.sig.pag='';vrPintar();}
+function vrPagMaisHTML(f,tipo){
+  const m=vrMapaFormas(),nome=$('vCliente').value.trim(),bc=$('vBtCobrar');
+  const cobrar=bc&&!bc.hidden?`<button type="button" class="vr-cobrar" onclick="cobrarNaHora()">${esc(bc.textContent)}</button>`:'';
+  const chipsForma=lista=>lista.length>1?`<div class="vr-chips">${lista.map(x=>`<button type="button" class="vr-chip${x.id===f.id?' on':''}" onclick="vrUsarFormaId('${esc(x.id)}')">${esc(x.nome)}</button>`).join('')}</div>`:'';
+  if(tipo==='cartao'){
+    let h=chipsForma(m.cartoes);
+    if(f.tipoCartao==='credito')h+=`<label class="vr-campo">Parcelado em <select id="vrParc" class="grade-sel" onchange="$('vParcCartao').value=this.value;vTaxaPadraoMudou()">${Array.from({length:MAX_PARC_CARTAO},(_,i)=>`<option value="${i+1}"${String(i+1)===$('vParcCartao').value?' selected':''}>${i+1}x${i===0?' (à vista)':''}</option>`).join('')}</select></label>`;
+    if(canais().length>1)h+=`<div class="vr-chips"><small>Maquininha / link:</small>${canais().map(c=>`<button type="button" class="vr-chip${c.id===$('vCanal').value?' on':''}" onclick="$('vCanal').value='${esc(c.id)}';vCanalMudou();VR.sig.pag='';vrPintar()">${esc(c.nome)}</button>`).join('')}</div>`;
+    if(!$('vTaxaBox').hidden)h+=`<label class="vr-campo">Vai cair na conta (R$) <input id="vrLiq" inputmode="decimal" autocomplete="off" placeholder="o valor que o app mostrou" value="${esc($('vLiquido').value)}" oninput="$('vLiquido').value=this.value;recalcVenda()"><small id="vrLiqDica" class="mut"></small></label>`;
+    return h+cobrar;
+  }
+  if(tipo==='pix')return cobrar?cobrar+'<p class="vr-nota">ou ela paga na sua chave Pix e você só salva.</p>':'';
+  if(tipo==='outra'){
+    let h=chipsForma(m.outras);
+    if(formaEhPermuta(f))h+=`<label class="vr-campo">O que vocês receberam em troca? <input id="vrPermuta" autocomplete="off" placeholder="ex.: sessões de fisioterapia" value="${esc($('vPermutaDesc').value)}" oninput="$('vPermutaDesc').value=this.value"></label>`;
+    return h;
+  }
+  if(tipo==='fiado'){
+    if(!nome)return '<div class="vr-aviso">No fiado, diga quem comprou (passo 1) — a compra fica na conta dela.</div>';
+    const c=clientePeloNome(nome),data=$('vData').value||hoje(),cc=s=>fmtData(s).slice(0,5);
+    const dp=c&&typeof diaPagaDe==='function'&&diaPagaDe(c)?proximaDataPaga(c,data):'';
+    const ops=[];
+    if(dp)ops.push(['paga',cc(dp)+' · dia que ela paga']);
+    ops.push(['30',cc(isoAddDias(data,30))+' · 30 dias'],['outra','📅 outra data'],['2','em 2×'],['3','em 3×']);
+    let h='<div class="vr-sub">Quando ela paga?</div><div class="vr-chips">'+ops.map(o=>`<button type="button" class="vr-chip${VR.venc===o[0]?' on':''}" onclick="vrVenc('${o[0]}')">${esc(o[1])}</button>`).join('')+'</div>';
+    if(VR.venc==='outra')h+=`<label class="vr-campo">Vence em <input type="date" id="vrVencData" value="${esc($('vVencUnico').value)}" onchange="vrVencData(this.value)"></label>`;
+    if($('vDividir').checked&&parcelasVenda.length>1)h+='<div class="vr-parcs">'+parcelasVenda.map((p,k)=>`<span>${k+1}ª <b>${fmt(p.valor)}</b> · ${cc(p.venc)}</span>`).join('')+'</div>';
+    else if($('vVencUnico').value&&VR.venc!=='outra')h+=`<p class="vr-nota">Vence ${fmtData($('vVencUnico').value)}.</p>`;
+    if(c&&typeof diaPagaTexto==='function'&&diaPagaTexto(c))h+=`<p class="vr-nota">💰 ela ${esc(diaPagaTexto(c))}</p>`;
+    const deve=totalEmAbertoDe(nome);
+    if(deve>0.005&&!$('vId').value)h+=`<div class="vr-info">💡 Ela já tem ${fmt(deve)} no fiado. Depois de salvar, a conta dela abre para juntar.</div>`;
+    return h;
+  }
+  return '';
+}
+function vrPintarPag(){
+  if(typeof pintarBotaoCobrar==='function')pintarBotaoCobrar();
+  const m=vrMapaFormas(),f=formaDe($('vForma').value),tipo=vrTipoDaForma(f);
+  if(tipo)VR.pag=tipo;
+  $('vrN3').classList.toggle('ok',!!f);$('vrN3').textContent=f?'✓':'3';
+  // o total mudou com o fiado dividido: refaz as parcelas iguais
+  if(f&&f.ehFiado&&$('vDividir').checked&&parcelasVenda.length>1){
+    const soma=r2(parcelasVenda.reduce((s,p)=>s+(+p.valor||0),0));
+    if(Math.abs(soma-totalVenda())>0.005)vGerarParcelas();
+  }
+  const bts=[['pix','💠','Pix',m.pix],['din','💵','Dinheiro',m.din],['cartao','💳','Cartão',m.cartoes[0]],['fiado','📒','Fiado',m.fiado]].filter(x=>x[3]);
+  if(m.outras.length)bts.push(['outra','➕','Outra',m.outras[0]]);
+  if(vrMudou('pagBts',[bts.map(x=>x[0]),tipo])){
+    $('vrPagto').style.gridTemplateColumns='repeat('+Math.min(bts.length,5)+',1fr)';
+    $('vrPagto').innerHTML=bts.map(x=>`<button type="button" class="vr-pg${tipo===x[0]?' on':''}" onclick="vrForma('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('');
+  }
+  const bc=$('vBtCobrar');
+  const sig=[f&&f.id,tipo,VR.venc,$('vCliente').value.trim(),bc&&bc.hidden,bc&&bc.textContent,$('vTaxaBox').hidden,$('vParcCartao').value,$('vCanal').value,
+    $('vDividir').checked?parcelasVenda.map(p=>[p.valor,p.venc]):$('vVencUnico').value,totalVenda()];
+  if(vrMudou('pag',sig))$('vrPagMais').innerHTML=f?vrPagMaisHTML(f,tipo):'';
+  const ld=$('vrLiqDica');if(ld)ld.innerHTML=$('vTaxaDica').innerHTML;
+}
+
+/* --- rodapé: total + Salvar --- */
+function vrFalta(){
+  const its=itensVenda.filter(i=>i.produtoId||String(i.nome||'').trim());
+  if(!its.length)return 'Escolha o que ela levou (passo 2).';
+  for(const it of its){const p=prodPorId(it.produtoId);if(ehRifa(p)&&!(it.numeros&&it.numeros.length))return 'Escolha os números da rifa.';}
+  if(!its.some(i=>+i.qtd>0))return 'Escolha o que ela levou (passo 2).';
+  const f=formaDe($('vForma').value);
+  if(!f)return 'Escolha como ela pagou (passo 3).';
+  if(f.ehFiado&&!$('vCliente').value.trim())return 'No fiado, diga quem comprou (passo 1).';
+  if(canalSelecionado()&&!f.ehFiado&&!$('vTaxaBox').hidden&&liquidoManualVenda()==null&&!(typeof COBRANCA!=='undefined'&&COBRANCA.ok))
+    return 'Digite quanto vai cair na conta (o valor que o app da maquininha mostra).';
+  return '';
+}
+function vrPintarTotal(){
+  const t=totalVenda(),d=descontoVenda(),aj=ajusteVenda();
+  $('vrTotal').textContent=fmt(t);
+  $('vrTotDica').textContent=[d>0?'desconto '+fmt(d):'',aj?(aj>0?'+ ':'− ')+fmt(Math.abs(aj)):'',$('vObs').value.trim()?'📝 obs.':''].filter(Boolean).join(' · ');
+  const falta=vrFalta();
+  $('vrBtSalvar').classList.toggle('off',!!falta);
+  $('vrBtSalvar').title=falta;
+}
+function vrSalvar(){
+  const falta=vrFalta();if(falta){toast(falta);return;}
+  if(formaAtualFiado()&&$('vDividir').checked){
+    const soma=r2(parcelasVenda.reduce((s,p)=>s+(+p.valor||0),0));
+    if(parcelasVenda.length<2||Math.abs(soma-totalVenda())>0.005)vGerarParcelas();
+  }
+  salvarVenda();
+}
+/* chamado pelo salvarVenda (part4) depois de gravar */
+function vrDepoisDeSalvar(v){
+  const p=RIFA.voltar&&(v.itens||[]).some(i=>i.produtoId===RIFA.voltar)?prodPorId(RIFA.voltar):null;
+  if(!VR.aberta){
+    // venda de rifa no computador: volta para a tela da rifa
+    if(ehRifa(p)){RIFA.voltar='';setTimeout(()=>{const cf=$('dlgContaFiado');if(!(cf&&cf.open))abrirRifas(p.id);},60);}
+    return;
+  }
+  VR.feita=v.id;
+  const f=formaDe(v.formaId),nome=nomeCurto(v.clienteNome);
+  const venc=v.receber?(recParcelas(v)[0]||{}).venc:'';
+  const n=v.receber?recParcelas(v).length:0;
+  $('vrFeitoTxt').innerHTML='<b>'+fmt(v.total)+'</b> '+(v.receber?'no fiado'+(nome?' da '+esc(nome):'')+(n>1?' · '+n+'×':'')+(venc?' · vence '+fmtData(venc).slice(0,5):'')
+    :'no '+esc((f&&f.nome)||'')+(nome?' · '+esc(nome):''));
+  $('vrFeitoBts').innerHTML=`<button type="button" class="vr-bt" onclick="abrirReciboVenda('${esc(v.id)}')">🧾 Recibo para mandar</button>`
+    +(ehRifa(p)?`<button type="button" class="vr-bt" onclick="fecharVendaRapida(true);abrirRifas('${esc(p.id)}')">🎟️ Ver a rifa</button>`:'')
+    +'<button type="button" class="vr-bt pri" onclick="abrirVendaRapida()">＋ Outra venda</button>'
+    +'<button type="button" class="vr-bt sem" onclick="fecharVendaRapida(true)">Pronto</button>';
+  RIFA.voltar='';
+  $('vrFeito').hidden=false;$('vrFeitoFundo').hidden=false;
+}
+
+/* --- data e "＋ desconto · observação · data · onde vendeu" --- */
+function pintarDataVR(){
+  const d=$('vData').value||hoje(),h=hoje(),c=fmtData(d).slice(0,5);
+  $('vrDataTxt').textContent=(d===h?'hoje, '+c:d===isoAddDias(h,-1)?'ontem, '+c:fmtData(d))+' ✎';
+  $('vrData').value=d;
+}
+function vrDataMudou(val){
+  $('vData').value=val||hoje();vDataMudou();pintarDataVR();
+  if(formaAtualFiado()&&VR.venc==='30'){$('vVencUnico').value=isoAddDias($('vData').value,30);vVencMudou();}
+  VR.sig={};vrPintar();
+}
+function vrMaisDetalhes(){
+  const dsc=descontoVendaBruto();
+  const locais=[...$('vLocal').options].map(o=>[o.value,(o.parentNode&&o.parentNode.tagName==='OPTGROUP'?o.parentNode.label+' · ':'')+o.textContent]);
+  pedir({titulo:'Mais detalhes da venda',ok:'Pronto',campos:[
+    {id:'desc',rotulo:'Desconto',dica:'em R$ ou com % (ex.: 5 ou 10%)',valor:dsc.n?(dsc.tipo==='perc'?String(dsc.n).replace('.',',')+'%':fmtNum(dsc.n)):'',exemplo:'ex.: 5 ou 10%'},
+    {id:'local',rotulo:'Onde vendeu',tipo:'lista',valor:$('vLocal').value,opcoes:locais},
+    {id:'obs',rotulo:'Observação',valor:$('vObs').value,exemplo:'só você vê'},
+    {id:'data',rotulo:'Data da venda',tipo:'data',valor:$('vData').value||hoje()}
+  ]},v=>{
+    const s=String(v.desc||'').trim();
+    if(!s){$('vDesconto').value=0;$('vDescontoTipo').value='valor';}
+    else if(/%$/.test(s)){$('vDescontoTipo').value='perc';$('vDesconto').value=Math.min(100,Math.max(0,numDigitado(s.replace('%',''))||0));}
+    else{$('vDescontoTipo').value='valor';$('vDesconto').value=Math.max(0,numDigitado(s)||0);}
+    if(typeof marcarCupomVenda==='function'&&$('vCupom').value)marcarCupomVenda('');
+    $('vLocal').value=v.local||'';
+    $('vObs').value=String(v.obs||'').trim();
+    if(v.data&&v.data!==$('vData').value)vrDataMudou(v.data);
+    recalcVenda();
+  });
+}
+/* o formulário completo (cupom, acréscimo, parcelas à mão…) com o que já foi escolhido */
+function vrFormularioCompleto(){
+  VR.aberta=false;
+  const d=$('dlgVendaRapida');if(d&&d.open)d.close();
+  if(!$('vForma').value){$('vForma').selectedIndex=0;vFormaMudou();}
+  itensVenda=itensVenda.filter(i=>i.produtoId||String(i.nome||'').trim());
+  if(!itensVenda.length)itensVenda=[{nome:'',produtoId:null,qtd:1,preco:0,custo:0}];
+  renderItensVenda();vClienteMudou();recalcVenda();atualizarBarraBipe();
+  dlgVenda.showModal();
+}
 
 </script>
 </body>
