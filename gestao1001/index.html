@@ -687,6 +687,10 @@ main.larga{max-width:1480px}
 .plano-aviso{background:var(--painel2);border:1px solid var(--ouro);border-left:3px solid var(--ouro);
   border-radius:0 10px 10px 0;padding:.6rem .8rem;margin-bottom:.6rem;font-size:.85rem}
 .plano-parcelas{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+/* 09/12/2026: a ficha do produto aberta pela venda ("✎ detalhar") */
+.p-da-venda{background:var(--painel2);border:1px solid var(--ouro);border-left:3px solid var(--ouro);
+  border-radius:0 10px 10px 0;padding:.5rem .75rem;margin:-.3rem 0 .8rem;font-size:.84rem;line-height:1.45}
+.p-est-dica{display:block;font-size:.76rem;margin-top:.3rem;line-height:1.35}
 .plano-parcelas span{background:var(--painel3);border:1px solid var(--borda);border-radius:7px;padding:.12rem .5rem;font-size:.78rem}
 .plano-parcelas span.paga{color:var(--verde);border-color:var(--verde)}
 .linkok{color:var(--verde);font-weight:700}
@@ -1857,6 +1861,8 @@ try{
 <dialog id="dlgProduto">
 <form id="formProduto">
   <h3 id="dlgProdutoTitulo">Novo produto</h3>
+  <!-- 09/12/2026: a mesma ficha serve para a peça nova da venda ("✎ detalhar") -->
+  <p class="p-da-venda" id="pDaVendaNota" hidden>🛍️ Esta peça está na venda que você está fazendo. Ela só entra no estoque quando você <b>salvar a venda</b> — igual à cliente nova.</p>
   <input type="hidden" id="pId">
   <div class="fgrid">
     <label class="campo span2">Nome do produto <input id="pNome" required></label>
@@ -1893,8 +1899,9 @@ try{
       <span class="mut" style="font-size:.74rem">— tamanho p/ anel e aliança; cor p/ a mesma peça em cores diferentes</span>
     </div>
     <!-- V13: no lugar do "vazio = não controlar", a caixinha diz isso com todas as letras -->
-    <div class="campo campo-div" id="pEstoqueBox">Estoque atual <span class="caixa-limite"><input type="number" id="pEstoque" step="any" placeholder="quantas você tem">
-      <label class="linha"><input type="checkbox" id="pSemContagem" onchange="pSemContagemMudou()"> não controlo</label></span></div>
+    <div class="campo campo-div" id="pEstoqueBox">Estoque atual <span class="caixa-limite"><input type="number" id="pEstoque" step="any" placeholder="quantas você tem" oninput="pEstoqueDica()">
+      <label class="linha"><input type="checkbox" id="pSemContagem" onchange="pSemContagemMudou()"> não controlo</label></span>
+      <small class="mut p-est-dica" id="pEstDica" hidden></small></div>
     <label class="linha span2"><input type="checkbox" id="pAvisarEstoque" onchange="pAvisarMudou()"> Avisar quando o estoque estiver baixo
       <span class="mut" style="font-size:.76rem">— marque só nas peças que você repõe</span></label>
     <!-- "Estoque mínimo" só faz sentido com o aviso ligado; solto, era
@@ -1935,7 +1942,7 @@ try{
   </div>
   <div class="rodape">
     <button type="button" class="bt" onclick="dlgProduto.close()">Cancelar</button>
-    <button type="submit" class="bt primario">Salvar</button>
+    <button type="submit" class="bt primario" id="pBtSalvar">Salvar</button>
   </div>
 </form>
 </dialog>
@@ -2096,56 +2103,6 @@ try{
 <dialog id="dlgDetCliente" class="larga">
   <div id="detClienteCorpo"></div>
   <div class="rodape"><button class="bt" onclick="dlgDetCliente.close()">Fechar</button></div>
-</dialog>
-
-<!-- ====== CADASTRO RÁPIDO DE PRODUTO ====== -->
-<dialog id="dlgQuickProd">
-<form id="formQuickProd">
-  <h3>Detalhes do produto novo</h3>
-  <p class="mut" style="font-size:.8rem;margin:-.5rem 0 .7rem">Ele só entra no estoque quando você salvar a venda — igual ao cliente novo.</p>
-  <input type="hidden" id="qpIdx">
-  <div class="fgrid">
-    <label class="campo span2">Nome do produto <input id="qpNome" required></label>
-    <label class="campo">Categoria <span class="sel-add"><select id="qpCat"></select><button type="button" class="bt mini" title="nova categoria" onclick="novoCadInline('categorias','qpCat')">+</button></span></label>
-    <label class="campo">Tipo <span class="sel-add"><select id="qpTipo"></select><button type="button" class="bt mini" title="novo tipo" onclick="novoCadInline('tipos','qpTipo')">+</button></span></label>
-    <label class="campo">Preço de venda (R$) <input type="number" id="qpPreco" min="0" step="0.01"></label>
-    <label class="campo">Custo unitário (R$) <input type="number" id="qpCusto" min="0" step="0.01" placeholder="opcional"></label>
-    <div class="eixos span2">Controlar estoque separado por:
-      <label class="linha"><input type="checkbox" id="qpTemGrade" onchange="qpGradeMudou()"> tamanho</label>
-      <label class="linha"><input type="checkbox" id="qpTemGradeCor" onchange="qpGradeMudou()"> cor</label>
-    </div>
-    <label class="campo" id="qpEstoqueBox">Estoque atual <input type="number" id="qpEstoque" step="any" placeholder="opcional"></label>
-    <label class="campo">Fornecedor <span class="sel-add"><select id="qpForn"></select><button type="button" class="bt mini" title="novo fornecedor" onclick="novoCadInline('fornecedores','qpForn')">+</button></span></label>
-    <label class="campo">Status <select id="qpStatus"><option value="ativo">À venda</option><option value="esgotado">Esgotado</option><option value="oculto">Oculto na loja</option></select></label>
-    <div class="campo span2" id="qpCorBox">
-      <span>Cor <span class="mut" style="font-size:.76rem">— escolha na lista ou crie a sua</span></span>
-      <div id="qpCor"></div>
-    </div>
-    <div class="campo span2" id="qpGradeBox" hidden>
-      <span id="qpGradeTitulo">Grade de tamanhos (informe quantas peças de cada tamanho)</span>
-      <div id="qpGradeRows" style="margin-top:.3rem"></div>
-      <button type="button" class="bt mini" id="qpGradeAdd" onclick="addQpGradeRow()">+ tamanho</button>
-      <button type="button" class="bt mini" id="qpGradeTodas" hidden onclick="montarTodasCombinacoes('qp')" title="cruza os tamanhos e as cores já listados">⧉ montar todas as combinações</button>
-      <span class="grade-mini" id="qpGradeTotal"></span>
-    </div>
-    <label class="linha span2"><input type="checkbox" id="qpAvisarEstoque"> Avisar quando o estoque estiver baixo
-      <span class="mut" style="font-size:.78rem">— marque só nas peças que você repõe</span></label>
-    <div class="campo span2" id="qpColecoesBox">
-      <span>Coleções <span class="mut" style="font-size:.76rem">(opcional — clique para abrir)</span></span>
-      <div id="qpColecoes" class="chk-tags"></div>
-    </div>
-    <div class="campo span2">
-      <span>Fotos (opcional, até 3)</span>
-      <div id="qpMidia" class="midia-grade"></div>
-      <input type="file" id="qpFotoInput" accept="image/*" hidden onchange="addFotoQuick(this)">
-    </div>
-  </div>
-  <p class="mut" style="font-size:.78rem">Depois você completa o resto (vídeo, estoque mínimo, descrição...) na aba Produtos.</p>
-  <div class="rodape">
-    <button type="button" class="bt" onclick="dlgQuickProd.close()">Cancelar</button>
-    <button type="submit" class="bt primario">Usar nesta venda</button>
-  </div>
-</form>
 </dialog>
 
 <!-- ====== PARCELAR TODO O FIADO DO CLIENTE ====== -->
@@ -4608,7 +4565,7 @@ function produtoNaColecao(p,colId){return !!p&&((p.colecaoIds||[]).indexOf(colId
    formulário do produto virava uma faixa de caixinhas que empurrava tudo pra
    baixo. Agora fecha num botão só, abre quando precisa, tem busca e deixa
    criar coleção nova sem sair daqui.
-   prefixo 'p' (produto) ou 'qp' (cadastro rápido).
+   prefixo 'p' (a ficha do produto — também a da peça nova da venda).
    As caixas de seleção continuam existindo dentro do container: é delas que
    lerColecoesChecks() lê, e é assim que a seleção sobrevive à busca. */
 function renderColecoesChecks(prefixo,marcadas){
@@ -4757,7 +4714,7 @@ function pTipoMudou(){
     $('pTemGrade').checked=true;pGradeMudou();
   }
 }
-function linhasGrade(pref){return pref==='qp'?qpGradeRows:gradeRows;}
+function linhasGrade(pref){return gradeRows;}   // desde 09/12 só existe a ficha 'p' (a da venda é a mesma)
 function eixosDoForm(pref){
   return [$(pref+'TemGrade').checked&&'tamanho',$(pref+'TemGradeCor').checked&&'cor'].filter(Boolean);
 }
@@ -5826,25 +5783,77 @@ function pAvisarMudou(){
 function pSemContagemMudou(){
   const s=$('pSemContagem'),e=$('pEstoque');if(!s||!e)return;
   e.disabled=s.checked;if(s.checked)e.value='';
+  pEstoqueDica();
 }
-function abrirNovoProduto(){
+/* ---- a ficha do produto também é a da peça nova da venda (09/12/2026) ----
+   "A maior parte do cadastro é na hora da venda" (Luan): o "✎ detalhar" da
+   venda abria uma ficha resumida (sem descrição, vídeo, estoque mínimo,
+   "vendo separado", "não controlo"...). Agora abre ESTA ficha, a da aba
+   Produtos, com PROD_DA_VENDA ligado: o botão vira "Usar nesta venda" e o que
+   foi preenchido fica preso ao item (it.novoProd) — só vira produto quando a
+   venda é salva, como sempre. Uma ficha só: campo novo aparece nos dois. */
+var PROD_DA_VENDA=null;   // {idx} = aberta pelo item idx da venda; null = ficha normal
+function modoFichaProduto(idx){
+  PROD_DA_VENDA=idx==null?null:{idx:+idx};
+  const naVenda=!!PROD_DA_VENDA;
+  if($('pDaVendaNota'))$('pDaVendaNota').hidden=!naVenda;
+  if($('pBtSalvar'))$('pBtSalvar').textContent=naVenda?'Usar nesta venda':'Salvar';
+  pEstoqueDica();
+}
+/* na venda: "Estoque atual" conta a peça que está sendo vendida (ela sai ao salvar) */
+function pEstoqueDica(){
+  const el=$('pEstDica');if(!el)return;
+  const it=PROD_DA_VENDA&&typeof itensVenda!=='undefined'?itensVenda[PROD_DA_VENDA.idx]:null;
+  if(!it){el.hidden=true;el.textContent='';return;}
+  const q=+it.qtd||1,est=numDigitado($('pEstoque').value),sem=$('pSemContagem').checked;
+  let t='Conte também '+(q===1?'a desta venda':'as '+fmtN(q)+' desta venda');
+  if(est!=null&&!sem){
+    const fica=r2(est-q);
+    t+=fica<=0?' — ao salvar a venda, não sobra nenhuma.':' — ao salvar a venda, '+(fica===1?'sobra 1.':'sobram '+fmtN(fica)+'.');
+  }else t+='.';
+  el.hidden=false;el.textContent=t;
+}
+function limparFichaProduto(){
   $('formProduto').reset();preencherSelectsProduto();
-  $('dlgProdutoTitulo').textContent='Novo produto';$('pId').value='';$('pStatus').value='ativo';$('pMinimo').value=0;
+  $('pId').value='';$('pStatus').value='ativo';$('pMinimo').value=0;
   $('pTemGrade').checked=false;$('pTemGradeCor').checked=false;gradeRows=[];
-  $('pGradeBox').hidden=true;$('pEstoqueBox').style.display='';
+  gradeMudou('p');   // também devolve a "Cor" que uma peça com grade por cor tinha escondido
   $('pSemContagem').checked=false;pSemContagemMudou();
   // desmarcado por padrão: a maioria das peças é compra única e não se repõe
   $('pAvisarEstoque').checked=false;pAvisarMudou();renderColecoesChecks('p',[]);
   $('pInsProprios').checked=false;$('pInsBox').hidden=true;$('pInsWrap').hidden=true;insRows=[];renderInsumosProduto();
   if(typeof partesNoForm==="function")partesNoForm(null);
   iniciarPaletaCor('p',null);
-  prodFotos=[];prodVideo='';renderMidiaProduto();dlgProduto.showModal();
+  prodFotos=[];prodVideo='';renderMidiaProduto();
 }
+function abrirNovoProduto(){
+  modoFichaProduto(null);limparFichaProduto();
+  $('dlgProdutoTitulo').textContent='Novo produto';
+  dlgProduto.showModal();
+}
+/* "✎ detalhar" da peça nova na venda (computador) e "✎ ficha completa" (venda rápida) */
+function abrirQuickProd(idx){
+  const it=itensVenda[idx];if(!it)return;
+  const np=it.novoProd;
+  if(np)preencherFichaProduto(np);
+  else{limparFichaProduto();$('pNome').value=it.nome||'';}
+  if(!(np&&+np.preco>0))$('pPreco').value=+it.preco>0?it.preco:'';
+  $('pId').value='';
+  modoFichaProduto(idx);
+  $('dlgProdutoTitulo').textContent='Peça nova nesta venda';
+  dlgProduto.showModal();
+}
+function salvarQuickProd(){salvarProduto();}
 function editarProduto(id){
   const p=prodPorId(id);if(!p)return;
-  $('formProduto').reset();preencherSelectsProduto();
+  modoFichaProduto(null);preencherFichaProduto(p);
   $('dlgProdutoTitulo').textContent='Editar produto';
-  $('pId').value=p.id;$('pNome').value=p.nome;$('pCat').value=p.catId||'';$('pTipo').value=p.tipoId||'';
+  $('pId').value=p.id;
+  dlgProduto.showModal();
+}
+function preencherFichaProduto(p){
+  $('formProduto').reset();preencherSelectsProduto();
+  $('pId').value='';$('pNome').value=p.nome||'';$('pCat').value=p.catId||'';$('pTipo').value=p.tipoId||'';
   $('pForn').value=p.fornId||'';$('pStatus').value=p.status||'ativo';
   $('pPreco').value=+p.preco>0?p.preco:'';$('pCusto').value=p.custo!=null?p.custo:'';
   $('pEstoque').value=p.estoque!=null?p.estoque:'';$('pMinimo').value=p.minimo||0;$('pDesc').value=p.descricao||'';
@@ -5865,10 +5874,10 @@ function editarProduto(id){
   if(typeof partesNoForm==="function")partesNoForm(p);
   iniciarPaletaCor('p',p.cor);
   prodFotos=(p.fotos||[]).slice();prodVideo=p.video||'';renderMidiaProduto();
-  dlgProduto.showModal();
 }
 function salvarProduto(){
-  const id=$('pId').value,est=$('pEstoque').value,eixos=eixosDoForm('p'),usaGrade=eixos.length>0;
+  const naVenda=PROD_DA_VENDA;
+  const id=naVenda?'':$('pId').value,est=$('pEstoque').value,eixos=eixosDoForm('p'),usaGrade=eixos.length>0;
   let variacoes=[],estoqueFinal;
   if(usaGrade){
     variacoes=variacoesDoForm('p',eixos);
@@ -5892,7 +5901,27 @@ function salvarProduto(){
     if(!pt)return;
     o.partes=pt.partes;o.soltas=pt.soltas;
   }
+  if(naVenda){confirmarNomeRepetido(o.nome,null,()=>usarFichaNaVenda(naVenda.idx,o));return;}
   confirmarNomeRepetido(o.nome,id||null,()=>gravarProduto(id,o));
+}
+/* a ficha da peça nova NÃO grava o produto: fica presa ao item e só vira
+   cadastro quando a venda é salva (igual à cliente nova). Venda cancelada não
+   deixa peça sobrando no estoque. */
+function usarFichaNaVenda(idx,o){
+  const it=itensVenda[idx];
+  const p=Object.assign({id:(it&&it.novoProd&&it.novoProd.id)||novoId(),criadoEm:hoje()},o);
+  if(it){
+    it.novoProd=p;it.produtoId=null;it.nome=p.nome;
+    it.custo=p.custo!=null?+p.custo:0;
+    // o preço da ficha manda: é o que ela informou para esta peça
+    if(p.preco>0)it.preco=+p.preco;
+    // com grade, já deixa o 1º tamanho escolhido pra o seletor abrir preenchido
+    const vs=p.variacoes||[];
+    it.variacaoId=vs.length?vs[0].id:null;
+    it.tamanho=vs.length?vs[0].rotulo:'';
+  }
+  PROD_DA_VENDA=null;dlgProduto.close();renderItensVenda();
+  toast('"'+esc(p.nome)+'" preenchido — entra no estoque quando você salvar a venda');
 }
 function gravarProduto(id,o){
   if(id){
@@ -6136,91 +6165,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharMenuProduto();
 window.addEventListener('resize',()=>{if(!menuEhFolha())fecharMenuProduto();});
 window.addEventListener('scroll',()=>{if(!menuEhFolha())fecharMenuProduto();},true);
 
-/* ---- cadastro rápido (usado a partir da venda) ---- */
-let qpFotos=[];
-function renderMidiaQuick(){
-  let h='';
-  qpFotos.forEach((f,i)=>{h+=`<div class="midia-slot"><img src="${f}" alt=""><button type="button" class="rm" onclick="removerFotoQuick(${i})">✕</button>${i===0?'<span class="cap">capa</span>':''}</div>`;});
-  if(qpFotos.length<3)h+=`<div class="midia-slot add" onclick="document.getElementById('qpFotoInput').click()">📷<span>foto</span></div>`;
-  $('qpMidia').innerHTML=h;
-}
-function addFotoQuick(inp){
-  const f=inp.files[0];inp.value='';if(!f)return;
-  if(qpFotos.length>=3){toast('Máximo de 3 fotos.');return;}
-  lerImagem(f,src=>abrirEnquadrar(src,d=>{
-    toast('Enviando foto...');
-    guardarMidiaOuAvisar(d,'produtos',u=>{qpFotos.push(u);renderMidiaQuick();toast('Foto enviada ✓');});
-  }));
-}
-function removerFotoQuick(i){qpFotos.splice(i,1);renderMidiaQuick();}
-/* ---- grade de tamanhos no cadastro rápido ----
-   Espelha a do cadastro completo, mas com estado próprio: os dois diálogos
-   podem estar abertos ao mesmo tempo (o rápido abre por cima da venda). */
-let qpGradeRows=[];
-function qpGradeMudou(){gradeMudou('qp');}
-function renderQpGradeRows(){renderLinhasGrade('qp');}
-function qpGradeSet(i,campo,val){gradeLinhaSet('qp',i,campo,val);}
-function addQpGradeRow(){addLinhaGrade('qp');}
-function removerQpGradeRow(i){removerLinhaGrade('qp',i);}
-function abrirQuickProd(idx){
-  $('formQuickProd').reset();$('qpIdx').value=idx;
-  $('qpCat').innerHTML=opcoes(C().categorias);
-  $('qpTipo').innerHTML='<option value="">—</option>'+opcoes(C().tipos);
-  $('qpForn').innerHTML='<option value="">—</option>'+opcoes(C().fornecedores);
-  const it=itensVenda[idx]||{},np=it.novoProd;
-  $('qpNome').value=(np&&np.nome)||it.nome||'';
-  $('qpPreco').value=(np&&np.preco>0)?np.preco:(it.preco>0?it.preco:'');
-  $('qpStatus').value=(np&&np.status)||'ativo';   // nasce "À venda", como no cadastro completo
-  if(np){
-    if(np.catId)$('qpCat').value=np.catId;
-    $('qpTipo').value=np.tipoId||'';$('qpForn').value=np.fornId||'';
-    $('qpCusto').value=np.custo!=null?np.custo:'';
-    $('qpEstoque').value=np.estoque!=null?np.estoque:'';
-  }
-  const comGrade=!!(np&&np.variacoes&&np.variacoes.length),eixosNp=eixosDe(np||null);
-  $('qpTemGrade').checked=eixosNp.indexOf('tamanho')>=0;
-  $('qpTemGradeCor').checked=eixosNp.indexOf('cor')>=0;
-  qpGradeRows=comGrade?np.variacoes.map(v=>Object.assign({},v)):[];
-  gradeMudou('qp');
-  $('qpAvisarEstoque').checked=np?np.avisarEstoque===true:false;
-  renderColecoesChecks('qp',(np&&np.colecaoIds)||[]);
-  iniciarPaletaCor('qp',np&&np.cor);
-  qpFotos=(np&&np.fotos)?np.fotos.slice():[];renderMidiaQuick();
-  dlgQuickProd.showModal();
-}
-/* O produto NÃO vai pro estoque aqui — fica preso ao item da venda e só é
-   cadastrado quando a venda é salva, igual ao cliente novo. Antes ele era
-   gravado na hora e sobrava no estoque quando a venda era cancelada. */
-function salvarQuickProd(){
-  const nome=$('qpNome').value.trim();if(!nome){toast('Informe o nome.');return;}
-  confirmarNomeRepetido(nome,null,()=>gravarQuickProd(nome));
-}
-function gravarQuickProd(nome){
-  const est=$('qpEstoque').value,eixos=eixosDoForm('qp');
-  let variacoes=[],estoqueFinal;
-  if(eixos.length){
-    variacoes=variacoesDoForm('qp',eixos);
-    if(!variacoes)return;
-    estoqueFinal=r2(variacoes.reduce((s,v)=>s+(+v.estoque||0),0));
-  }else{estoqueFinal=est===''?null:r2(est);}
-  const p={id:novoId(),criadoEm:hoje(),nome,catId:$('qpCat').value,tipoId:$('qpTipo').value||null,fornId:$('qpForn').value||null,
-    status:$('qpStatus').value||'ativo',preco:r2($('qpPreco').value)||0,custo:$('qpCusto').value===''?null:r2($('qpCusto').value),
-    estoque:estoqueFinal,minimo:0,descricao:'',avisarEstoque:$('qpAvisarEstoque').checked,colecaoIds:lerColecoesChecks('qp'),
-    cor:eixos.indexOf('cor')>=0?null:lerCor('qp'),fotos:qpFotos.slice(),video:'',variacoes,eixos:eixos.length?eixos:[]};
-  const idx=+$('qpIdx').value,it=itensVenda[idx];
-  if(it){
-    it.novoProd=p;it.produtoId=null;it.nome=nome;
-    it.custo=p.custo!=null?+p.custo:0;
-    // o preço do "detalhado" manda: se ela informou aqui, é este que vale na venda
-    // (antes ficava o do produto parecido que o sistema tinha achado pelo nome)
-    if(p.preco>0)it.preco=+p.preco;
-    // com grade, já deixa o 1º tamanho escolhido pra o seletor abrir preenchido
-    it.variacaoId=variacoes.length?variacoes[0].id:null;
-    it.tamanho=variacoes.length?variacoes[0].rotulo:'';
-  }
-  dlgQuickProd.close();renderItensVenda();
-  toast('"'+esc(nome)+'" preenchido — entra no estoque quando você salvar a venda');
-}
+/* (a "ficha resumida" da venda — dlgQuickProd — saiu em 09/12/2026: o "✎ detalhar"
+   abre a ficha completa, ver modoFichaProduto/abrirQuickProd lá em cima) */
 
 /* ---------- movimento de estoque ---------- */
 function abrirMov(id){
@@ -7192,7 +7138,7 @@ function itemAcoesHTML(i){
     /* opcional: o produto entra no estoque sozinho ao salvar a venda (igual ao
        cliente novo). Este botão só serve pra quem quer informar custo, foto ou
        quantidade AGORA, antes de fechar a venda. */
-    s+=`<button type="button" class="bt mini${it.novoProd?' verde':''}" title="opcional — informar já o custo, o estoque e a foto (sem isso, ele entra no estoque ao salvar a venda, com o nome e o preço digitados)" onclick="abrirQuickProd(${i})">${it.novoProd?'✓ detalhado':'✎ detalhar'}</button> `;
+    s+=`<button type="button" class="bt mini${it.novoProd?' verde':''}" title="abre a ficha completa da peça (a mesma da aba Produtos) — sem isso, ela entra no estoque ao salvar a venda só com o nome e o preço digitados" onclick="abrirQuickProd(${i})">${it.novoProd?'✓ detalhado':'✎ detalhar'}</button> `;
   }
   s+=`<select class="st-item" title="situação do item — brinde, defeito e devolvido não são cobrados do cliente" onchange="itemVenda(${i},'status',this.value)">
       <option value="ok"${(it.status||'ok')==='ok'?' selected':''}>✓ ok</option>
@@ -11384,7 +11330,6 @@ function iniciar(){
   $('formReceber').onsubmit=e=>{e.preventDefault();confirmarReceber();};
   $('formLanc').onsubmit=e=>{e.preventDefault();salvarLanc();};
   $('formCliente').onsubmit=e=>{e.preventDefault();salvarCliente();};
-  $('formQuickProd').onsubmit=e=>{e.preventDefault();salvarQuickProd();};
   $('formColecao').onsubmit=e=>{e.preventDefault();salvarColecao();};
   $('formFiadoEdit').onsubmit=e=>{e.preventDefault();salvarFiadoEdit();};
   $('formFechar').onsubmit=e=>{e.preventDefault();salvarFechamento();};
@@ -14642,7 +14587,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-09 22:09';
+const VERSAO_APP='2026-12-09 22:45';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
@@ -20542,7 +20487,10 @@ function vrItemHTML(i){
   const br=itemBrinde(it);
   // 🎁 brinde (09/12/2026): tocar marca/desmarca; com 2+ da mesma peça pergunta quantas
   const gift=`<button type="button" class="vr-gift${br?' on':''}" onclick="vrBrinde(${i})" aria-pressed="${br}">🎁 ${br?'é brinde':'brinde?'}</button>`;
-  let h=`<div class="vr-item${br?' brinde':''}">${p?vrFotoHTML(p):'<span class="vr-ph">＋</span>'}<span class="nm">${esc(it.nome||(p&&p.nome)||'')}<small>${esc(sub)}</small>${rifa?'':gift}</span>`
+  // 09/12/2026: peça nova também abre a ficha completa (a mesma da aba Produtos)
+  const np=!p&&it.novoProd;
+  const ficha=!p?`<button type="button" class="vr-gift vr-ficha${np?' on':''}" onclick="abrirQuickProd(${i})">${np?'✓ ficha preenchida':'✎ ficha completa'}</button> `:'';
+  let h=`<div class="vr-item${br?' brinde':''}">${p?vrFotoHTML(p):(np&&fotoCapa(np)?vrFotoHTML(np):'<span class="vr-ph">＋</span>')}<span class="nm">${esc(it.nome||(p&&p.nome)||'')}<small>${esc(sub)}</small>${ficha}${rifa?'':gift}</span>`
     +(rifa?`<button type="button" class="vr-tira" onclick="vrQtd(${i},-999)" aria-label="Tirar a rifa da venda">✕</button>`
       :`<span class="vr-qtd"><button type="button" onclick="vrQtd(${i},-1)" aria-label="Menos uma">−</button><b>${fmtN(q)}</b><button type="button" onclick="vrQtd(${i},1)" aria-label="Mais uma">+</button></span>`)
     +(br?`<span class="vr-preco vr-gratis"><s>${fmt(r2(q*(+it.preco||0)))}</s><small>brinde</small></span></div>`
