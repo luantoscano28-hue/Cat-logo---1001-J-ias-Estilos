@@ -307,6 +307,7 @@ button.bd-clica:hover{filter:brightness(.95);text-decoration:underline}
   border-radius:12px;padding:.7rem .9rem;margin-bottom:1rem;font-size:.86rem}
 .aviso-solto .mut2{flex-basis:100%}
 .aviso-solto .bt{margin-left:auto}
+.aviso-solto .pa-linha{flex-basis:100%;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .f-dot{grid-area:dot;width:10px;height:10px;border-radius:50%;background:var(--cinza);align-self:start;margin-top:.4rem}
 .f-dot.atras{background:var(--vermelho)}.f-dot.sem{background:var(--laranja)}
 .f-nome{grid-area:nome;min-width:0;font-size:.98rem;align-self:start}
@@ -1110,6 +1111,12 @@ main.larga{max-width:1480px}
 .st-aviso{font-size:.68rem;color:var(--laranja);white-space:nowrap}
 .conta-linha{display:flex;align-items:center;gap:.5rem;padding:.3rem .1rem;border-bottom:1px solid var(--borda)}
 .conta-linha:last-child{border-bottom:none}
+/* docx V20 item 2: total da maquininha embaixo da lista */
+.rec-total{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:2px solid var(--borda);margin-top:.15rem;padding:.65rem .5rem .15rem}
+.rec-total b{font-family:"Literata",Georgia,serif;font-size:1.02rem;font-weight:600}
+.rec-total small{display:block;color:var(--texto2);font-size:.75rem;margin-top:.1rem}
+.rec-total-v{text-align:right}
+.rec-total-v b{font-family:inherit;font-size:1.45rem;font-weight:800;line-height:1.1}
 .conta-linha .nm{flex:1;min-width:0}
 .conta-grupo{font-size:.7rem;color:var(--texto2);text-transform:uppercase;letter-spacing:.08em;margin:.5rem 0 .2rem;font-weight:700}
 
@@ -1801,6 +1808,8 @@ try{
       <div id="vPlanoParcelas" class="plano-parcelas"></div>
       <div class="mut" style="font-size:.78rem;margin-top:.4rem">As parcelas continuam como estão — inclusive se você só corrigir a data da venda. Para mudá-las, use <b>Fiado → ✎ parcelas do parcelamento</b>.</div>
     </div>
+    <!-- 09/12: trocou a cliente de uma compra que está num parcelamento → ela sai dele (planoConfereCliente) -->
+    <div id="vPlanoSai" class="plano-aviso" hidden></div>
     <div class="barra" id="vParcControles">
       <label class="campo" id="vVencUnicoBox">Quando vai pagar <input type="date" id="vVencUnico" onchange="vVencMudou()"><small class="aviso-dia" id="vVencAviso"></small><small class="f-paga" id="vDiaPagaDica"></small></label>
       <label class="linha"><input type="checkbox" id="vDividir"> Dividir em parcelas</label>
@@ -7104,7 +7113,7 @@ function prepararNovaVenda(){
   $('dlgVendaTitulo').textContent='Nova venda';$('vId').value='';$('vData').value=hoje();$('vDesconto').value=0;$('vDescontoTipo').value='valor';marcarCupomVenda('');
   $('vAjuste').value=0;$('vAjusteTipo').value='valor';
   itensVenda=[{nome:'',produtoId:null,qtd:1,preco:0,custo:0}];parcelasVenda=[];
-  vendaPlanoAtual=null;pintarPlanoVenda(null);
+  vendaPlanoAtual=null;VENDA_PLANO=null;pintarPlanoVenda(null);pintarSaiDoPlano('');
   $('vDividir').checked=false;$('vParcBox').hidden=true;$('vVencUnicoBox').style.display='';
   $('vVencUnico').value='';V_VENC_AUTO='';$('vNparc').value=2;$('vLiquido').value='';acFechar();
   pintarAvisoDia('vData','vDataAviso');pintarAvisoDia('vVencUnico','vVencAviso');
@@ -7139,6 +7148,7 @@ function editarVenda(id){
   parcelasVenda=parc.map(p=>Object.assign({},p));
   $('vObsFiado').value=(v.receber&&v.receber.obs)||'';
   vendaPlanoAtual=planoDaVenda(v);
+  VENDA_PLANO=dadosDoPlanoDaVenda(v,vendaPlanoAtual);
   const dividido=!vendaPlanoAtual&&parc.length>1;
   $('vDividir').checked=dividido;
   $('vVencUnico').value=dividido?'':((parc[0]||{}).venc||'');
@@ -7147,7 +7157,7 @@ function editarVenda(id){
   $('vFiadoBox').hidden=!formaAtualFiado();
   $('vParcBox').hidden=!dividido;$('vVencUnicoBox').style.display=dividido?'none':'';
   if(dividido)renderParcelasVenda();
-  pintarPlanoVenda(vendaPlanoAtual?v:null);
+  planoConfereCliente();   // 09/12: mostra o parcelamento — ou, com outra cliente, a compra saindo dele
   pintarAvisoDia('vData','vDataAviso');pintarAvisoDia('vVencUnico','vVencAviso');
   recalcVenda();atualizarBarraBipe();dlgVenda.showModal();
 }
@@ -7689,6 +7699,8 @@ function vClienteMudou(){
   // a cliente tem dia de pagamento: o vencimento sugerido acompanha (V13)
   // (só em venda nova: editar não mexe na data que já estava)
   if(formaAtualFiado()&&!$('vId').value&&vencEhAuto())sugerirVencimento();else pintarDicaPaga();
+  // 09/12 (Bruna → Simone): trocar a cliente de uma compra que está num parcelamento
+  if($('vId').value&&VENDA_PLANO)planoConfereCliente();
 }
 /* avisos de dia não útil: cobrança quase sempre é em dia útil, então vale
    avisar (sem impedir) quando a data cai em feriado nacional ou fim de semana */
@@ -7923,9 +7935,11 @@ function salvarVenda(){
      zero e o parcelamento se desfazia sozinho — foi o bug relatado. */
   const vAntes=id?vendaPorId(id):null;
   const noPlano=!!(vAntes&&forma.ehFiado&&vendaPlanoAtual&&planoDaVenda(vAntes)===vendaPlanoAtual);
+  // 09/12: a compra mudou de cliente e sai do parcelamento da cliente antiga (planoConfereCliente)
+  const saiuDoPlano=(vAntes&&forma.ehFiado&&VENDA_PLANO&&!vendaPlanoAtual)?VENDA_PLANO:null;
   /* As perguntas do meio do caminho são caixas do painel (não travam o código):
      cada resposta segue para a próxima etapa — continuar() e depois concluir(). */
-  if(vAntes&&vendaPlanoAtual&&!forma.ehFiado){
+  if(vAntes&&(vendaPlanoAtual||VENDA_PLANO)&&!forma.ehFiado){
     confirmar('Esta venda faz parte de um parcelamento do total.\n\nTrocar a forma de pagamento para "'+forma.nome+'" tira a venda do parcelamento e as parcelas dela somem.',
       {titulo:'Sair do parcelamento?',ok:'Continuar'},continuar);
     return;
@@ -7974,7 +7988,7 @@ function salvarVenda(){
   let contaDe=null;let salva=null;
   if(id){
     const v=vendaPorId(id);if(!v)return;
-    const totalAntigo=r2(v.total),tinhaLanc=!!v.lancId;
+    const totalAntigo=r2(v.total),tinhaLanc=!!v.lancId,nomeAntes=v.clienteNome||'';
     aplicarEstoque(v,-1);
     if(v.lancId){removerLanc(v.lancId);v.lancId=null;}
     if(v.lancTaxaId){removerLanc(v.lancTaxaId);v.lancTaxaId=null;}
@@ -7983,6 +7997,10 @@ function salvarVenda(){
     salva=v;
     if(receber)v.receber=receber;else{delete v.receber;lancarVendaAvista(v,forma);}
     aplicarEstoque(v,1);
+    // 09/12 (Bruna → Simone): saiu do parcelamento da cliente antiga — o parcelamento dela encolhe
+    if(saiuDoPlano){const inf=planosFiado().find(x=>x.id===saiuDoPlano.pid);if(inf)inf.total=r2(Math.max(0,(+inf.total||0)-saiuDoPlano.valor));}
+    // …e a conta da cliente nova abre (como na compra nova), com a opção de juntar ao parcelamento dela
+    if(forma.ehFiado&&nome&&(saiuDoPlano||!mesmoNome(nomeAntes,nome))&&podeEscrever('fiado'))contaDe={nome,id:v.id,passou:true};
     // venda à vista que diminuiu (item com defeito/devolvido): o dinheiro já tinha entrado
     if(!receber&&tinhaLanc&&total<totalAntigo-0.005&&!formaEhPermuta(forma)){
       const dif=r2(totalAntigo-total);
@@ -8020,7 +8038,7 @@ function salvarVenda(){
   if(typeof COBRANCA!=='undefined')COBRANCA.ok=null;   // o pagamento da hora já está na venda
   acFechar();salvar();dlgVenda.close();renderTudo();
   if(salva&&typeof vrDepoisDeSalvar==='function')vrDepoisDeSalvar(salva);
-  if(contaDe&&vendasEmAbertoDe(contaDe.nome).length>1)abrirContaFiado(contaDe.nome,contaDe.id);
+  if(contaDe&&vendasEmAbertoDe(contaDe.nome).length>1)abrirContaFiado(contaDe.nome,contaDe.id,contaDe.passou);
   }
 }
 /* ---- docx V16 item 2 (caso da Vilma): compra nova no fiado de quem já tinha conta ----
@@ -8031,8 +8049,8 @@ function salvarVenda(){
    parcelamento. Fechar deixa como está (ajusta depois no Fiado). As linhas da compra nova
    ficam marcadas. Toda tela que redesenha (renderTudo/renderFiado) repinta a janela. */
 var CONTA_FIADO={nome:'',vendaId:''};
-function abrirContaFiado(nome,vendaId){
-  CONTA_FIADO.nome=nome;CONTA_FIADO.vendaId=vendaId||'';CONTA_FIADO.juntou=false;
+function abrirContaFiado(nome,vendaId,passou){
+  CONTA_FIADO.nome=nome;CONTA_FIADO.vendaId=vendaId||'';CONTA_FIADO.juntou=false;CONTA_FIADO.passou=!!passou;
   pintarContaFiado(true);
   const d=$('dlgContaFiado');
   if(d&&!d.open)d.showModal();
@@ -8044,7 +8062,7 @@ function pintarContaFiado(forcar){
   const tot=totalEmAbertoDe(n),atras=!!(px&&px.venc&&px.venc<=h);
   const quando=!px?'':(!px.venc?'sem data':px.venc<h?'atrasada desde '+fmtData(px.venc).slice(0,5):px.venc===h?'vence hoje':'vence '+fmtData(px.venc).slice(0,5));
   $('cfTitulo').textContent='Fiado de '+n;
-  $('cfSub').innerHTML=v?`A compra de <b>${fmt(v.total)}</b> entrou na conta, junto com o que já estava em aberto. Ajuste como quiser — ou feche e ajuste depois no Fiado.`
+  $('cfSub').innerHTML=v?`A compra de <b>${fmt(v.total)}</b> ${CONTA_FIADO.passou?'passou para a conta dela':'entrou na conta'}, junto com o que já estava em aberto. Ajuste como quiser — ou feche e ajuste depois no Fiado.`
     :'Ajuste como quiser — ou feche e ajuste depois no Fiado.';
   const temPlano=Object.keys(planosDoCliente(n)).length>0,nSoltas=vendasSoltasDe(n).length;
   const bts=[];
@@ -8145,6 +8163,90 @@ function separarCompraDoPlano(nome,vid){
   v.receber.parcelas.push({id:novoId(),valor:soma,venc,recebido:0,desconto:0,pago:false,pagoEm:null,formaRecebId:null,lancId:null,planoId:null,planoIdx:null});
   const info=planosFiado().find(x=>x.id===pid);if(info)info.total=r2(Math.max(0,(+info.total||0)-soma));
   return true;
+}
+/* ---- 09/12/2026 (caso Bruna → Simone): compra que muda de cliente SAI do parcelamento da antiga ----
+   A Bruna juntou o colar ao parcelamento dela; no dia seguinte a Simone resolveu pagar o colar
+   (presente). Trocar a cliente na venda deixava as parcelas no parcelamento da Bruna: os valores
+   ficavam certos nas duas contas, mas o colar aparecia na conta da Simone como "2ª de 4 · 3ª de 4 ·
+   4ª de 4" de um parcelamento que não é dela. Regra: compra só fica no parcelamento da PRÓPRIA
+   cliente. Trocou a cliente na venda → a tela de venda já mostra a compra saindo do parcelamento
+   (vira fiado comum, na 1ª data que tinha, e dá para escolher outra ou dividir); ao salvar, o
+   parcelamento da antiga encolhe e a conta da nova abre com "Juntar ao parcelamento" dela.
+   Compra que JÁ ficou presa (antes desta versão) aparece no topo do Fiado com "Arrumar". */
+var VENDA_PLANO=null;   // {pid,dono,v,venc,valor} da venda aberta para editar que está num parcelamento
+function mesmoNome(a,b){return String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();}
+/* de quem é o parcelamento: o nome guardado nele (se alguma compra dele ainda tem esse nome) ou o
+   nome que mais aparece nas compras dele — cliente renomeada leva as compras junto */
+function donoDoPlano(pid,idx){
+  if(!pid)return '';
+  let cont;
+  if(idx)cont=idx[pid]||{};
+  else{cont={};dados.vendas.forEach(v=>{if(v.clienteNome&&recParcelas(v).some(p=>p.planoId===pid))cont[v.clienteNome]=(cont[v.clienteNome]||0)+1;});}
+  const info=planosFiado().find(x=>x.id===pid);
+  if(info&&info.clienteNome&&cont[info.clienteNome])return info.clienteNome;
+  return Object.keys(cont).sort((a,b)=>cont[b]-cont[a])[0]||'';
+}
+function dadosDoPlanoDaVenda(v,pid){
+  if(!v||!pid)return null;
+  const ab=recParcelas(v).filter(p=>p.planoId===pid&&!parcPago(p));
+  return {pid,v,dono:donoDoPlano(pid)||v.clienteNome||'',venc:ab.map(p=>p.venc||'').filter(Boolean).sort()[0]||'',
+    valor:r2(ab.reduce((s,p)=>s+parcAberto(p),0))};
+}
+/* tela de venda: mesma cliente = parcelamento como sempre; outra cliente = a compra sai dele */
+function planoConfereCliente(){
+  const vp=VENDA_PLANO;
+  if(!vp){pintarPlanoVenda(null);pintarSaiDoPlano('');return;}
+  const nome=$('vCliente').value.trim();
+  if(!nome||mesmoNome(nome,vp.dono)){
+    vendaPlanoAtual=vp.pid;pintarPlanoVenda(vp.v);pintarSaiDoPlano('');return;
+  }
+  if(vendaPlanoAtual){
+    vendaPlanoAtual=null;parcelasVenda=[];
+    $('vDividir').checked=false;$('vParcBox').hidden=true;$('vVencUnicoBox').style.display='';
+    $('vVencUnico').value=vp.venc||isoAddDias($('vData').value||hoje(),30);V_VENC_AUTO='';
+    pintarAvisoDia('vVencUnico','vVencAviso');
+  }
+  pintarPlanoVenda(null);
+  pintarSaiDoPlano(nome);
+}
+function pintarSaiDoPlano(nome){
+  const el=$('vPlanoSai');if(!el)return;
+  const vp=VENDA_PLANO;
+  if(!nome||!vp){el.hidden=true;el.innerHTML='';return;}
+  el.hidden=false;
+  el.innerHTML=`<b>↪ Esta compra passa para ${esc(nomeCurto(nome))}.</b>
+    <div class="mut">Ela sai do parcelamento de <b>${esc(nomeCurto(vp.dono))}</b> — a conta de ${esc(nomeCurto(vp.dono))} diminui ${fmt(vp.valor)}
+    e o resto do parcelamento dela continua igual. Na conta de ${esc(nomeCurto(nome))}, entra como uma compra no fiado: escolha abaixo quando ela vai pagar.
+    Se ela já tiver um parcelamento, ao salvar aparece a opção de juntar.</div>`;
+}
+/* compras em aberto que estão no parcelamento de OUTRA cliente (ficaram assim antes desta versão) */
+function comprasEmPlanoAlheio(){
+  const idx={};
+  dados.vendas.forEach(v=>{if(!v.clienteNome||!v.receber)return;
+    new Set(recParcelas(v).map(p=>p.planoId).filter(Boolean)).forEach(pid=>{const c=idx[pid]=idx[pid]||{};c[v.clienteNome]=(c[v.clienteNome]||0)+1;});});
+  const out=[];
+  fiadosPendentes().forEach(v=>{
+    new Set(recParcelas(v).filter(p=>p.planoId&&!parcPago(p)).map(p=>p.planoId)).forEach(pid=>{
+      const dono=donoDoPlano(pid,idx);
+      if(dono&&!mesmoNome(dono,v.clienteNome))out.push({v,pid,dono});
+    });
+  });
+  return out;
+}
+function avisoPlanoAlheioHTML(){
+  if(!podeEscrever('fiado'))return '';
+  const xs=comprasEmPlanoAlheio();if(!xs.length)return '';
+  return `<div class="aviso-solto"><b>⚠️ ${xs.length===1?'1 compra ficou':xs.length+' compras ficaram'} no parcelamento de outra cliente</b>
+    ${xs.slice(0,5).map(x=>`<span class="pa-linha">${esc(nomeCurto(x.v.clienteNome))} — ${esc(resumoItens(x.v))} (${fmt(recAberto(x.v))}), ainda no parcelamento de ${esc(nomeCurto(x.dono))}
+      <button class="bt mini primario" onclick="arrumarPlanoAlheio('${x.v.id}')">Arrumar</button></span>`).join('')}
+    <span class="mut2">A compra mudou de cliente, mas as parcelas ficaram no parcelamento da anterior. Os valores estão certos — só a conta fica confusa. "Arrumar" deixa a compra numa parcela só, na conta certa, e você escolhe se junta ao parcelamento dela.</span></div>`;
+}
+function arrumarPlanoAlheio(vid){
+  if(!podeEscrever('fiado')){toast('Seu acesso não permite alterar o fiado.');return;}
+  const v=vendaPorId(vid);if(!v||!separarCompraDoPlano(v.clienteNome,vid))return;
+  salvar();renderTudo();
+  if(vendasEmAbertoDe(v.clienteNome).length>1)abrirContaFiado(v.clienteNome,vid,true);
+  else toast('Pronto ✓ a compra ficou numa parcela só, na conta de '+esc(nomeCurto(v.clienteNome)));
 }
 function cfJuntarAoPlano(){
   if(!podeEscrever('fiado')){toast('Seu acesso não permite alterar o fiado.');return;}
@@ -8740,7 +8842,7 @@ function renderFiadoCorpo(){
   const chip=(id,rot)=>`<button class="${modo===id?'ativo':''}" onclick="ui.f.filtro='${id}';renderFiadoCorpo()">${rot}</button>`;
   const card=(id,alerta,rot,val,cor,extra)=>`<div class="card clicavel${alerta?' alerta':''}${modo===id&&id!=='todos'?' escolhido':''}" onclick="ui.f.filtro='${id}';renderFiadoCorpo()">
     <div class="rotulo">${rot}</div><div class="valor"${cor?` style="color:${cor}"`:''}>${val}</div><div class="extra">${extra}</div></div>`;
-  $('fiadoCorpo').innerHTML=`${avisoPagamentosSoltosHTML()}<div class="cards f-cards">
+  $('fiadoCorpo').innerHTML=`${avisoPagamentosSoltosHTML()}${avisoPlanoAlheioHTML()}<div class="cards f-cards">
     ${card('vencidos',venc>0,(venc>0?'⚠️ ':'')+'Atrasado',fmt(venc),venc>0?'var(--vermelho)':'var(--verde)',venc>0?'<b>cobre esses clientes</b>':'nada atrasado ✓')}
     ${card('7dias',false,'Vence essa semana',fmt(prox7),prox7>0?'var(--laranja)':'','até '+fmtData(isoAddDias(hoje(),7)).slice(0,5))}
     ${card('mes',false,usaMesFiscal()?'Vence nesse mês fiscal':'Vence nesse mês',fmt(doMes),'',fmtData(mes.ini).slice(0,5)+' a '+fmtData(mes.fim))}
@@ -9013,7 +9115,7 @@ function abrirReceber(cliEnc,pidsStr){
 function abrirReceberValor(cliEnc){
   const cliente=decodeURIComponent(cliEnc),sel=selParcelasAbertas(cliente);
   if(!sel.length){toast('Nada em aberto para este cliente.');return;}
-  montarReceber(cliente,sel);
+  montarReceber(cliente,sel,true);
 }
 /* desconto puro: mesmo diálogo, só que sem dinheiro entrando */
 function abrirDescontoFiado(cliEnc){
@@ -9023,7 +9125,7 @@ function abrirDescontoFiado(cliEnc){
   $('rValor').value=0;$('rDesc').value='';rPreview();
   setTimeout(()=>$('rDesc').focus(),50);
 }
-function montarReceber(cliente,sel){
+function montarReceber(cliente,sel,proxima){
   receberCtx={cliente,sel};
   const parcs=parcelasDoCtx();
   const total=r2(parcs.reduce((s,x)=>s+parcAberto(x.p),0));
@@ -9041,7 +9143,9 @@ function montarReceber(cliente,sel){
   $('rAtalhos').innerHTML=at.map(([r,v])=>`<button type="button" class="bt mini" onclick="$('rValor').value=${v};rPreview()">${r} · ${fmt(v)}</button>`).join('');
   document.querySelectorAll('input[name="rSobra"]').forEach(x=>{x.checked=x.value==='credito';});
   $('rItens').innerHTML=parcs.map(x=>`<div style="display:flex;gap:.5rem;justify-content:space-between"><span>${fmtData(x.v.data)} — ${esc(resumoItens(x.v))}${x.p.venc?' (vence '+fmtData(x.p.venc)+')':''}</span><b>${fmt(parcAberto(x.p))}</b></div>`).join('');
-  $('rLiquido').value='';$('rTotal').value=fmt(total);$('rValor').value=total;$('rDesc').value='';$('rData').value=hoje();
+  // docx V20 item 1: o "Receber" do cartão da cliente já vem com a PRÓXIMA parcela (é o que ela costuma
+  // pagar) — "a conta inteira" fica no atalho. Parcelas escolhidas a dedo (abrirReceber) vêm com o total delas.
+  $('rLiquido').value='';$('rTotal').value=fmt(total);$('rValor').value=proxima&&px?r2(Math.min(px.valor,total)):total;$('rDesc').value='';$('rData').value=hoje();
   rDataMudou();rPreview();dlgReceber.showModal();
 }
 function parcelasDoCtx(){
@@ -10365,14 +10469,26 @@ function painelRecebiveis(){
     <td class="acoes"><button class="bt mini verde" onclick="cliqueBaixarRecebivel('${r.id}')">✓ Caiu</button></td></tr>`).join('');
   return `<div class="painel"><div class="barra" style="margin-bottom:.4rem">
       <h3 style="margin:0;display:flex;align-items:center">💳 A receber da maquininha ${ajuda('Esse dinheiro ainda não está no caixa. Quando cair, ele entra na conta configurada — depois use <b>🔄 Transferência</b> para passar para a conta do banco.')}</h3>
-      <span class="bd rdb">${fmt(totalNaMaquininha())}</span>
       ${atrasados?`<span class="bd fiadoV">${atrasados} atrasado(s)</span>`:''}${hojeN?`<span class="bd inv">${hojeN} p/ hoje</span>`:''}
       <span class="esp"></span>
       <label class="linha" title="Confirma sozinho quando chega a data prevista"><input type="checkbox" ${C().autoBaixaCartao!==false?'checked':''} onchange="setAutoBaixa(this.checked)"> confirmar sozinho na data</label>
       ${(atrasados||hojeN)?`<button class="bt mini verde" onclick="baixarVencidos()">✓ Confirmar os de hoje/atrasados</button>`:''}
     </div>
     <div class="rolagem"><table><tr><th>Venda</th><th>Descrição</th><th>Previsto</th><th class="num">Bruto</th><th class="num">Taxa</th><th class="num">Líquido</th><th></th></tr>${linhas}</table></div>
+    ${totalRecebiveisHTML(pend,hj)}
     ${semTaxa?`<p style="font-size:.78rem;color:var(--laranja);margin-top:.3rem">⚠️ Há recebimentos sem taxa configurada. Defina as taxas por canal em <b>Configurações → Canais</b>.</p>`:''}</div>`;
+}
+/* docx V20 item 2: "o total do a receber da maquininha aparecer logo ali embaixo com mais destaque"
+   (antes era só um selo pequeno ao lado do título) */
+function totalRecebiveisHTML(pend,hj){
+  const soma=k=>r2(pend.reduce((s,r)=>s+(+r[k]||0),0));
+  const bruto=soma('bruto'),taxa=soma('taxa'),liq=soma('liquido');
+  const ateHoje=r2(pend.filter(r=>r.previsto<=hj).reduce((s,r)=>s+(+r.liquido||0),0));
+  const quando=ateHoje<=0.005?'':Math.abs(ateHoje-liq)<0.005?'tudo para hoje':fmt(ateHoje)+' para hoje';
+  return `<div class="rec-total">
+      <div><b>Total a receber</b><small>${pend.length} ${pend.length===1?'venda':'vendas'} · bruto ${fmt(bruto)}${taxa>0.005?' · taxa −'+fmt(taxa):''}</small></div>
+      <div class="rec-total-v"><b class="pos">${fmt(liq)}</b>${quando?`<small>${quando}</small>`:''}</div>
+    </div>`;
 }
 function setAutoBaixa(v){C().autoBaixaCartao=!!v;salvar();if(v){const r=autoBaixarRecebiveis();if(r)toast(r.n+' recebimento(s) confirmado(s) ✓');}renderTudo();}
 /* lista compacta das contas (em vez de um card pra cada, que enchia a tela) */
@@ -14473,7 +14589,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-04 23:55';
+const VERSAO_APP='2026-12-09 21:30';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
