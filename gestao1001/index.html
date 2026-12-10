@@ -1518,6 +1518,12 @@ main.larga{max-width:1480px}
 .vr-preco{border:none;background:none;font-weight:700;font-size:.9rem;font-family:inherit;color:var(--texto);text-align:right;min-width:62px;flex:none;cursor:pointer;padding:.2rem 0}
 .vr-preco u{text-decoration:none;border-bottom:1px dashed var(--acento)}
 .vr-preco small{display:block;font-weight:500;font-size:.7rem;color:var(--texto2)}
+/* 🎁 brinde na venda rápida (09/12/2026) */
+.vr-gift{display:inline-block;margin-top:.2rem;border:1px dashed var(--borda);background:none;color:var(--texto2);border-radius:99px;padding:.08rem .5rem;font-size:.7rem;font-family:inherit;cursor:pointer}
+.vr-gift.on{border-style:solid;border-color:var(--verde);color:var(--verde);background:color-mix(in srgb,var(--verde) 10%,transparent);font-weight:700}
+.vr-preco.vr-gratis{cursor:default}
+.vr-preco.vr-gratis s{color:var(--texto2);font-weight:500;font-size:.8rem}
+.vr-preco.vr-gratis small{color:var(--verde);font-weight:700}
 .vr-tira{border:1px solid var(--borda);background:var(--painel2);border-radius:50%;width:30px;height:30px;color:var(--texto2);cursor:pointer;flex:none}
 .vr-tam{margin-top:.4rem}
 .vr-seg{display:flex;border:1px solid var(--borda);border-radius:11px;overflow:hidden;margin-top:.45rem}
@@ -6931,9 +6937,12 @@ function nomeItem(i){return i.nome+(i.parteNome?' ('+i.parteNome+')':'')+(i.nume
    devolvido = não cobra e a peça VOLTA ao estoque (troca/desistência) */
 function itemCobra(i){return (i.status||'ok')==='ok';}
 function itemVoltaEstoque(i){return i.status==='devolvido';}
-const ROT_STATUS={ok:'',defeito:'⚠️ defeito (não cobrado)',devolvido:'↩ devolvido ao estoque'};
+// 09/12/2026: peça que vai de BRINDE na compra — sai do estoque e o custo entra no lucro (como o defeito),
+// mas não é cobrada. Antes o Luan dava desconto do valor da peça (e com 5 peças na venda tinha que fazer a conta).
+function itemBrinde(i){return i.status==='brinde';}
+const ROT_STATUS={ok:'',brinde:'🎁 brinde (não cobrado)',defeito:'⚠️ defeito (não cobrado)',devolvido:'↩ devolvido ao estoque'};
 function resumoItens(v){
-  const s=v.itens.map(i=>((+i.qtd||1)>1?(fmtN(i.qtd)+'x '):'')+nomeItem(i)+(itemCobra(i)?'':(i.status==='defeito'?' (defeito)':' (devolvido)'))).join(', ');
+  const s=v.itens.map(i=>((+i.qtd||1)>1?(fmtN(i.qtd)+'x '):'')+nomeItem(i)+(itemCobra(i)?'':(i.status==='brinde'?' (brinde)':i.status==='defeito'?' (defeito)':' (devolvido)'))).join(', ');
   return s.length>70?s.slice(0,68)+'…':s;
 }
 /* só os itens que o cliente paga entram na cobrança/recibo */
@@ -7185,8 +7194,9 @@ function itemAcoesHTML(i){
        quantidade AGORA, antes de fechar a venda. */
     s+=`<button type="button" class="bt mini${it.novoProd?' verde':''}" title="opcional — informar já o custo, o estoque e a foto (sem isso, ele entra no estoque ao salvar a venda, com o nome e o preço digitados)" onclick="abrirQuickProd(${i})">${it.novoProd?'✓ detalhado':'✎ detalhar'}</button> `;
   }
-  s+=`<select class="st-item" title="situação do item — defeito/devolvido não são cobrados do cliente" onchange="itemVenda(${i},'status',this.value)">
+  s+=`<select class="st-item" title="situação do item — brinde, defeito e devolvido não são cobrados do cliente" onchange="itemVenda(${i},'status',this.value)">
       <option value="ok"${(it.status||'ok')==='ok'?' selected':''}>✓ ok</option>
+      <option value="brinde"${it.status==='brinde'?' selected':''}>🎁 brinde</option>
       <option value="defeito"${it.status==='defeito'?' selected':''}>⚠️ defeito</option>
       <option value="devolvido"${it.status==='devolvido'?' selected':''}>↩ devolvido</option>
     </select> `;
@@ -7381,9 +7391,46 @@ function itemVenda(i,campo,val){
     recalcVenda();
   } else if(campo==='variacao'){it.variacaoId=val;}
   else if(campo==='parte'){escolherParteItem(it,val);renderItensVenda();}
-  else if(campo==='status'){it.status=val;renderItensVenda();}
+  else if(campo==='status'){
+    if(val==='brinde'){perguntarBrinde(i);return;}
+    const era=it.status;it.status=val;
+    if(era==='brinde'&&val==='ok'){juntarLinhaIgual(i);return;}
+    renderItensVenda();
+  }
   else if(campo==='qtd'){it.qtd=val;if(row)row.children[3].textContent=fmt((+it.qtd||0)*(+it.preco||0));recalcVenda();}
   else if(campo==='preco'){it.preco=val;if(row)row.children[3].textContent=fmt((+it.qtd||0)*(+it.preco||0));pintarPromoItem(i);recalcVenda();}
+}
+/* ---- 🎁 brinde (09/12/2026) ----
+   "certas peças vão de brinde numa compra… se tiver 5 peças na venda e 1 for de brinde o sistema não
+   suporta, então tenho que dar o desconto conforme o valor da peça". Agora a peça é marcada como
+   brinde (situação do item, junto de defeito/devolvido): não é cobrada, sai do estoque e o custo dela
+   entra no lucro. Linha com 2+ da mesma peça: pergunta quantas vão de brinde e separa em duas linhas. */
+function brindeDaVenda(){return r2(itensVenda.filter(itemBrinde).reduce((s,i)=>s+(+i.qtd||0)*(+i.preco||0),0));}
+function marcarBrinde(i,n){
+  const it=itensVenda[i];if(!it)return;
+  const q=+it.qtd||0;n=Math.min(q,Math.max(1,Math.round(+n||1)));
+  if(n>=q||it.numeros)it.status='brinde';
+  else{it.qtd=q-n;itensVenda.splice(i+1,0,Object.assign({},it,{qtd:n,status:'brinde'}));}
+  renderItensVenda();
+}
+function perguntarBrinde(i){
+  const it=itensVenda[i];if(!it)return;
+  const q=+it.qtd||0;
+  if(q<=1||it.numeros||Math.round(q)!==q){marcarBrinde(i,q||1);return;}
+  renderItensVenda();   // a lista da linha volta para o que era até a resposta
+  const ops=[];
+  for(let k=1;k<=q;k++)ops.push([String(k),k===q?'todas as '+q:k+' de '+q+' — '+(q-k===1?'a outra é cobrada':'as outras '+(q-k)+' são cobradas')]);
+  pedir({titulo:'🎁 Brinde',ok:'Marcar como brinde',campos:[
+    {id:'n',rotulo:'Quantas "'+(it.nome||'peça')+'" vão de brinde?',tipo:'lista',valor:'1',opcoes:ops}
+  ]},v=>marcarBrinde(i,+v.n||1));
+}
+/* tirou o brinde: se ficou outra linha igual (mesma peça, tamanho e preço) cobrada, vira uma só */
+function juntarLinhaIgual(i){
+  const it=itensVenda[i];
+  const j=it?itensVenda.findIndex((x,k)=>k!==i&&itemCobra(x)&&x.produtoId&&x.produtoId===it.produtoId
+    &&(x.variacaoId||null)===(it.variacaoId||null)&&(x.parteId||null)===(it.parteId||null)&&r2(x.preco)===r2(it.preco)&&!x.numeros&&!it.numeros):-1;
+  if(j>=0){itensVenda[j].qtd=(+itensVenda[j].qtd||0)+(+it.qtd||0);itensVenda.splice(i,1);}
+  renderItensVenda();
 }
 function addItemVenda(){itensVenda.push({nome:'',produtoId:null,qtd:1,preco:0,custo:0});renderItensVenda();}
 function removerItemVenda(i){
@@ -7756,10 +7803,11 @@ function recalcVenda(){
   const txDesc=(dv>0&&dsc.tipo==='perc')?`Desconto de ${String(Math.min(dsc.n,100)).replace('.',',')}% = <b>${fmt(dv)}</b>.`:'';
   const txAj=aj?`${aj>0?'Somando':'Tirando'} <b>${fmt(Math.abs(aj))}</b> ${ajusteVendaBruto().tipo==='perc'?'(percentual sobre o subtotal com desconto)':''} — total já inclui.`:'';
   const eco=economiaPromoVenda(),txPromo=eco>0.005?`🏷️ Promoção: <b>${fmt(eco)}</b> já descontado no preço das peças.`:'';
-  if(ai)ai.innerHTML=[txPromo,txDesc,txAj].filter(Boolean).join(' ');
+  const br=brindeDaVenda(),txBrinde=br>0.005?`🎁 Brinde: <b>${fmt(br)}</b> não cobrado (o custo da peça entra no lucro).`:'';
+  if(ai)ai.innerHTML=[txBrinde,txPromo,txDesc,txAj].filter(Boolean).join(' ');
   if(formaAtualFiado()&&$('vDividir').checked&&parcelasVenda.length>1)vAtualizaSoma();
   // resumo honesto do que sobra: custo das peças + embalagem + taxa da maquininha
-  const cProd=r2(itensVenda.reduce((s,i)=>s+(+i.qtd||0)*(+i.custo||0),0));
+  const cProd=r2(itensVenda.filter(i=>!itemVoltaEstoque(i)).reduce((s,i)=>s+(+i.qtd||0)*(+i.custo||0),0));
   const cIns=custoInsumosDaVenda(itensVenda);
   const fiado=formaAtualFiado(),canalId=canalSelecionado(),bId=bandeiraSelecionada(),parcC=parcCartaoSel();
   const liq=fiado?null:liquidoManualVenda(),perc=fiado?0:taxaEfetivaVenda();
@@ -7776,8 +7824,8 @@ function recalcVenda(){
   const box=$('vLucro');if(!box)return;
   if(total<=0){box.innerHTML='';return;}
   const partes=[];
-  const naoCobrado=totalNaoCobrado();
-  if(naoCobrado>0)partes.push('<span style="color:var(--laranja)">não cobrado '+fmt(naoCobrado)+'</span>');
+  const naoCobrado=r2(totalNaoCobrado()-br);
+  if(naoCobrado>0.005)partes.push('<span style="color:var(--laranja)">não cobrado '+fmt(naoCobrado)+'</span>');
   partes.push('custo peças '+fmt(cProd));
   if(cIns>0)partes.push('embalagem/insumos '+fmt(cIns));
   if(tx>0)partes.push('taxa '+(parcC>1?parcC+'x ':'')+perc.toLocaleString('pt-BR',{maximumFractionDigits:liq!=null?3:2})+'%'+(liq!=null?' (pelo valor que cai)':'')+' = '+fmt(tx));
@@ -10145,6 +10193,8 @@ function desenharRecibo(spec){
   });
 }
 /* o recibo do fiado: o que se cobra agora em destaque, a conta, as parcelas (a paga com ✓) e as peças */
+/* " + brinde: Colar X" no recibo do fiado (09/12/2026) */
+function brindesTexto(v){const b=(v.itens||[]).filter(itemBrinde);return b.length?' + brinde: '+b.map(i=>nomeItem(i)+((+i.qtd||1)>1?' ('+i.qtd+'×)':'')).join(', '):'';}
 function specReciboFiado(nome,sel){
   const k=contaCobranca(nome,sel),dia=d=>fmtData(d);
   const um=k.itens.length===1?k.itens[0]:null;
@@ -10162,7 +10212,7 @@ function specReciboFiado(nome,sel){
   Object.keys(planosDoCliente(nome)).forEach(pid=>vendasDoPlano(nome,pid).forEach(v=>vs.set(v.id,v)));
   const compras=[...vs.values()].sort(cmpDataAsc(gD,gId));
   const pecas=compras.map(v=>{const its=itensCobrados(v),q=its.reduce((s,i)=>s+(+i.qtd||1),0);
-    return {e:dia(v.data).slice(0,5)+' · '+its.map(i=>nomeItem(i)+((+i.qtd||1)>1?' ('+i.qtd+'×)':'')).join(', ')+(q>1?' ('+q+' peças)':''),d:fmt(v.total)};});
+    return {e:dia(v.data).slice(0,5)+' · '+its.map(i=>nomeItem(i)+((+i.qtd||1)>1?' ('+i.qtd+'×)':'')).join(', ')+(q>1?' ('+q+' peças)':'')+brindesTexto(v),d:fmt(v.total)};});
   /* docx V16, item 6 (recibo da Kelly): "Total R$ 170" nas peças e "esta cobrança R$ 130" sem dizer
      por quê — ela já tinha pago parte antes de juntar as compras. Quando a soma das peças não bate
      com o que falta, a conta aparece embaixo: acréscimo do parcelamento, já pago, desconto, falta. */
@@ -10186,7 +10236,9 @@ function specReciboFiado(nome,sel){
 /* o recibo de uma venda (qualquer forma de pagamento) */
 function specReciboVenda(v){
   const f=formaDe(v.formaId)||{},dia=d=>fmtData(d),its=itensCobrados(v);
-  const sec=[{tit:'Peças',linhas:its.map(i=>({e:nomeItem(i)+((+i.qtd||1)>1?' · '+i.qtd+' × '+fmt(i.preco):''),d:fmt(r2((+i.qtd||1)*(+i.preco||0)))}))}];
+  // brinde (09/12/2026): aparece no recibo, sem valor — a cliente vê o presente
+  const brs=(v.itens||[]).filter(itemBrinde).map(i=>({e:nomeItem(i)+((+i.qtd||1)>1?' · '+i.qtd:''),d:'brinde',ok:true}));
+  const sec=[{tit:'Peças',linhas:its.map(i=>({e:nomeItem(i)+((+i.qtd||1)>1?' · '+i.qtd+' × '+fmt(i.preco):''),d:fmt(r2((+i.qtd||1)*(+i.preco||0)))})).concat(brs)}];
   const sub=r2(its.reduce((s,i)=>s+(+i.qtd||1)*(+i.preco||0),0)),conta=[];
   if(Math.abs(sub-(+v.total||0))>0.005){
     conta.push({e:'Soma das peças',d:fmt(sub)});
@@ -10944,6 +10996,7 @@ function vendasCategoriasTipos(ini,fim){
   dados.vendas.filter(v=>noPeriodo(v.data,ini,fim)).forEach(v=>{
     const kl=localNome(v.localId)||'(sem local)';porLoc[kl]=r2((porLoc[kl]||0)+(+v.total||0));
     v.itens.forEach(it=>{
+      if(!itemCobra(it))return;   // brinde, defeito e devolvido não foram vendidos (09/12/2026)
       const p=prodPorId(it.produtoId),vl=r2((+it.qtd||0)*(+it.preco||0));
       const kc=(p&&p.catId?catNome(p.catId):null)||'(sem categoria)';porCat[kc]=r2((porCat[kc]||0)+vl);
       const kt=(p&&p.tipoId?tipoNome(p.tipoId):null)||'(sem tipo)';porTipo[kt]=r2((porTipo[kt]||0)+vl);
@@ -14589,7 +14642,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-09 21:30';
+const VERSAO_APP='2026-12-09 22:09';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
@@ -17325,7 +17378,7 @@ function biparNaVenda(txt,silencioso){
     return null;
   }
   const p=achou.p,v=achou.v;
-  const ja=itensVenda.find(i=>i.produtoId===p.id&&(i.variacaoId||null)===(v?v.id:null));
+  const ja=itensVenda.find(i=>i.produtoId===p.id&&(i.variacaoId||null)===(v?v.id:null)&&itemCobra(i));   // linha de brinde não soma
   if(ja)ja.qtd=(+ja.qtd||0)+1;
   else{
     const pr=precoDeVenda(p,dataVendaAtual(),formaVendaAtual());   // com promoção do dia (V10) e da forma (V11)
@@ -19924,7 +19977,7 @@ function numerosDaRifa(id,ignorarVendaId){
   const m={};
   dados.vendas.forEach(v=>{
     if(ignorarVendaId&&v.id===ignorarVendaId)return;
-    (v.itens||[]).forEach(i=>{if(i.produtoId===id&&itemCobra(i)&&Array.isArray(i.numeros))i.numeros.forEach(n=>{m[n]={v,i};});});
+    (v.itens||[]).forEach(i=>{if(i.produtoId===id&&(itemCobra(i)||itemBrinde(i))&&Array.isArray(i.numeros))i.numeros.forEach(n=>{m[n]={v,i};});});
   });
   return m;
 }
@@ -20460,7 +20513,7 @@ function vrAddIdx(k){const p=prodPorId(VR.ops[k]);if(p)vrPorProduto(p);}
 function vrPorProduto(p){
   if(!p)return;
   if(ehRifa(p)&&itensVenda.some(i=>i.produtoId===p.id)){toast('A rifa já está na venda — escolha os números nela.');return;}
-  const ja=!ehRifa(p)&&!temGrade(p)?itensVenda.find(i=>i.produtoId===p.id&&!i.parteId):null;
+  const ja=!ehRifa(p)&&!temGrade(p)?itensVenda.find(i=>i.produtoId===p.id&&!i.parteId&&itemCobra(i)):null;
   if(ja){ja.qtd=(+ja.qtd||0)+1;renderItensVenda();return;}
   itensVenda.push({nome:'',produtoId:null,qtd:1,preco:0,custo:0});
   usarProdutoNoItem(itensVenda.length-1,p);
@@ -20486,10 +20539,14 @@ function vrItemHTML(i){
   else if(!p)sub='peça nova — entra no cadastro ao salvar';
   else if(it.parteId)sub=rotParte(parteDe(p,it.parteId));
   else sub=estoqueLivreTexto(p);
-  let h=`<div class="vr-item">${p?vrFotoHTML(p):'<span class="vr-ph">＋</span>'}<span class="nm">${esc(it.nome||(p&&p.nome)||'')}<small>${esc(sub)}</small></span>`
+  const br=itemBrinde(it);
+  // 🎁 brinde (09/12/2026): tocar marca/desmarca; com 2+ da mesma peça pergunta quantas
+  const gift=`<button type="button" class="vr-gift${br?' on':''}" onclick="vrBrinde(${i})" aria-pressed="${br}">🎁 ${br?'é brinde':'brinde?'}</button>`;
+  let h=`<div class="vr-item${br?' brinde':''}">${p?vrFotoHTML(p):'<span class="vr-ph">＋</span>'}<span class="nm">${esc(it.nome||(p&&p.nome)||'')}<small>${esc(sub)}</small>${rifa?'':gift}</span>`
     +(rifa?`<button type="button" class="vr-tira" onclick="vrQtd(${i},-999)" aria-label="Tirar a rifa da venda">✕</button>`
       :`<span class="vr-qtd"><button type="button" onclick="vrQtd(${i},-1)" aria-label="Menos uma">−</button><b>${fmtN(q)}</b><button type="button" onclick="vrQtd(${i},1)" aria-label="Mais uma">+</button></span>`)
-    +`<button type="button" class="vr-preco" onclick="vrPreco(${i})" aria-label="Mudar o preço"><u>${fmt(rifa?r2(q*(+it.preco||0)):+it.preco||0)}</u>${!rifa&&q>1?`<small>= ${fmt(r2(q*(+it.preco||0)))}</small>`:''}</button></div>`;
+    +(br?`<span class="vr-preco vr-gratis"><s>${fmt(r2(q*(+it.preco||0)))}</s><small>brinde</small></span></div>`
+      :`<button type="button" class="vr-preco" onclick="vrPreco(${i})" aria-label="Mudar o preço"><u>${fmt(rifa?r2(q*(+it.preco||0)):+it.preco||0)}</u>${!rifa&&q>1?`<small>= ${fmt(r2(q*(+it.preco||0)))}</small>`:''}</button></div>`);
   if(p&&temGrade(p))h+=`<div class="vr-chips vr-tam">${p.variacoes.map(v=>`<button type="button" class="vr-chip${v.id===it.variacaoId?' on':''}" onclick="vrVariacao(${i},'${esc(v.id)}')">${esc(v.rotulo)} <small>(${fmtN(v.estoque)})</small></button>`).join('')}</div>`;
   if(p&&temPartes(p)){
     const inteiro=precoDeVenda(p,dataVendaAtual(),formaVendaAtual());
@@ -20529,6 +20586,7 @@ function vrPreco(i){
     it.preco=r2(v.p);renderItensVenda();
   });
 }
+function vrBrinde(i){const it=itensVenda[i];if(!it)return;if(itemBrinde(it)){it.status='ok';juntarLinhaIgual(i);}else perguntarBrinde(i);}
 function vrVariacao(i,id){const it=itensVenda[i];if(!it)return;it.variacaoId=id;renderItensVenda();}
 function vrParte(i,id){const it=itensVenda[i];if(!it)return;escolherParteItem(it,id);renderItensVenda();}
 
