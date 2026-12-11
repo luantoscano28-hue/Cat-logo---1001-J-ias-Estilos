@@ -581,6 +581,18 @@ tr.zerado:hover td{opacity:1}
 /* banners: cabeçalho com as setinhas de ordem (antes / depois) */
 .bn-cab{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:1.7rem}
 .bn-ordem{display:flex;gap:.3rem}
+/* 10/12/2026: ordem dos banners arrastando as miniaturas (mouse e dedo) */
+.bn-fila-box{margin:.8rem 0 .4rem;padding:.7rem .8rem;border:1px solid var(--borda);border-radius:10px;background:var(--painel2)}
+.bn-fila-tit{font-size:.88rem;margin-bottom:.5rem}
+.bn-fila-tit .mut{font-size:.82rem}
+.bn-fila{display:flex;flex-wrap:wrap;gap:.55rem}
+.bn-fila-it{position:relative;width:138px;aspect-ratio:3/1;border-radius:8px;overflow:hidden;border:1px solid var(--borda);background:var(--painel3);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s}
+.bn-fila-it img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.bn-fila-it i{display:flex;align-items:center;justify-content:center;height:100%;font-size:.72rem;color:var(--texto2)}
+.bn-fila-it span{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.68);color:#fff;font-size:.74rem;font-weight:700;border-radius:99px;min-width:1.35rem;text-align:center;padding:0 .35rem;line-height:1.35rem}
+.bn-fila-it.arrastando{z-index:5;cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:.94;transition:none}
+.bn-fila-it.vaga{outline:2px dashed var(--acento);outline-offset:2px}
+@media(max-width:600px){.bn-fila-it{width:calc(50% - .3rem)}}
 /* menu de ações (⋮) da lista de produtos: flutua junto do botão no
    computador e sobe de baixo, como folha, no celular */
 .bt-tres{display:inline-flex;align-items:center;justify-content:center;min-width:32px}
@@ -2599,6 +2611,41 @@ function ajuda(txt){return `<button type="button" class="aj" aria-label="O que �
 function ordemSelHTML(atual,opcoes,aoMudar){
   return `<label class="ordem-sel" title="Mudar a ordem da lista"><span aria-hidden="true">⇅</span><select onchange="${aoMudar}" aria-label="Ordem da lista">${
     opcoes.map(o=>`<option value="${o[0]}"${o[0]===atual?' selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`;
+}
+/* ---- arrastar para mudar a ordem (10/12/2026, banners) ----
+   "Ficar clicando na seta para levar o último banner para o primeiro quebra a
+   agilidade" (Luan). Serve no mouse e no dedo (pointer events): o item segue o
+   ponteiro, a vaga é o item cujo centro ficou mais perto, e ao soltar chama
+   aoSoltar(de,para). Itens = filhos diretos da fila com data-ord. Um toque
+   parado (menos de 6 px) não conta como arrastar. */
+function arrastarOrdem(ev,fila,aoSoltar){
+  const alvo=ev.target&&ev.target.closest?ev.target.closest('[data-ord]'):null;
+  if(!alvo||!fila||alvo.parentNode!==fila)return;
+  if(ev.button!=null&&ev.button>0)return;
+  const itens=[...fila.children].filter(e=>e.hasAttribute('data-ord'));
+  const de=itens.indexOf(alvo);if(de<0)return;
+  if(ev.cancelable)ev.preventDefault();
+  const r0=alvo.getBoundingClientRect(),x0=ev.clientX,y0=ev.clientY;
+  const centros=itens.map(e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});
+  let para=de,mexeu=false;
+  try{alvo.setPointerCapture(ev.pointerId);}catch(e){}
+  const mover=e=>{
+    const dx=e.clientX-x0,dy=e.clientY-y0;
+    if(!mexeu&&Math.abs(dx)+Math.abs(dy)<6)return;
+    if(!mexeu){mexeu=true;alvo.classList.add('arrastando');}
+    alvo.style.transform='translate('+dx+'px,'+dy+'px)';
+    const cx=r0.left+r0.width/2+dx,cy=r0.top+r0.height/2+dy;
+    let dist=Infinity;
+    centros.forEach((c,k)=>{const d=(c[0]-cx)*(c[0]-cx)+(c[1]-cy)*(c[1]-cy);if(d<dist){dist=d;para=k;}});
+    itens.forEach((e,k)=>e.classList.toggle('vaga',k===para&&k!==de));
+  };
+  const soltar=()=>{
+    alvo.removeEventListener('pointermove',mover);alvo.removeEventListener('pointerup',soltar);alvo.removeEventListener('pointercancel',soltar);
+    alvo.classList.remove('arrastando');alvo.style.transform='';
+    itens.forEach(e=>e.classList.remove('vaga'));
+    if(mexeu&&para!==de)aoSoltar(de,para);
+  };
+  alvo.addEventListener('pointermove',mover);alvo.addEventListener('pointerup',soltar);alvo.addEventListener('pointercancel',soltar);
 }
 var AJ={de:null};
 function ajMostrar(bt){
@@ -14188,6 +14235,7 @@ function painelPersonalizarCatalogo(){
     <label class="linha"><input type="checkbox" id="bnAtivo" ${bn.ativo?'checked':''} onchange="bannersAtivar(this.checked)"> Mostrar banners no catálogo</label>
     <div id="bnBox"${bn.ativo?'':' hidden'}>
       ${bn.ativo&&!bn.itens.some(b=>b.imagem)?'<p class="mut" style="font-size:.78rem;color:var(--laranja);margin-top:.4rem">⚠️ Adicione pelo menos um banner — sem imagem nada aparece na loja.</p>':''}
+      ${filaBannersHTML(bn)}
       ${bn.itens.length?`<div class="bn-itens">${bn.itens.map((b,i)=>itemBannerHTML(b,i,cat,bn.itens.length)).join('')}</div>`:''}
       ${barraNovoBanner(bn)}
       ${dicaProporcaoHTML()}
@@ -14368,6 +14416,22 @@ function moverBannerLoja(i,d){
   if(!it[i]||j<0||j>=it.length)return;
   const x=it[i];it[i]=it[j];it[j]=x;
   salvar();renderConfig();
+}
+/* 10/12/2026: a ordem muda arrastando as miniaturas (as setinhas de cada banner continuam) */
+function filaBannersHTML(bn){
+  if(bn.itens.length<2)return '';
+  return `<div class="bn-fila-box">
+    <div class="bn-fila-tit"><b>Ordem na loja</b> <span class="mut">Arraste para mudar. O 1º é o primeiro que aparece.</span></div>
+    <div class="bn-fila" id="bnFila" onpointerdown="arrastarOrdem(event,this,moverBannerPara)">
+      ${bn.itens.map((b,i)=>`<div class="bn-fila-it" data-ord="${i}" title="arraste para mudar a ordem">${b.imagem?`<img src="${esc(b.imagem)}" alt="" draggable="false">`:'<i>sem imagem</i>'}<span>${i+1}</span></div>`).join('')}
+    </div></div>`;
+}
+function moverBannerPara(de,para){
+  const it=bannersLoja().itens;
+  if(!it[de]||para<0||para>=it.length||de===para)return;
+  const x=it.splice(de,1)[0];it.splice(para,0,x);
+  salvar();renderConfig();
+  toast('Ordem dos banners salva ✓');
 }
 function bannerAlvo(i,v){
   bannersLoja().itens[i].alvo=v||'';salvar();renderConfig();
@@ -14587,7 +14651,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-09 22:45';
+const VERSAO_APP='2026-12-10 22:58';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
