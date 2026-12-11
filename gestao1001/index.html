@@ -14651,7 +14651,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-10 22:58';
+const VERSAO_APP='2026-12-10 23:52';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
@@ -17769,7 +17769,7 @@ function painelApp(){
     corpo=`<p class="mut" style="font-size:.84rem"><span class="bd ok">em uso</span> Você está usando o painel <b>instalado</b> neste aparelho.</p>`;
   }else if(!appNoNavegador()){
     const dom=(C().loja&&C().loja.dominio)||'';
-    corpo=`<p class="mut" style="font-size:.84rem">Para instalar, abra o painel pelo <b>endereço da internet</b>${dom?' — <b>'+esc(dom)+'/gestao1001</b>':''} — no celular ou no computador. Aberto pelo arquivo do computador, como agora, não dá.</p>`;
+    corpo=`<p class="mut" style="font-size:.84rem">Para instalar, abra o painel pelo <b>endereço da internet</b>${dom?' — <b>cadernota.app/painel</b>':''} — no celular ou no computador. Aberto pelo arquivo do computador, como agora, não dá.</p>`;
   }else{
     corpo=`<p class="mut" style="font-size:.84rem;margin-bottom:.7rem">O painel ganha um <b>ícone na tela inicial</b>, abre em tela cheia, sem a barra do navegador, e <b>abre mesmo sem internet</b> — o que você mexer sem conexão sobe quando ela voltar.</p>
       <div class="barra"><button class="bt primario" onclick="appInstalar()">📲 Instalar o painel neste aparelho</button></div>`;
