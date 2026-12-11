@@ -107,6 +107,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acento);outline-off
 .cont{background:var(--vermelho);color:#fff;border-radius:99px;font-size:.66rem;font-weight:700;padding:.05rem .42rem;margin-left:auto;font-style:normal;line-height:1.4}
 .nav-grupo{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);padding:1.1rem .7rem .35rem;font-weight:700}
 .lateral-rodape{margin-top:auto;display:flex;flex-direction:column;gap:.55rem;padding:.8rem .45rem 0;border-top:1px solid var(--borda)}
+.lateral-conta{margin-top:auto;padding:0 0 .55rem}
+.lateral-conta:not([hidden])+.lateral-rodape{margin-top:0}
+.nav-sair{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:none;border:1px solid var(--borda);color:var(--texto);
+  padding:.6rem .7rem;border-radius:10px;font-size:.93rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.nav-sair svg{width:18px;height:18px;flex:none;color:var(--texto2)}
+.nav-sair span{display:flex;flex-direction:column;min-width:0}
+.nav-sair small{font-size:.74rem;font-weight:400;color:var(--texto2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-sair:hover{background:var(--hover);border-color:var(--vermelho);color:var(--vermelho)}
+.nav-sair:hover svg{color:var(--vermelho)}
 .bt-aparencia{display:flex;align-items:center;gap:.55rem;background:none;border:1px solid var(--borda);color:var(--texto2);border-radius:9px;padding:.45rem .6rem;font-size:.82rem}
 .bt-aparencia:hover{color:var(--texto);background:var(--hover)}
 .ic-sol{display:none}
@@ -120,6 +129,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acento);outline-off
 .mais-abas{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
 .mais-abas button{display:flex;align-items:center;gap:.55rem;background:var(--painel2);border:1px solid var(--borda);color:var(--texto);border-radius:10px;padding:.7rem .75rem;font-size:.92rem;text-align:left}
 .mais-abas button.ativo{background:var(--nav-on);color:var(--nav-on-tx);border-color:transparent;font-weight:600}
+.mais-quem{font-size:.85rem;margin:.35rem 0 0;overflow-wrap:anywhere}
 .mais-nuvem{font-size:.85rem;color:var(--texto2);display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 
 .grade-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.35rem;flex-wrap:wrap}
@@ -1601,6 +1611,122 @@ main.larga{max-width:1480px}
   .rf-grade>button,.rf-grade>span{min-height:30px;font-size:.74rem}
 }
 @media print{.lateral,.topo-cel,.nav-cel,.barra,.acoes,.aviso,.rodape{display:none!important}.app{display:block}body{background:#fff;color:#000}}
+/* ================= VISUAL A — "Blocos" (v53, escolhido pelo Luan em 11/12/2026) =================
+   Pedido: "letras pequenas, sem divisórias, sem vida, sopa de letras". Letra maior (16 px, era 15),
+   nome do campo em negrito na cor do texto, campos mais altos, cada assunto num bloco com ícone,
+   chave liga/desliga no lugar das caixinhas de "ligar/desligar", total grande.
+   Fica no FIM do CSS de propósito: vale por cima do resto. Tokens de cor só do topo (claro e escuro). */
+html{font-size:16px}
+label.campo,div.caixa-campo,div.campo-div{font-size:.92rem;font-weight:600;color:var(--texto);gap:.4rem}
+/* o "?" fica do lado do nome do campo (em coluna ele caía sozinho numa linha e empurrava o campo para baixo) */
+label.campo,div.caixa-campo,div.campo-div{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:flex-start;column-gap:0}
+label.campo>*:not(.aj),div.caixa-campo>*:not(.aj),div.campo-div>*:not(.aj){flex:1 1 100%;min-width:0}
+label.campo>.aj,div.caixa-campo>.aj,div.campo-div>.aj{margin-left:.4rem}
+.combo-bt{min-height:2.8rem;font-size:1rem;padding:.55rem .8rem;border-radius:11px}
+/* menu ⋮: com a letra maior ele pode passar da altura de uma tela baixa — rola por dentro */
+.menu-acoes{max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain}
+label.campo small,label.campo .mut,div.caixa-campo small,div.campo-div small,div.campo-div .mut{font-weight:400}
+label.linha{font-size:.95rem;color:var(--texto)}
+input,select,textarea{font-size:1rem;padding:.6rem .8rem;border-radius:11px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select{min-height:2.8rem}
+.bt{padding:.58rem 1.05rem;font-size:.95rem;border-radius:11px}
+.bt.mini{padding:.3rem .62rem;font-size:.85rem;border-radius:8px}
+.rodape .bt{min-height:2.9rem}
+.rodape .bt.primario{padding:.6rem 1.6rem;font-size:1.02rem}
+.painel{border-radius:16px;padding:1.4rem 1.5rem}
+table{font-size:.94rem}
+th{font-size:.74rem}
+td{padding:.68rem .6rem}
+h4{font-size:.8rem}
+.card .rotulo{font-size:.74rem}
+.card .extra{font-size:.85rem}
+dialog{padding:1.5rem;border-radius:18px}
+
+/* chave liga/desliga: só nas caixinhas de "ligar alguma coisa" (rótulo do lado) —
+   as de marcar itens numa lista continuam caixinha */
+label.linha>input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:2.6rem;height:1.5rem;min-height:0;
+  padding:0;margin:0;border:0;border-radius:99px;cursor:pointer;background:color-mix(in srgb,var(--texto2) 38%,var(--painel2));transition:background .15s}
+label.linha>input[type=checkbox]::before{content:"";position:absolute;top:.1875rem;left:.1875rem;width:1.125rem;height:1.125rem;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+label.linha>input[type=checkbox]:checked{background:var(--acento)}
+label.linha>input[type=checkbox]:checked::before{transform:translateX(1.1rem)}
+label.linha>input[type=checkbox]:disabled{opacity:.5;cursor:default}
+label.linha>input[type=checkbox]:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+
+/* bloco = um assunto, com título e ícone colorido */
+.bloco{background:var(--painel2);border:1px solid var(--borda);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.9rem}
+.bloco input:not([type=checkbox]):not([type=radio]),.bloco select,.bloco textarea{background:var(--painel)}
+.bloco-cab{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem}
+.bloco-cab h4{font-family:"Figtree","Segoe UI",system-ui,sans-serif;font-size:1.1rem;font-weight:700;text-transform:none;letter-spacing:0;color:var(--texto);margin:0;flex:1}
+.bloco-cont{font-size:.9rem;color:var(--texto2);font-weight:600}
+.bloco-cont b{color:var(--texto);font-size:1.02rem}
+.bic{width:2.15rem;height:2.15rem;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.bic .ic,.pill-data .ic{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bic.verde{background:color-mix(in srgb,var(--verde) 17%,var(--painel));color:var(--verde)}
+.bic.azul{background:color-mix(in srgb,var(--azul) 17%,var(--painel));color:var(--azul)}
+.bic.ouro{background:color-mix(in srgb,var(--acento) 20%,var(--painel));color:var(--acento)}
+.bic.roxo{background:color-mix(in srgb,var(--roxo) 17%,var(--painel));color:var(--roxo)}
+.bic.laranja{background:color-mix(in srgb,var(--laranja) 17%,var(--painel));color:var(--laranja)}
+.sub-bloco{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--borda)}
+.sub-tit{font-family:"Figtree","Segoe UI",system-ui,sans-serif;font-size:1rem;text-transform:none;letter-spacing:0;color:var(--texto);font-weight:700;margin-bottom:.6rem}
+
+/* janela no modelo A: cabeçalho e rodapé presos, corpo rola no meio */
+dialog.dlg-a{padding:0}
+dialog.dlg-a>form{padding:0 1.4rem}
+.dlg-a .dlg-cab{display:flex;align-items:center;gap:.8rem;margin:0 -1.4rem 1rem;padding:1rem 1.4rem .9rem;border-bottom:1px solid var(--borda);
+  position:sticky;top:0;background:var(--painel);z-index:4}
+.dlg-a .dlg-cab h3{flex:1;margin:0;font-size:1.5rem}
+.pill-data{display:inline-flex;align-items:center;gap:.35rem;background:var(--painel2);border:1px solid var(--borda);border-radius:99px;padding:.1rem .3rem .1rem .8rem;color:var(--texto2)}
+.pill-data input{border:0;background:transparent;min-height:2.3rem!important;padding:.2rem .3rem;font-weight:600;color:var(--texto)}
+.dlg-x{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--borda);background:var(--painel2);color:var(--texto2);font-size:1rem;cursor:pointer;flex:none}
+.dlg-x:hover{color:var(--texto);border-color:var(--acento)}
+.v-data-aviso{display:block;margin:-.5rem 0 .6rem;text-align:right}
+.v-data-aviso:empty{display:none}
+.v-cli-dica{font-size:.85rem;font-weight:400;min-height:1rem;display:block}
+.v-ajustes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .9rem;margin-top:.9rem}
+.seg{display:flex;align-items:stretch}
+.seg input{flex:1;min-width:0;border-radius:11px 0 0 11px;text-align:right}
+.seg select{width:4.3rem;flex:none;border-radius:0 11px 11px 0;border-left:0;background:var(--painel3)!important;padding-right:.3rem}
+.v-cupom{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.v-cupom:has(#vBtCupom[hidden]):has(#vCupomRot[hidden]){display:none}
+.v-add-item{margin-top:.7rem;width:100%;border-style:dashed;color:var(--texto2)}
+.v-add-item:hover{color:var(--texto);border-color:var(--acento)}
+.venda-rodape{position:sticky;bottom:0;z-index:4;margin:1rem -1.4rem 0;padding:.9rem 1.4rem;background:var(--painel2);
+  border-top:1px solid var(--borda);align-items:center;justify-content:flex-end}
+.v-tot{flex:1;min-width:12rem}
+.v-tot small{display:block;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--texto2)}
+.v-tot>b{display:block;font-family:"Literata",Georgia,serif;font-size:2rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.v-tot p{margin:.1rem 0 0!important;font-size:.85rem!important;text-align:left!important}
+.v-tot p:empty{display:none}
+
+/* aviso de virada do mês */
+.dlg-virada{max-width:520px;padding:0}
+.dlg-virada .dlg-cab{display:flex;align-items:center;gap:.8rem;padding:1rem 1.3rem .9rem;border-bottom:1px solid var(--borda)}
+.dlg-virada .dlg-cab h3{flex:1;margin:0;font-size:1.35rem}
+#viradaCorpo{padding:1.1rem 1.3rem 1.2rem}
+.vir-txt{font-size:1rem;line-height:1.55;margin-bottom:.9rem}
+.vir-num{background:color-mix(in srgb,var(--verde) 12%,var(--painel2));border:1px solid color-mix(in srgb,var(--verde) 30%,var(--borda));border-radius:14px;padding:.85rem 1rem;margin-bottom:.7rem}
+.vir-num small{display:block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--texto2)}
+.vir-num b{display:block;font-family:"Literata",Georgia,serif;font-size:1.75rem;color:var(--verde);line-height:1.2}
+.vir-num span{font-size:.9rem;color:var(--texto2)}
+.vir-nada{font-size:.9rem;margin-bottom:1rem}
+.vir-acoes{display:flex;flex-direction:column;gap:.55rem}
+.vir-acoes .bt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.7rem 1rem;font-size:1rem;font-weight:700}
+.vir-acoes .bt small{font-size:.82rem;font-weight:400;opacity:.85}
+.dlg-virada .rodape{margin-top:.8rem}
+
+@media(max-width:600px){
+  html{font-size:16px}
+  dialog.dlg-a>form{padding:0 .8rem}
+  .dlg-a .dlg-cab{margin:0 -.8rem .8rem;padding:.8rem}
+  .dlg-a .dlg-cab h3{font-size:1.25rem}
+  .venda-rodape{margin:1rem -.8rem 0;padding:.75rem .8rem}
+  .v-tot{min-width:0;flex-basis:100%}
+  .v-tot>b{font-size:1.65rem}
+  .v-ajustes{grid-template-columns:1fr}
+  .bloco{padding:.85rem .8rem}
+  .painel{padding:1.1rem 1rem}
+}
 </style>
 </head>
 <body>
@@ -1710,6 +1836,11 @@ try{
     <!-- atalho direto para a vitrine: é onde se mexe no dia a dia (banners, capa, cores) -->
     <button data-tab="config" data-cfg="lojaSite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.2-4.2A1 1 0 0 0 17.8 4H6.2a1 1 0 0 0-1 .8zM5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 20v-6h4v6"/></svg><span>Site da loja</span></button>
   </nav>
+  <!-- 11/12/2026: "Sair da conta" como item do menu (o Luan: "todos os sistemas têm isso"; o "sair"
+       miudinho do lado do "salvo às" passava despercebido) -->
+  <div class="lateral-conta" id="lateralConta" hidden>
+    <button type="button" class="nav-sair" onclick="sairDaConta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg><span>Sair da conta<small id="lateralQuem"></small></span></button>
+  </div>
   <div class="lateral-rodape">
     <div class="nuvem-chip" id="nuvemChip"></div>
     <button type="button" class="bt-aparencia" id="btAparencia" onclick="alternarAparencia()">
@@ -1789,99 +1920,121 @@ try{
 <datalist id="dlProdutos"></datalist>
 
 <!-- ====== VENDA (multi-item) ====== -->
-<dialog id="dlgVenda" class="larga">
+<!-- 11/12/2026: aviso de virada do mês (uma vez por virada; avisoViradaDoMes, part5) -->
+<dialog id="dlgVirada" class="dlg-virada">
+  <div class="dlg-cab"><h3>📅 Começou um mês novo</h3><button type="button" class="dlg-x" onclick="acaoVirada('ok')" aria-label="Fechar">✕</button></div>
+  <div id="viradaCorpo"></div>
+</dialog>
+<dialog id="dlgVenda" class="larga dlg-a">
 <form id="formVenda">
-  <h3 id="dlgVendaTitulo">Nova venda</h3>
+  <!-- v53 (visual A, aprovado em 11/12/2026): cada assunto num bloco com ícone; os ids são os de
+       sempre (a venda rápida do celular e os testes preenchem por eles) -->
+  <div class="dlg-cab">
+    <h3 id="dlgVendaTitulo">Nova venda</h3>
+    <label class="pill-data" title="Data da venda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input type="date" id="vData" required onchange="vDataMudou()" aria-label="Data da venda"></label>
+    <button type="button" class="dlg-x" onclick="dlgVenda.close()" aria-label="Fechar">✕</button>
+  </div>
+  <small class="aviso-dia v-data-aviso" id="vDataAviso"></small>
   <input type="hidden" id="vId">
-  <div class="fgrid">
-    <label class="campo">Data <input type="date" id="vData" required onchange="vDataMudou()"><small class="aviso-dia" id="vDataAviso"></small></label>
-    <label class="campo">Forma de pagamento <select id="vForma"></select></label>
-    <label class="campo" id="vCanalBox" hidden>Maquininha / link (a taxa muda conforme) <select id="vCanal" onchange="vCanalMudou()"></select></label>
-    <label class="campo" id="vBandeiraBox" hidden>Bandeira <select id="vBandeira" onchange="vTaxaPadraoMudou()"></select></label>
-    <label class="campo" id="vParcCartaoBox" hidden>Parcelado no cartão em <select id="vParcCartao" onchange="vTaxaPadraoMudou()"></select></label>
-    <label class="campo" id="vTaxaBox" hidden>Vai cair na conta (R$) <input id="vLiquido" inputmode="decimal" autocomplete="off" oninput="recalcVenda()"><small class="mut" id="vTaxaDica" style="font-size:.7rem"></small></label>
-    <label class="campo">Cliente <input id="vCliente" placeholder="digite pra buscar ou criar" autocomplete="off" oninput="vClienteMudou();acClientes(this,vClienteMudou)" onfocus="acClientes(this,vClienteMudou)" onkeydown="acTeclas(event,()=>acClientes(this,vClienteMudou))" onblur="acBlur()"><small id="vClienteHint" style="font-size:.72rem;min-height:.9rem;display:block"></small></label>
-    <label class="campo">Onde vendeu <span class="sel-add"><select id="vLocal" aria-label="Onde vendeu"></select><button type="button" class="bt mini" title="novo local" onclick="novoCadInline('locais','vLocal')">+</button></span></label>
-    <label class="campo span2" id="vTelBox" hidden>Telefone do novo cliente (opcional, ajuda na cobrança) <input id="vTelNovo" placeholder="(11) 9...."></label>
-  </div>
-  <h4 class="mt">Itens da venda</h4>
-  <!-- bipar: o leitor de pistola "digita" o código e dá Enter sozinho; a câmera
-       do celular faz o mesmo pelo botão do lado -->
-  <div class="bipe-barra" id="vBipeBox">
-    <span class="sel-add" style="flex:1;min-width:0">
-      <input id="vBipe" placeholder="🏷️ bipar ou digitar o código da etiqueta" autocomplete="off"
-        inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();biparNaVenda(this.value);}">
-      <button type="button" class="bt mini" id="vBipeCam" onclick="abrirCamera()" title="ler com a câmera">📷</button>
-      <button type="button" class="bt mini" id="vBipeNfc" onclick="abrirNfcVenda()" title="aproximar a etiqueta NFC" aria-label="Aproximar a etiqueta NFC" hidden>📳</button>
-    </span>
-    <small class="mut" id="vBipeHint"></small>
-  </div>
-  <div class="rolagem"><table class="itens-venda" id="vItens">
-    <thead><tr><th style="width:40%">Produto</th><th>Qtd</th><th>Preço un.</th><th class="num">Subtotal</th><th></th></tr></thead>
-    <tbody id="vItensBody"></tbody>
-  </table></div>
-  <!-- V19: venda que saiu de uma encomenda / peça sem estoque vira encomenda -->
-  <p id="vEncInfo" class="v-enc-info" hidden></p>
-  <div id="vEncDica" class="v-enc-dica" hidden></div>
-  <button type="button" class="bt mini" onclick="addItemVenda()">+ adicionar item</button>
-  <div class="totais-venda">
-    <div><span class="mut">Subtotal</span> <b id="vSubtotal">R$ 0,00</b></div>
-    <div><span class="mut">Desconto</span> <input type="number" id="vDesconto" min="0" step="0.01" value="0" style="width:90px;text-align:right" oninput="recalcVenda()">
-      <select id="vDescontoTipo" style="width:62px" onchange="recalcVenda()" aria-label="desconto em reais ou em porcentagem"><option value="valor">R$</option><option value="perc">%</option></select>
-      <button type="button" class="bt mini" id="vBtCupom" onclick="escolherCupomVenda()" hidden title="usar um cupom de desconto">🎟️ cupom</button>
-      <input type="hidden" id="vCupom"><span id="vCupomRot" class="bd ent" hidden></span></div>
-    <div title="Soma ou tira um valor do total que não pertence a nenhum produto (ex.: cliente pagou R$1 a mais). Use negativo para tirar.">
-      <span class="mut">Acréscimo / ajuste</span>
-      <input type="number" id="vAjuste" step="0.01" value="0" style="width:90px;text-align:right" oninput="recalcVenda()">
-      <select id="vAjusteTipo" style="width:62px" onchange="recalcVenda()"><option value="valor">R$</option><option value="perc">%</option></select>
-    </div>
-    <div class="tot"><span class="mut">Total</span> <b class="pos" id="vTotal">R$ 0,00</b></div>
-  </div>
-  <p id="vAjusteInfo" class="mut" style="text-align:right;font-size:.74rem;margin:-.2rem 0 .2rem"></p>
-  <p id="vLucro" style="text-align:right;font-size:.8rem;margin:-.3rem 0 .2rem"></p>
-  <div id="vFiadoBox" hidden>
-    <h4 class="mt">Fiado</h4>
-    <!-- venda que já entrou num "parcelar o total": as parcelas são do plano
-         inteiro (podem envolver outras compras), então aqui elas só aparecem —
-         mexer nelas por esta tela desmontaria o plano sem a pessoa perceber -->
-    <div id="vPlanoBox" class="plano-aviso" hidden>
-      <b>🔗 Este fiado está dentro de um parcelamento do total.</b>
-      <div id="vPlanoResumo" class="mut"></div>
-      <div id="vPlanoParcelas" class="plano-parcelas"></div>
-      <div class="mut" style="font-size:.78rem;margin-top:.4rem">As parcelas continuam como estão — inclusive se você só corrigir a data da venda. Para mudá-las, use <b>Fiado → ✎ parcelas do parcelamento</b>.</div>
-    </div>
-    <!-- 09/12: trocou a cliente de uma compra que está num parcelamento → ela sai dele (planoConfereCliente) -->
-    <div id="vPlanoSai" class="plano-aviso" hidden></div>
-    <div class="barra" id="vParcControles">
-      <label class="campo" id="vVencUnicoBox">Quando vai pagar <input type="date" id="vVencUnico" onchange="vVencMudou()"><small class="aviso-dia" id="vVencAviso"></small><small class="f-paga" id="vDiaPagaDica"></small></label>
-      <label class="linha"><input type="checkbox" id="vDividir"> Dividir em parcelas</label>
-    </div>
-    <div id="vParcBox" hidden>
-      <div class="barra">
-        <label class="linha">Dividir em <input type="number" id="vNparc" min="2" value="2" style="width:58px"> vez(es)</label>
-        <button type="button" class="bt mini" title="Divide o valor igualmente e espaça as datas de mês em mês, a partir da 1ª parcela" onclick="vGerarParcelas()">↻ dividir igual</button>
-      </div>
-      <div id="vParcelas"></div>
-      <p id="vParcSoma" style="font-size:.8rem"></p>
-      <p class="mut" style="font-size:.74rem">💡 Mudou a data da 1ª parcela? As seguintes se ajustam sozinhas — de mês em mês, ou no dia em que a cliente paga (se estiver no cadastro dela).</p>
-    </div>
-    <label class="campo mt">Observação do fiado <span class="mut">(só você vê — não vai na cobrança)</span>
-      <input id="vObsFiado" placeholder="ex.: combinou de pagar quando receber o salário"></label>
-  </div>
-  <!-- V18: permuta (troca por serviço/produto) — a venda entra pelo valor cheio e o mesmo valor
-       sai como o que a loja recebeu. Nenhum dinheiro entra nem sai das contas. -->
-  <div id="vPermutaBox" class="v-permuta" hidden>
-    <h4 class="mt">🔁 Permuta <button type="button" class="aj" data-ajuda="Troca de peças por um serviço ou produto. A venda entra no Resumo pelo valor das peças e o mesmo valor sai como o que vocês receberam — se foi para você ou alguém da família (ex.: fisioterapia), é Pró-labore / retirada; se foi para a loja (ex.: fotos, embalagens), escolha a despesa. Nenhum dinheiro entra nem sai das contas." aria-label="Ajuda">?</button></h4>
+
+  <section class="bloco">
+    <div class="bloco-cab"><span class="bic verde"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><h4>Cliente</h4></div>
     <div class="fgrid">
-      <label class="campo">O que vocês receberam em troca? <input id="vPermutaDesc" placeholder="ex.: sessões de fisioterapia" autocomplete="off"></label>
-      <label class="campo">Lançar como <select id="vPermutaCat" onchange="recalcVenda()"></select></label>
+      <label class="campo">Quem comprou <input id="vCliente" placeholder="digite pra buscar ou criar" autocomplete="off" oninput="vClienteMudou();acClientes(this,vClienteMudou)" onfocus="acClientes(this,vClienteMudou)" onkeydown="acTeclas(event,()=>acClientes(this,vClienteMudou))" onblur="acBlur()"><small id="vClienteHint" class="v-cli-dica"></small></label>
+      <label class="campo">Onde vendeu <span class="sel-add"><select id="vLocal" aria-label="Onde vendeu"></select><button type="button" class="bt mini" title="novo local" onclick="novoCadInline('locais','vLocal')">+</button></span></label>
+      <label class="campo span2" id="vTelBox" hidden>Telefone do novo cliente (opcional, ajuda na cobrança) <input id="vTelNovo" placeholder="(11) 9...."></label>
     </div>
-    <p id="vPermutaDica" class="mut" style="font-size:.78rem;margin:.2rem 0 0"></p>
-  </div>
-  <div class="fgrid"><label class="campo span2">Observações <input id="vObs"></label></div>
+  </section>
+
+  <section class="bloco">
+    <div class="bloco-cab"><span class="bic azul"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h4>Peças</h4><span class="bloco-cont">Subtotal <b id="vSubtotal">R$ 0,00</b></span></div>
+    <!-- bipar: o leitor de pistola "digita" o código e dá Enter sozinho; a câmera
+         do celular faz o mesmo pelo botão do lado -->
+    <div class="bipe-barra" id="vBipeBox">
+      <span class="sel-add" style="flex:1;min-width:0">
+        <input id="vBipe" placeholder="🏷️ bipar ou digitar o código da etiqueta" autocomplete="off"
+          inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();biparNaVenda(this.value);}">
+        <button type="button" class="bt mini" id="vBipeCam" onclick="abrirCamera()" title="ler com a câmera">📷</button>
+        <button type="button" class="bt mini" id="vBipeNfc" onclick="abrirNfcVenda()" title="aproximar a etiqueta NFC" aria-label="Aproximar a etiqueta NFC" hidden>📳</button>
+      </span>
+      <small class="mut" id="vBipeHint"></small>
+    </div>
+    <div class="rolagem"><table class="itens-venda" id="vItens">
+      <thead><tr><th style="width:40%">Produto</th><th>Qtd</th><th>Preço un.</th><th class="num">Subtotal</th><th></th></tr></thead>
+      <tbody id="vItensBody"></tbody>
+    </table></div>
+    <!-- V19: venda que saiu de uma encomenda / peça sem estoque vira encomenda -->
+    <p id="vEncInfo" class="v-enc-info" hidden></p>
+    <div id="vEncDica" class="v-enc-dica" hidden></div>
+    <button type="button" class="bt v-add-item" onclick="addItemVenda()">+ adicionar peça</button>
+  </section>
+
+  <section class="bloco">
+    <div class="bloco-cab"><span class="bic ouro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span><h4>Pagamento</h4></div>
+    <div class="fgrid">
+      <label class="campo">Forma de pagamento <select id="vForma"></select></label>
+      <label class="campo" id="vCanalBox" hidden>Maquininha / link (a taxa muda conforme) <select id="vCanal" onchange="vCanalMudou()"></select></label>
+      <label class="campo" id="vBandeiraBox" hidden>Bandeira <select id="vBandeira" onchange="vTaxaPadraoMudou()"></select></label>
+      <label class="campo" id="vParcCartaoBox" hidden>Parcelado no cartão em <select id="vParcCartao" onchange="vTaxaPadraoMudou()"></select></label>
+      <label class="campo" id="vTaxaBox" hidden>Vai cair na conta (R$) <input id="vLiquido" inputmode="decimal" autocomplete="off" oninput="recalcVenda()"><small class="mut" id="vTaxaDica"></small></label>
+    </div>
+    <div class="v-ajustes">
+      <div class="campo-div">Desconto
+        <span class="seg"><input type="number" id="vDesconto" min="0" step="0.01" value="0" oninput="recalcVenda()" aria-label="Desconto">
+        <select id="vDescontoTipo" onchange="recalcVenda()" aria-label="desconto em reais ou em porcentagem"><option value="valor">R$</option><option value="perc">%</option></select></span>
+        <span class="v-cupom"><button type="button" class="bt mini" id="vBtCupom" onclick="escolherCupomVenda()" hidden title="usar um cupom de desconto">🎟️ cupom</button>
+        <input type="hidden" id="vCupom"><span id="vCupomRot" class="bd ent" hidden></span></span></div>
+      <div class="campo-div">Acréscimo / ajuste <button type="button" class="aj" data-ajuda="Soma ou tira um valor do total que não pertence a nenhuma peça (ex.: a cliente pagou R$ 1 a mais). Use número negativo para tirar." aria-label="Ajuda">?</button>
+        <span class="seg"><input type="number" id="vAjuste" step="0.01" value="0" oninput="recalcVenda()" aria-label="Acréscimo ou ajuste">
+        <select id="vAjusteTipo" onchange="recalcVenda()" aria-label="acréscimo em reais ou em porcentagem"><option value="valor">R$</option><option value="perc">%</option></select></span></div>
+    </div>
+    <div id="vFiadoBox" class="sub-bloco" hidden>
+      <h4 class="sub-tit">Fiado — quando ela vai pagar</h4>
+      <!-- venda que já entrou num "parcelar o total": as parcelas são do plano
+           inteiro (podem envolver outras compras), então aqui elas só aparecem —
+           mexer nelas por esta tela desmontaria o plano sem a pessoa perceber -->
+      <div id="vPlanoBox" class="plano-aviso" hidden>
+        <b>🔗 Este fiado está dentro de um parcelamento do total.</b>
+        <div id="vPlanoResumo" class="mut"></div>
+        <div id="vPlanoParcelas" class="plano-parcelas"></div>
+        <div class="mut" style="font-size:.85rem;margin-top:.4rem">As parcelas continuam como estão — inclusive se você só corrigir a data da venda. Para mudá-las, use <b>Fiado → ✎ parcelas do parcelamento</b>.</div>
+      </div>
+      <!-- 09/12: trocou a cliente de uma compra que está num parcelamento → ela sai dele (planoConfereCliente) -->
+      <div id="vPlanoSai" class="plano-aviso" hidden></div>
+      <div class="barra" id="vParcControles">
+        <label class="campo" id="vVencUnicoBox">Quando vai pagar <input type="date" id="vVencUnico" onchange="vVencMudou()"><small class="aviso-dia" id="vVencAviso"></small><small class="f-paga" id="vDiaPagaDica"></small></label>
+        <label class="linha"><input type="checkbox" id="vDividir"> Dividir em parcelas</label>
+      </div>
+      <div id="vParcBox" hidden>
+        <div class="barra">
+          <label class="linha">Dividir em <input type="number" id="vNparc" min="2" value="2" style="width:70px"> vez(es)</label>
+          <button type="button" class="bt mini" title="Divide o valor igualmente e espaça as datas de mês em mês, a partir da 1ª parcela" onclick="vGerarParcelas()">↻ dividir igual</button>
+          <button type="button" class="aj" data-ajuda="Mudou a data da 1ª parcela? As seguintes se ajustam sozinhas — de mês em mês, ou no dia em que a cliente paga (se estiver no cadastro dela)." aria-label="Ajuda">?</button>
+        </div>
+        <div id="vParcelas"></div>
+        <p id="vParcSoma" style="font-size:.9rem"></p>
+      </div>
+      <label class="campo mt">Observação do fiado <button type="button" class="aj" data-ajuda="Só você vê — não vai na mensagem de cobrança." aria-label="Ajuda">?</button>
+        <input id="vObsFiado" placeholder="ex.: combinou de pagar quando receber o salário"></label>
+    </div>
+    <!-- V18: permuta (troca por serviço/produto) — a venda entra pelo valor cheio e o mesmo valor
+         sai como o que a loja recebeu. Nenhum dinheiro entra nem sai das contas. -->
+    <div id="vPermutaBox" class="v-permuta sub-bloco" hidden>
+      <h4 class="sub-tit">🔁 Permuta <button type="button" class="aj" data-ajuda="Troca de peças por um serviço ou produto. A venda entra no Resumo pelo valor das peças e o mesmo valor sai como o que vocês receberam — se foi para você ou alguém da família (ex.: fisioterapia), é Pró-labore / retirada; se foi para a loja (ex.: fotos, embalagens), escolha a despesa. Nenhum dinheiro entra nem sai das contas." aria-label="Ajuda">?</button></h4>
+      <div class="fgrid">
+        <label class="campo">O que vocês receberam em troca? <input id="vPermutaDesc" placeholder="ex.: sessões de fisioterapia" autocomplete="off"></label>
+        <label class="campo">Lançar como <select id="vPermutaCat" onchange="recalcVenda()"></select></label>
+      </div>
+      <p id="vPermutaDica" class="mut" style="font-size:.88rem;margin:.3rem 0 0"></p>
+    </div>
+    <label class="campo mt">Observação da venda <input id="vObs" placeholder="opcional"></label>
+  </section>
+
   <!-- V18: pago na hora (Pix na tela / aproximação) e ainda não salvo -->
   <p id="vCobrancaInfo" class="v-cob-info" hidden></p>
-  <div class="rodape">
+  <div class="rodape venda-rodape">
+    <div class="v-tot"><small>Total da venda</small><b class="pos" id="vTotal">R$ 0,00</b>
+      <p id="vAjusteInfo" class="mut"></p><p id="vLucro"></p></div>
     <button type="button" class="bt" onclick="dlgVenda.close()">Cancelar</button>
     <button type="button" class="bt cobrar-hora" id="vBtCobrar" hidden onclick="cobrarNaHora()"></button>
     <button type="submit" class="bt primario">Salvar venda</button>
@@ -3463,7 +3616,7 @@ function preencherMais(){
     <h4 class="mt">Aparência</h4>
     <div class="mb-seg">${APARENCIAS.map(([id,rot])=>
       `<button type="button" class="${aparenciaEscolhida()===id?'on':''}" onclick="trocarAparencia('${id}')">${rot}</button>`).join('')}</div>
-    ${nuvem&&nuvem.innerHTML?`<h4 class="mt">Conta</h4><div class="mais-nuvem">${nuvem.innerHTML}</div>`:''}
+    ${nuvem&&nuvem.innerHTML?`<h4 class="mt">Conta</h4><div class="mais-nuvem">${nuvem.innerHTML}</div>${logado&&$('lateralQuem')&&$('lateralQuem').textContent?`<p class="mut mais-quem">👤 ${esc($('lateralQuem').textContent)}</p>`:''}`:''}
     ${logado?`<button type="button" class="bt perigo mt" style="width:100%" onclick="dlgMais.close();sairDaConta()">Sair da conta</button>`:''}`;
 }
 function abrirMais(){preencherMais();dlgMais.showModal();}
@@ -3536,6 +3689,8 @@ function renderTudo(){
   // V16: a janela "Fiado de ..." (depois de salvar a venda) acompanha o que mudou
   if(typeof pintarContaFiado==='function')pintarContaFiado();
   ativarBuscaSelects(document);
+  // 11/12/2026: virou o mês? avisa uma vez (fora do desenho, para não atrapalhar quem chamou)
+  if(typeof avisoViradaDoMes==='function')setTimeout(avisoViradaDoMes,900);
 }
 function renderDatalists(){
   $('dlClientes').innerHTML=dados.clientes.map(c=>`<option value="${esc(c.nome)}">`).join('');
@@ -6219,9 +6374,13 @@ function abrirMenuProduto(id,btn){
 /* no computador o menu abre embaixo do ⋮ (ou em cima, se não couber) e
    nunca sai da tela; no celular quem posiciona é o CSS (folha no rodapé) */
 function posicionarMenuProduto(m,btn){
-  m.style.left='';m.style.top='';
+  m.style.left='';m.style.top='';m.style.width='';
   if(menuEhFolha()||!btn)return;
-  const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+  /* mede com a tela toda livre e PRENDE a largura: perto da borda direita o navegador espremia o menu,
+     um item quebrava em duas linhas DEPOIS da conta e o fim do menu saía da tela (pego com a letra maior, v53) */
+  m.style.left='0px';m.style.top='0px';
+  const w=m.offsetWidth;m.style.width=w+'px';
+  const r=btn.getBoundingClientRect(),h=m.offsetHeight;
   const left=Math.min(Math.max(8,r.right-w),innerWidth-w-8);
   let top=r.bottom+4;
   if(top+h>innerHeight-8)top=r.top-h-4;
@@ -11090,8 +11249,8 @@ function proximoInicioFechamento(){
 }
 /* "✎ mudar o fim deste mês" (11/12/2026): só o mês que está na tela; o mês
    seguinte começa no dia depois. Escolher o fim normal desfaz a mudança. */
-function mudarFimDoMes(){
-  const m=mesDaLoja(hoje(),ui.r.desloca||0);
+function mudarFimDoMes(mInformado){
+  const m=mInformado||mesDaLoja(hoje(),ui.r.desloca||0);
   if(m.fechado){avisar('Este mês já foi fechado. Para mudar as datas, reabra o fechamento dele (bloco Fechamentos, embaixo) e feche de novo.',{titulo:'Mês já fechado'});return;}
   const normal=mesFiscalDe(m.chave,0).fim,limite=isoAddDias(normal,27);
   const nome=(usaMesFiscal()?'o mês fiscal ':'o mês ')+m.rotulo;
@@ -11118,6 +11277,65 @@ function salvarFimDoMes(chave,fim){
   renderTudo();
   const m=mesDaLoja(chave,0);
   toast(fins[chave]?'Este mês agora vai de '+fmtData(m.ini)+' a '+fmtData(m.fim)+' ✓':'O fim deste mês voltou ao normal ✓');
+}
+/* ---- Aviso de virada do mês (11/12/2026, pedido do Luan) ----
+   "Virou meia-noite e achei que era bug — ficou tudo zerado": o mês tinha virado. Agora, uma vez
+   por virada (por aparelho), nos primeiros 7 dias do mês novo e se o mês que terminou ainda não foi
+   fechado, uma janela explica, mostra quanto vendeu nele e oferece fechar ou prolongar o mês.
+   A chave guardada leva o FIM do mês: prolongou até o dia 15 → no dia 16 o aviso volta. */
+var VIRADA_LS='g1001_virada';
+function viradaPendente(){
+  try{
+    if(!dados||!dados.vendas||!dados.vendas.length)return null;
+    if(typeof NUVEM==='undefined'||!NUVEM)return null;
+    if(NUVEM.acesso&&!podeLer('resumo'))return null;
+    const h=hoje(),m=mesDaLoja(h,0),ant=mesDaLoja(h,-1);
+    if(ant.fechado||diasEntre(m.ini,h)>6)return null;
+    const chave=ant.chave+'|'+ant.fim;
+    if(localStorage.getItem(VIRADA_LS)===chave)return null;
+    const d=calcDRE(ant.ini,ant.fim);
+    if(!d.nV)return null;
+    return {m,ant,chave,d};
+  }catch(e){return null;}
+}
+function viradaHTML(v){
+  const nm=(usaMesFiscal()?'o mês fiscal ':'o mês ')+v.ant.rotulo,c=s=>fmtData(s).slice(0,5);
+  const podeFechar=(()=>{try{return podeEscrever('financeiro');}catch(e){return false;}})();
+  const podeProlongar=(()=>{try{return podeEscrever('config');}catch(e){return false;}})();
+  return `<p class="vir-txt">${esc(nm[0].toUpperCase()+nm.slice(1))} <b>(${c(v.ant.ini)} a ${c(v.ant.fim)})</b> terminou.
+      Agora o Resumo, as Vendas e o Financeiro mostram <b>${esc(v.m.rotulo)}</b> (${c(v.m.ini)} a ${c(v.m.fim)}) —
+      por isso os números começam do zero.</p>
+    <div class="vir-num"><small>Em ${esc(v.ant.rotulo)} você vendeu</small><b>${fmt(v.d.receita)}</b>
+      <span>${v.d.nV} ${v.d.nV===1?'venda':'vendas'} · sobrou ${fmt(v.d.resultLiq)}</span></div>
+    <p class="mut vir-nada">Nada foi apagado: para ver ${esc(v.ant.rotulo)} de novo, é só tocar em ◀ no Resumo.</p>
+    <div class="vir-acoes">
+      ${podeFechar?`<button type="button" class="bt primario" onclick="acaoVirada('fechar')">🔒 Fechar ${esc(v.ant.rotulo)}<small>guarda os números do mês</small></button>`:''}
+      ${podeProlongar?`<button type="button" class="bt" onclick="acaoVirada('prolongar')">✎ O mês ainda não acabou<small>escolher outro dia para terminar</small></button>`:''}
+      <button type="button" class="bt" onclick="acaoVirada('ver')">📊 Ver ${esc(v.ant.rotulo)}<small>abre o Resumo do mês que terminou</small></button>
+    </div>
+    <div class="rodape"><button type="button" class="bt" onclick="acaoVirada('ok')">Entendi</button></div>`;
+}
+function avisoViradaDoMes(){
+  try{
+    if(caixaModoTeste())return;
+    if(document.documentElement.classList.contains('aguardando-acesso'))return;
+    if($('telaLogin')&&!$('telaLogin').hidden)return;
+    if(!window.dlgVirada||document.querySelector('dialog[open]'))return;
+    const v=viradaPendente();if(!v)return;
+    $('viradaCorpo').innerHTML=viradaHTML(v);
+    dlgVirada.dataset.chave=v.chave;
+    dlgVirada.showModal();
+  }catch(e){}
+}
+function acaoVirada(acao){
+  const chave=window.dlgVirada&&dlgVirada.dataset.chave||(viradaPendente()||{}).chave;
+  const ant=mesDaLoja(hoje(),-1);
+  try{if(chave)localStorage.setItem(VIRADA_LS,chave);}catch(e){}
+  if(window.dlgVirada&&dlgVirada.open)dlgVirada.close();
+  if(acao==='fechar'){abrirFechar();return;}
+  if(acao==='prolongar'){mudarFimDoMes(ant);return;}
+  if(acao==='ver'){trocarTab('resumo');ui.r.desloca=-1;ui.r.ini=null;ui.r.fim=null;renderResumo();return;}
+  renderTudo();
 }
 function abrirFechar(){
   $('formFechar').reset();
@@ -14813,7 +15031,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-11 00:56';
+const VERSAO_APP='2026-12-11 01:27';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
@@ -15151,7 +15369,17 @@ async function criarConta(){
 }
 
 /* ---------- indicador no cabeçalho ---------- */
+function pintarContaLateral(){
+  const box=$('lateralConta');if(!box)return;
+  const em=emailDaConta(),logado=!!em&&NUVEM.modo!=='local';
+  box.hidden=!logado;
+  if(!logado)return;
+  const papel=NUVEM.acesso&&NUVEM.acesso.papel!=='dono'?tituloDoAcesso(NUVEM.acesso.papel,NUVEM.acesso.ajustes):'';
+  $('lateralQuem').textContent=em+(papel?' · '+papel:'');
+  box.firstElementChild.title='Sair da conta '+em;
+}
 function atualizarChipNuvem(){
+  try{pintarContaLateral();}catch(e){}
   const el=$('nuvemChip');if(!el)return;
   if(NUVEM.modo==='local'){
     el.className='nuvem-chip';
@@ -15207,7 +15435,10 @@ function atualizarChipNuvem(){
   }
   el.className='nuvem-chip ok';
   const h=NUVEM.ultimoSync?new Date(NUVEM.ultimoSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
-  el.innerHTML='☁️ salvo'+(h?' às '+h:'')+' <button class="bt mini" onclick="sairDaConta()" title="'+esc(emailDaConta())+'">sair</button>';
+  /* v53: o "sair" virou item do menu ("Sair da conta", com quem está dentro — pintarContaLateral).
+     Caso real de 11/12: o computador do Luan tinha entrado com a conta da Edilene, as Configurações
+     "sumiram" e o "sair" miudinho daqui passou despercebido. */
+  el.innerHTML='☁️ salvo'+(h?' às '+h:'');
 }
 
 /* ============================================================
