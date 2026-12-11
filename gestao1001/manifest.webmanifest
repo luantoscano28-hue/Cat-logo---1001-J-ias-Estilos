@@ -1,7 +1,7 @@
 {
   "name": "Cadernota",
   "short_name": "Cadernota",
-  "description": "Vendas, fiado, estoque, financeiro e catálogo da loja — painel da 1001 Jóias & Estilos.",
+  "description": "Vendas, fiado, estoque, financeiro e catálogo da sua loja.",
   "lang": "pt-BR",
   "id": "/gestao1001/",
   "start_url": "./",
