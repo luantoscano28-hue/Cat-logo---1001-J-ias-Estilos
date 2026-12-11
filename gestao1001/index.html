@@ -580,7 +580,10 @@ tr.zerado:hover td{opacity:1}
 #mesclaEst{max-width:9rem}
 /* banners: cabeçalho com as setinhas de ordem (antes / depois) */
 .bn-cab{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:1.7rem}
-.bn-ordem{display:flex;gap:.3rem}
+.bn-cab-dica{font-size:.74rem}
+.bn-item{scroll-margin-top:5rem}
+.bn-item.bn-piscar{animation:bnPiscar 1.4s ease}
+@keyframes bnPiscar{0%,40%{box-shadow:0 0 0 3px var(--acento)}100%{box-shadow:0 0 0 0 transparent}}
 /* 10/12/2026: ordem dos banners arrastando as miniaturas (mouse e dedo) */
 .bn-fila-box{margin:.8rem 0 .4rem;padding:.7rem .8rem;border:1px solid var(--borda);border-radius:10px;background:var(--painel2)}
 .bn-fila-tit{font-size:.88rem;margin-bottom:.5rem}
@@ -592,6 +595,22 @@ tr.zerado:hover td{opacity:1}
 .bn-fila-it span{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.68);color:#fff;font-size:.74rem;font-weight:700;border-radius:99px;min-width:1.35rem;text-align:center;padding:0 .35rem;line-height:1.35rem}
 .bn-fila-it.arrastando{z-index:5;cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:.94;transition:none}
 .bn-fila-it.vaga{outline:2px dashed var(--acento);outline-offset:2px}
+/* 11/12/2026: o que aparece primeiro na loja (lista que se arrasta) */
+.ord-expl{font-size:.88rem;margin:.2rem 0 .7rem}
+.ord-lista{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.8rem}
+.ord-it{display:flex;align-items:center;gap:.65rem;padding:.6rem .75rem;border:1px solid var(--borda);border-radius:12px;background:var(--painel2);cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s}
+.ord-it .ord-alca{font-size:1.25rem;line-height:1;color:var(--texto2);touch-action:none;padding:.35rem .4rem;margin:-.35rem 0 -.35rem -.3rem;cursor:grab}
+.ord-it .ord-nome{display:flex;flex-direction:column;flex:1;min-width:0}
+.ord-it .ord-nome b{font-size:.98rem}
+.ord-it .ord-nome small{font-size:.78rem;color:var(--texto2)}
+.ord-it.resto{background:transparent;border-style:dashed}
+.ord-it.arrastando{position:relative;z-index:5;cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:none}
+.ord-it.vaga{outline:2px dashed var(--acento);outline-offset:2px}
+.ord-tag{flex:none;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.18rem .5rem;border-radius:99px;background:var(--painel3)}
+.ord-tag.t-col{color:var(--roxo)}
+.ord-tag.t-cat{color:var(--acento)}
+.ord-tag.t-tipo{color:var(--azul)}
+.ord-novo{max-width:420px}
 @media(max-width:600px){.bn-fila-it{width:calc(50% - .3rem)}}
 /* menu de ações (⋮) da lista de produtos: flutua junto do botão no
    computador e sobe de baixo, como folha, no celular */
@@ -847,6 +866,7 @@ main.larga{max-width:1480px}
 .r-per .meio{display:flex;flex-direction:column;align-items:center;min-width:190px}
 .r-per .nome{font-weight:700;font-size:1.02rem}
 .r-per .datas{font-size:.8rem;color:var(--texto2)}
+.r-per .r-fimmud{color:var(--acento);font-weight:600}
 .r-datas{margin-top:-.4rem}
 .r-tit{font-size:1.15rem;margin-bottom:.45rem;display:flex;align-items:center}
 .r-alerta{color:var(--laranja);font-size:.85rem;margin:.3rem 0 .6rem}
@@ -2618,7 +2638,7 @@ function ordemSelHTML(atual,opcoes,aoMudar){
    ponteiro, a vaga é o item cujo centro ficou mais perto, e ao soltar chama
    aoSoltar(de,para). Itens = filhos diretos da fila com data-ord. Um toque
    parado (menos de 6 px) não conta como arrastar. */
-function arrastarOrdem(ev,fila,aoSoltar){
+function arrastarOrdem(ev,fila,aoSoltar,aoTocar){
   const alvo=ev.target&&ev.target.closest?ev.target.closest('[data-ord]'):null;
   if(!alvo||!fila||alvo.parentNode!==fila)return;
   if(ev.button!=null&&ev.button>0)return;
@@ -2639,11 +2659,12 @@ function arrastarOrdem(ev,fila,aoSoltar){
     centros.forEach((c,k)=>{const d=(c[0]-cx)*(c[0]-cx)+(c[1]-cy)*(c[1]-cy);if(d<dist){dist=d;para=k;}});
     itens.forEach((e,k)=>e.classList.toggle('vaga',k===para&&k!==de));
   };
-  const soltar=()=>{
+  const soltar=ev2=>{
     alvo.removeEventListener('pointermove',mover);alvo.removeEventListener('pointerup',soltar);alvo.removeEventListener('pointercancel',soltar);
     alvo.classList.remove('arrastando');alvo.style.transform='';
     itens.forEach(e=>e.classList.remove('vaga'));
     if(mexeu&&para!==de)aoSoltar(de,para);
+    else if(!mexeu&&aoTocar&&!(ev2&&ev2.type==='pointercancel'))aoTocar(de);
   };
   alvo.addEventListener('pointermove',mover);alvo.addEventListener('pointerup',soltar);alvo.addEventListener('pointercancel',soltar);
 }
@@ -2924,19 +2945,33 @@ function mesFiscalDe(iso,desloca){
      perto do começo dele (até 10 dias antes, ou depois) → dia seguinte a ele;
    - fim: se este mês foi fechado (fechamento que começa no começo dele), vale
      o fim do fechamento. */
-function mesDaLoja(iso,desloca){
-  const f=mesFiscalDe(iso,desloca);
+/* Fim combinado de UM mês (11/12/2026, caso real: o mês fiscal 11/11 a 10/12
+   ia fechar no dia 15 — virou meia-noite do dia 11, o Resumo pulou para o mês
+   novo e as vendas "zeraram"). C().fiscal.fins = {'<começo normal do mês>':
+   'AAAA-MM-DD'}: vale antes de fechar; o fechamento, quando existe, manda. */
+function finsCombinados(){try{return (C().fiscal&&C().fiscal.fins)||{};}catch(e){return {};}}
+function mesRealDe(f){
   const fs=(typeof dados!=='undefined'&&dados&&dados.fechamentos)||[];
-  if(!fs.length)return f;
+  const fins=finsCombinados();
   let ini=f.ini,fim=f.fim;
   const limite=isoAddDias(f.ini,-10);
   let anterior=null;
   fs.forEach(x=>{if(x&&x.ini<f.ini&&x.fim>=limite&&(!anterior||x.fim>anterior.fim))anterior=x;});
   if(anterior)ini=isoAddDias(anterior.fim,1);
+  else{const ant=mesFiscalDe(f.ini,-1);if(fins[ant.ini])ini=isoAddDias(fins[ant.ini],1);}
   const proprio=fs.find(x=>x&&x.ini===ini);
   if(proprio)fim=proprio.fim;
-  if(fim<ini)return f;   // algo estranho nos fechamentos: fica o mês de sempre
-  return {ini,fim,rotulo:f.rotulo};
+  else if(fins[f.ini])fim=fins[f.ini];
+  if(fim<ini)return Object.assign({},f,{chave:f.ini});   // algo estranho: fica o mês de sempre
+  return {ini,fim,rotulo:f.rotulo,chave:f.ini,fechado:!!proprio,combinado:!proprio&&!!fins[f.ini]};
+}
+/* o dia pode cair no mês de antes (que terminou depois do dia normal) ou no
+   seguinte (este terminou antes) — o "desloca" conta a partir do mês de verdade */
+function mesDaLoja(iso,desloca){
+  let k=0,m=mesRealDe(mesFiscalDe(iso,0));
+  if(iso<m.ini){const a=mesRealDe(mesFiscalDe(iso,-1));if(iso>=a.ini&&iso<=a.fim){k=-1;m=a;}}
+  else if(iso>m.fim){const p=mesRealDe(mesFiscalDe(iso,1));if(iso>=p.ini&&iso<=p.fim){k=1;m=p;}}
+  return desloca?mesRealDe(mesFiscalDe(iso,k+desloca)):m;
 }
 /* ---------- feriados nacionais brasileiros ----------
    Os fixos são sempre no mesmo dia. Os móveis dependem da Páscoa, que muda
@@ -11051,12 +11086,43 @@ function snapshotPeriodo(ini,fim){
 function proximoInicioFechamento(){
   const fs=(dados.fechamentos||[]).slice().sort((a,b)=>a.fim<b.fim?-1:1);
   if(fs.length)return isoAddDias(fs[fs.length-1].fim,1);
-  return mesFiscalDe(hoje(),0).ini;
+  return mesDaLoja(hoje(),0).ini;
+}
+/* "✎ mudar o fim deste mês" (11/12/2026): só o mês que está na tela; o mês
+   seguinte começa no dia depois. Escolher o fim normal desfaz a mudança. */
+function mudarFimDoMes(){
+  const m=mesDaLoja(hoje(),ui.r.desloca||0);
+  if(m.fechado){avisar('Este mês já foi fechado. Para mudar as datas, reabra o fechamento dele (bloco Fechamentos, embaixo) e feche de novo.',{titulo:'Mês já fechado'});return;}
+  const normal=mesFiscalDe(m.chave,0).fim,limite=isoAddDias(normal,27);
+  const nome=(usaMesFiscal()?'o mês fiscal ':'o mês ')+m.rotulo;
+  pedir({titulo:'Quando termina '+nome+'?',
+    texto:'Vale só para este mês. Ele começou em '+fmtData(m.ini)+'; o próximo começa no dia seguinte ao fim que você escolher. Os outros meses continuam como sempre.',
+    campos:[{id:'fim',tipo:'data',rotulo:'Último dia do mês',valor:m.fim,dica:'o normal seria '+fmtData(normal)}],
+    ok:'Salvar',
+    validar:v=>{
+      if(!v.fim)return 'Escolha a data do último dia.';
+      if(v.fim<m.ini)return 'O fim tem que ser depois do começo ('+fmtData(m.ini)+').';
+      if(v.fim>limite)return 'Escolha até '+fmtData(limite)+' — mais que isso engoliria o mês seguinte inteiro.';
+      return '';
+    }},v=>salvarFimDoMes(m.chave,v.fim));
+}
+function salvarFimDoMes(chave,fim){
+  const normal=mesFiscalDe(chave,0).fim;
+  const cfg=C(),fiscal=Object.assign({diaInicio:diaFiscal()},cfg.fiscal||{});
+  const fins=Object.assign({},fiscal.fins||{});
+  if(!fim||fim===normal)delete fins[chave];else fins[chave]=fim;
+  if(Object.keys(fins).length)fiscal.fins=fins;else delete fiscal.fins;
+  cfg.fiscal=fiscal;salvar();
+  // o "mês atual" pode ter mudado (o mês esticou até depois de hoje): a tela fica no mês editado
+  if(!(ui.r.ini&&ui.r.fim)){for(const d of [0,-1,1,-2,2,ui.r.desloca||0]){if(mesDaLoja(hoje(),d).chave===chave){ui.r.desloca=d;break;}}}
+  renderTudo();
+  const m=mesDaLoja(chave,0);
+  toast(fins[chave]?'Este mês agora vai de '+fmtData(m.ini)+' a '+fmtData(m.fim)+' ✓':'O fim deste mês voltou ao normal ✓');
 }
 function abrirFechar(){
   $('formFechar').reset();
   const ini=proximoInicioFechamento();
-  const f=mesFiscalDe(ini,0);
+  const f=mesDaLoja(ini,0);
   $('fcIni').value=ini;
   $('fcFim').value=(f.fim>=ini?f.fim:hoje());
   $('fcRotulo').value=f.rotulo;
@@ -11168,10 +11234,12 @@ function renderResumo(){
   // V13: o período numa linha só; datas personalizadas num botão
   const atual=!ui.r.ini&&!ui.r.fim&&!ui.r.desloca,custom=!!(ui.r.ini&&ui.r.fim);
   const nomePer=custom?'Período escolhido':(ui.r.desloca?(usaMesFiscal()?'Mês fiscal ':'Mês ')+mesDaLoja(hoje(),ui.r.desloca).rotulo:nomeMesAtual());
+  const mR=custom?null:mesDaLoja(hoje(),ui.r.desloca);
   const cab=`<div class="r-per">
     <button class="bt" onclick="resumoDesloca(-1)" aria-label="mês anterior">◀</button>
-    <div class="meio"><span class="nome">${esc(nomePer)}</span><span class="datas">${fmtData(ini)} a ${fmtData(fim)}</span></div>
+    <div class="meio"><span class="nome">${esc(nomePer)}</span><span class="datas">${fmtData(ini)} a ${fmtData(fim)}${mR&&mR.combinado?' <span class="r-fimmud" title="o fim deste mês foi mudado">· fim mudado</span>':''}</span></div>
     <button class="bt" onclick="resumoDesloca(1)" aria-label="próximo mês">▶</button>
+    ${mR&&!mR.fechado&&(()=>{try{return podeEscrever('config');}catch(e){return false;}})()?`<button class="bt mini" id="rBtFimMes" onclick="mudarFimDoMes()">✎ mudar o fim deste mês</button>`:''}
     ${atual?'':`<button class="bt mini" onclick="resumoHoje()">voltar para o mês atual</button>`}
     <span class="esp"></span>
     <button class="bt mini" onclick="ui.r.verDatas=!ui.r.verDatas;renderResumo()">📅 outro período</button></div>
@@ -11524,6 +11592,16 @@ function catalogoLoja(embutir){
   const cats=[...new Set(prods.map(p=>p.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   // tipo da peça (Anel, Colar, Bracelete...): vira a 2ª fileira de filtros
   const tps=[...new Set(prods.map(p=>p.tipo).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  /* ordem escolhida pela loja (11/12/2026): cada peça leva "o" (o lugar na fila) e os
+     botões de material e de tipo seguem a mesma lista. Sem lista, nada muda na vitrine. */
+  const ordem=ordemParaVitrine(cfg);
+  if(ordem.length>1){
+    prods.forEach(p=>{p.o=lugarNaOrdem(p,ordem);});
+    const iResto=ordem.findIndex(x=>x.t==='resto');
+    const lugar=(t,nome)=>{const i=ordem.findIndex(x=>x.t===t&&x.nome===nome);return i>=0?i:iResto;};
+    cats.sort((a,b)=>lugar('cat',a)-lugar('cat',b)||a.localeCompare(b,'pt-BR'));
+    tps.sort((a,b)=>lugar('tipo',a)-lugar('tipo',b)||a.localeCompare(b,'pt-BR'));
+  }
   // só coleções que têm produto visível — não faz sentido mostrar filtro que dá lista vazia
   const usadas={};prods.forEach(p=>p.cols.forEach(c=>{usadas[c]=(usadas[c]||0)+1;}));
   const cols=(cfg.colecoes||[]).filter(c=>usadas[c.nome])
@@ -11555,6 +11633,83 @@ function catalogoLoja(embutir){
   if(typeof nuvemLigada==='function'&&nuvemLigada()&&typeof lojaId==='function'&&lojaId())cat.lojaId=lojaId();
   if(typeof checkoutParaLoja==='function'){const ck=checkoutParaLoja();if(ck)cat.checkout=ck;}
   return cat;
+}
+/* ---- Ordem das peças na loja (11/12/2026) ----
+   Caso real: os limpadores e o porta-joias (material "Acessórios") abriam a loja, só porque
+   "Acessórios" vem primeiro no A–Z. C().loja.ordemLoja = [{t:'col'|'cat'|'tipo',id}…, {t:'resto'}, …]:
+   o que está acima de "resto" abre a loja, o que está abaixo vai para o fim. A peça fica no
+   lugar do PRIMEIRO item da lista em que ela se encaixa; dentro do mesmo lugar, material e A–Z
+   como sempre. Lista vazia = loja como sempre. */
+function listaDoItemOrdem(t){return t==='col'?colecoes():t==='cat'?(C().categorias||[]):t==='tipo'?(C().tipos||[]):[];}
+function itemOrdemValido(x){return !!(x&&(x.t==='resto'||acha(listaDoItemOrdem(x.t),x.id)));}
+function ordemLojaComResto(){
+  const o=((C().loja&&Array.isArray(C().loja.ordemLoja))?C().loja.ordemLoja:[]).filter(itemOrdemValido);
+  return o.some(x=>x.t==='resto')?o.slice():o.concat([{t:'resto'}]);
+}
+function ordemParaVitrine(cfg){
+  const o=ordemLojaComResto();
+  return o.length>1?o.map(x=>x.t==='resto'?{t:'resto'}:{t:x.t,nome:nomeDe(listaDoItemOrdem(x.t),x.id,'')}):[];
+}
+function casaItemOrdem(p,x){
+  return x.t==='cat'?p.cat===x.nome:x.t==='tipo'?p.tipo===x.nome:x.t==='col'?(p.cols||[]).indexOf(x.nome)>=0:false;
+}
+function lugarNaOrdem(p,ordem){
+  for(let i=0;i<ordem.length;i++){if(ordem[i].t!=='resto'&&casaItemOrdem(p,ordem[i]))return i;}
+  return ordem.findIndex(x=>x.t==='resto');
+}
+var ROT_ITEM_ORDEM={col:'Coleção',cat:'Material',tipo:'Tipo'};
+function painelOrdemLoja(){
+  const o=ordemLojaComResto(),vis=catalogoLoja(true).produtos,vit=ordemParaVitrine(C());
+  const nPecas=i=>vit.length?vis.filter(p=>p.o===i).length:vis.length;
+  const usados={};o.forEach(x=>{if(x.t!=='resto')usados[x.t+':'+x.id]=1;});
+  const opcoes=(t,lista)=>{const l=lista.filter(x=>!usados[t+':'+x.id]);
+    return l.length?`<optgroup label="${ROT_ITEM_ORDEM[t]}">${l.map(x=>`<option value="${t}:${esc(x.id)}">${esc(x.nome)}</option>`).join('')}</optgroup>`:'';};
+  const linha=(x,i)=>{
+    if(x.t==='resto')return `<div class="ord-it resto" data-ord="${i}"><span class="ord-alca" title="arraste">⠿</span>
+      <span class="ord-nome"><b>Todo o resto das peças</b><small>por material e nome, como sempre · ${nPecas(i)} peça(s)</small></span></div>`;
+    const n=nPecas(i);
+    return `<div class="ord-it" data-ord="${i}"><span class="ord-alca" title="arraste">⠿</span>
+      <span class="ord-tag t-${x.t}">${ROT_ITEM_ORDEM[x.t]}</span>
+      <span class="ord-nome"><b>${esc(nomeDe(listaDoItemOrdem(x.t),x.id,''))}</b><small>${n?n+' peça(s) neste lugar':'nenhuma peça na loja agora'}</small></span>
+      <button class="bt mini" title="tirar da lista" aria-label="tirar da lista" onpointerdown="event.stopPropagation()" onclick="tirarOrdemLoja(${i})">✕</button></div>`;
+  };
+  return `<div class="painel ord-loja">
+    <h3>↕️ O que aparece primeiro na loja ${ajuda('Quando a cliente abre a loja (em “Todos”), as peças aparecem nesta ordem. Peça que está em dois itens da lista fica no primeiro deles. Os botões de material e de tipo da loja seguem a mesma ordem. A loja muda sozinha, sem precisar publicar nada.')}</h3>
+    <p class="mut ord-expl">Coloque na lista o que você quer mostrar primeiro (uma coleção, um material ou um tipo de peça) e <b>arraste</b> para mudar a ordem. O que ficar <b>abaixo de “Todo o resto”</b> vai para o fim da loja.</p>
+    <div class="ord-lista" id="ordLista" onpointerdown="if(event.pointerType!=='mouse'&&!event.target.closest('.ord-alca'))return;arrastarOrdem(event,this,moverOrdemLoja)">
+      ${o.map(linha).join('')}
+    </div>
+    <label class="campo ord-novo">Colocar na lista
+      <select id="ordNovo" onchange="addOrdemLoja(this.value)">
+        <option value="">escolha uma coleção, material ou tipo…</option>
+        ${opcoes('col',colecoes())}${opcoes('cat',C().categorias||[])}${opcoes('tipo',C().tipos||[])}
+      </select></label>
+  </div>`;
+}
+function gravarOrdemLoja(o){
+  C().loja.ordemLoja=(o.length===1&&o[0].t==='resto')?[]:o;
+  salvar();renderConfig();
+}
+function addOrdemLoja(v){
+  if(!v)return;
+  const k=v.indexOf(':'),t=v.slice(0,k),id=v.slice(k+1);
+  if(!ROT_ITEM_ORDEM[t]||!acha(listaDoItemOrdem(t),id))return;
+  const o=ordemLojaComResto();
+  if(o.some(x=>x.t===t&&x.id===id))return;
+  o.splice(o.findIndex(x=>x.t==='resto'),0,{t,id});
+  gravarOrdemLoja(o);
+  toast(nomeDe(listaDoItemOrdem(t),id,'')+' entrou na lista ✓');
+}
+function tirarOrdemLoja(i){
+  const o=ordemLojaComResto();
+  if(!o[i]||o[i].t==='resto')return;
+  o.splice(i,1);gravarOrdemLoja(o);
+}
+function moverOrdemLoja(de,para){
+  const o=ordemLojaComResto();
+  if(!o[de]||para<0||para>=o.length||de===para)return;
+  const x=o.splice(de,1)[0];o.splice(para,0,x);
+  gravarOrdemLoja(o);toast('Ordem da loja salva ✓');
 }
 function cuponsNoServidor(){return typeof CUPOM_NO_SERVIDOR!=='undefined'&&!!CUPOM_NO_SERVIDOR;}
 /* explicação de cada material/tipo para a loja (V10) — só dos que aparecem lá */
@@ -12199,6 +12354,8 @@ var LOJA_APP = __LOJA_APP__;
   function absorverCatalogo(){
     loja=CATALOGO.loja||{};
     produtos=(CATALOGO.produtos||[]).slice().sort(function(a,b){
+      /* ordem escolhida no painel (11/12/2026): "o" = lugar na fila; sem ela, material e A–Z */
+      var oa=a.o||0,ob=b.o||0;if(oa!==ob)return oa-ob;
       if(a.cat!==b.cat)return a.cat.localeCompare(b.cat,"pt-BR");
       return a.nome.localeCompare(b.nome,"pt-BR");
     });
@@ -14341,11 +14498,8 @@ function itemBannerHTML(b,i,cat,n){
   const op=(v,rot)=>`<option value="${esc(v)}"${(b.alvo||'')===v?' selected':''}>${esc(rot)}</option>`;
   const grupo=(rot,lista,pref)=>lista.length?`<optgroup label="${rot}">${lista.map(x=>op(pref+':'+x.id,x.nome)).join('')}</optgroup>`:'';
   const semPeca=b.alvo&&!filtroDoBanner(cfg,b.alvo,cat.categorias,cat.tipos,cat.colecoes);
-  return `<div class="bn-item">
-    <div class="bn-cab"><b>Banner ${i+1}</b><span class="bn-ordem">
-      ${i>0?`<button class="bt mini" title="passar para antes" aria-label="passar o banner ${i+1} para antes" onclick="moverBannerLoja(${i},-1)">‹</button>`:''}
-      ${i<n-1?`<button class="bt mini" title="passar para depois" aria-label="passar o banner ${i+1} para depois" onclick="moverBannerLoja(${i},1)">›</button>`:''}
-    </span></div>
+  return `<div class="bn-item" id="bnItem${i}">
+    <div class="bn-cab"><b>Banner ${i+1}</b>${n>1?`<span class="mut2 bn-cab-dica">a ordem muda na fileira de cima</span>`:''}</div>
     ${b.imagem?ajusteImagemHTML('bn'+i,b,b.imagem,'3/1'):'<div class="banner-prev bn-prev">sem imagem</div>'}
     <input type="file" id="bnInput${i}" accept="image/*" hidden onchange="addBannerLoja(${i},this)">
     <div class="barra" style="margin-top:.4rem">
@@ -14379,7 +14533,7 @@ function barraNovoBanner(bn){
       <span class="mut" style="font-size:.78rem">${n} de ${max} banners${n>=max?' — limite atingido':''}</span>
     </div>`;
 }
-/* banner novo entra no fim da fila; a ordem muda nas setinhas de cada um */
+/* banner novo entra no fim da fila; a ordem muda arrastando na fileira de cima */
 function novoBannerLoja(url){
   const bn=limparBannersVazios();
   if(bn.itens.length>=limiteBanners()){toast('Limite de '+limiteBanners()+' banners.');return false;}
@@ -14417,12 +14571,14 @@ function moverBannerLoja(i,d){
   const x=it[i];it[i]=it[j];it[j]=x;
   salvar();renderConfig();
 }
-/* 10/12/2026: a ordem muda arrastando as miniaturas (as setinhas de cada banner continuam) */
+/* 10/12/2026: a ordem muda arrastando as miniaturas. 11/12: as setinhas ‹ › de cada banner
+   saíram (o Luan: "não ia confundir ter as duas?") — a fileira é o único jeito de ordenar, e
+   tocar numa miniatura leva até o banner dela. moverBannerLoja ficou (testes antigos). */
 function filaBannersHTML(bn){
   if(bn.itens.length<2)return '';
   return `<div class="bn-fila-box">
-    <div class="bn-fila-tit"><b>Ordem na loja</b> <span class="mut">Arraste para mudar. O 1º é o primeiro que aparece.</span></div>
-    <div class="bn-fila" id="bnFila" onpointerdown="arrastarOrdem(event,this,moverBannerPara)">
+    <div class="bn-fila-tit"><b>Ordem na loja</b> <span class="mut">Arraste para mudar a ordem · toque para ver o banner. O 1º é o primeiro que aparece.</span></div>
+    <div class="bn-fila" id="bnFila" onpointerdown="arrastarOrdem(event,this,moverBannerPara,irParaBanner)">
       ${bn.itens.map((b,i)=>`<div class="bn-fila-it" data-ord="${i}" title="arraste para mudar a ordem">${b.imagem?`<img src="${esc(b.imagem)}" alt="" draggable="false">`:'<i>sem imagem</i>'}<span>${i+1}</span></div>`).join('')}
     </div></div>`;
 }
@@ -14432,6 +14588,11 @@ function moverBannerPara(de,para){
   const x=it.splice(de,1)[0];it.splice(para,0,x);
   salvar();renderConfig();
   toast('Ordem dos banners salva ✓');
+}
+function irParaBanner(i){
+  const el=$('bnItem'+i);if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  el.classList.remove('bn-piscar');void el.offsetWidth;el.classList.add('bn-piscar');
 }
 function bannerAlvo(i,v){
   bannersLoja().itens[i].alvo=v||'';salvar();renderConfig();
@@ -14567,6 +14728,7 @@ function painelLojaSite(){
     </div>
     <p class="mut" style="font-size:.78rem;margin-top:.6rem">Produtos com status <b>Oculto</b> não aparecem na loja. <b>Esgotado</b> aparece, mas marcado como indisponível.</p>
   </div>
+  ${painelOrdemLoja()}
   ${typeof painelCheckout==='function'?painelCheckout():''}
   ${painelPersonalizarCatalogo()}`;
 }
@@ -14651,7 +14813,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-11 00:33';
+const VERSAO_APP='2026-12-11 00:56';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
