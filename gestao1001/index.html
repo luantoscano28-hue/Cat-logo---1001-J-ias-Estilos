@@ -1614,11 +1614,11 @@ try{
   <linearGradient id="marcaOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0CB88"/><stop offset="0.55" stop-color="#DDB16C"/><stop offset="1" stop-color="#B98B4C"/></linearGradient>
   <symbol id="marcaCaderneta" viewBox="0 0 512 512">
     <rect width="512" height="512" rx="110" fill="url(#marcaOuro)"/>
-    <g transform="translate(13 4)" fill="#15130F">
-      <path d="M247 88 H337 Q363 88 363 114 V134 Q363 160 337 160 H247 A92 92 0 0 0 247 344 H337 Q363 344 363 370 V390 Q363 416 337 416 H247 A164 164 0 0 1 247 88 Z"/>
-      <path d="M213 222 c12 -9 26 -9 38 -2 s26 8 38 0 s26 -9 39 -3" fill="none" stroke="#15130F" stroke-width="12" stroke-linecap="round"/>
-      <path d="M213 285 c12 -9 26 -9 38 -2 s26 8 38 0 s26 -9 39 -3" fill="none" stroke="#15130F" stroke-width="12" stroke-linecap="round"/>
-      <path d="M382 174 L402 166 V346 L382 340 Z" stroke="#15130F" stroke-width="5" stroke-linejoin="round"/>
+    <g fill="#15130F" transform="matrix(.94465 0 0 .94465 -466.66 -205.93)">
+      <path d="M740 312 H869 A32.5 32.5 0 0 1 869 377 H752 C692 377 644 427 644 489 C644 551 692 601 752 601 H869 A32 32 0 0 1 869 665 H740 C645 665 568 586 568 489 C568 391 645 312 740 312 Z"/>
+      <path d="M718 456 C735 446 750 440 770 443 C792 447 806 451 835 440 M719 508 C736 498 751 492 771 495 C793 499 807 503 835 493 M721 560 C737 550 752 545 772 548 C794 552 807 556 835 545" fill="none" stroke="#15130F" stroke-width="18" stroke-linecap="round"/>
+      <path d="M946 420 C958 416 955 396 928 396 H920 C902 396 892 403 892 413 C892 422 901 426 912 423 V437 M946 482 C958 478 955 458 928 458 H920 C902 458 892 465 892 475 C892 484 901 488 912 485 V503 M946 552 C958 548 955 528 928 528 H920 C902 528 892 535 892 545 C892 554 901 558 912 555 V606" fill="none" stroke="#15130F" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M903 367 L916 377 L903 381 Z M902.5 560 H921.5 V601 C921.5 609 917 616 910 620 L902.5 606 Z"/>
     </g>
   </symbol>
 </defs></svg>
@@ -14651,7 +14651,7 @@ const LS_MODO='g1001_modo';   // 'local' = o usuário escolheu trabalhar sem con
    marcador abaixo. Com o painel existindo em dois lugares (a pasta do
    computador e o endereço publicado), é isto que permite avisar quando o que
    está aberto ficou pra trás. */
-const VERSAO_APP='2026-12-10 23:52';
+const VERSAO_APP='2026-12-11 00:33';
 
 /* `var` de propósito, não `const`: este arquivo é o último a ser executado, mas
    salvar() (part2) roda durante o boot e chama agendarSync() daqui. Com const,
